@@ -15,7 +15,7 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 | 9 | First real export, Halo → Crema | done | no |
 | 10 | Repo on GitHub: PRs, CI, issues, changelog | done | no |
 | 11 | Ways of working: 1 designer + 4 devs, 2 products live | discussed | no |
-| 12 | Flutter from scratch | next | no |
+| 12 | Flutter from scratch | in progress (12.1–12.4 done) | no |
 
 ---
 
@@ -72,8 +72,20 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 - **Rituals:** weekly triage, component lifecycle (proposed → designed → in dev → beta → stable → deprecated), design–dev pairing per component, release every 2 weeks, majors at most once a quarter, monthly demo.
 - **Say it:** "With products in production, the design system is a product: it has users, versions, support and metrics."
 
-## 12. Flutter from scratch (next)
-- `packages/brew_ui`, a generator that reads `brew.resolver.json` and writes one ThemeExtension per brand × theme, breakpoints from Viewport, Directionality from Locale, then components one by one with golden tests.
+## 12. Flutter from scratch
+- **12.1 Package:** `packages/brew_ui`, an empty Flutter package. Apps install it as a dependency instead of copying widgets.
+- **12.2 Generator:** `npm run tokens:flutter` reads `brew.resolver.json` and writes `brew_tokens.g.dart`. One Dart class per axis of the resolver:
+  - `BrewTokens` (brand × theme, 4 instances): colours, spacing, radius, border, motion, opacity, shadows. A Flutter `ThemeExtension`, so it travels with the theme and animates between themes (`lerp`).
+  - `BrewViewport` (3): grid, max width, section gap; `forWidth()` picks one from the window width.
+  - `BrewLocale` (3): font family, text direction, tracking.
+  - `BrewTypography` (viewport × locale, 9): the six text styles fully resolved.
+- **12.3 Theme:** `brewTheme(brand:, mode:, typography:)` returns `ThemeData` with `BrewTokens` inside and Material colours filled from the same tokens. In a widget: `context.brew.radiusMd`.
+- **12.4 Gallery:** `apps/gallery`, a Flutter web app with controls for brand, theme, language and text size. Run it with `flutter run -d web-server --web-port 8080 --web-hostname 0.0.0.0` (opens on port 8080 in Codespaces).
+- **Tests:** WCAG contrast in all 4 brand × theme combos, Crema round vs Rooibos crisp, breakpoints, Arabic RTL with its own font and no tracking.
+- **CI:** a new `flutter` job checks the generated file is up to date, then runs analyze and test.
+- **Key idea:** the Dart file is generated, never written by hand. Change a token in Figma → export → `npm run tokens:flutter` → PR. Same pipeline, new platform.
+- **Say it:** "Our Flutter theme is generated from the same DTCG files as everything else. A brand is a ThemeExtension instance; components never know which brand they're in."
+- **Next:** 12.5 BrewButton, the first component, with golden tests in the 4 combos.
 
 ---
 

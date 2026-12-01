@@ -42,3 +42,37 @@ jobs:
           npm run -s ask -- components > /dev/null
           npm run -s ask -- tokens ink > /dev/null
           echo "MCP knowledge OK"
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generated Dart tokens match the exported JSON
+        run: |
+          npm ci
+          npm run -s tokens:flutter
+          git diff --exit-code packages/brew_ui/lib/src/tokens || (echo "brew_tokens.g.dart is out of date: run npm run tokens:flutter and commit it" && exit 1)
+
+      - name: brew_ui — analyze and test (contrast, brands, viewports, RTL)
+        working-directory: packages/brew_ui
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Gallery — analyze
+        working-directory: apps/gallery
+        run: |
+          flutter pub get
+          flutter analyze

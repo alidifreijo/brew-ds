@@ -7,7 +7,7 @@
 
 Each brand comes in Light and Dark, from mobile to desktop, in LTR and RTL. Figma is the source of truth for design. This repo holds what Figma exports, plus the layer agents use to read it.
 
-**There is no Flutter code yet, on purpose.** The Flutter layer gets built from scratch on top of these tokens and this catalog. The earlier v3 package (`halo_ui`) was removed before this repo was published.
+**Flutter: tokens and theme are in place, components are next.** `packages/brew_ui` is generated from these tokens; see every token in `apps/gallery`. The earlier v3 package (`halo_ui`) was removed before this repo was published.
 
 ```
 FIGMA (file yaqY7HO9KfYVS1HhA5ZsOV)

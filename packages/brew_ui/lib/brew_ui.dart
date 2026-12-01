@@ -5,6 +5,5 @@
 /// (design-system/tokens/brew). Nothing is hard-coded.
 library;
 
-// 12.2 adds the generated tokens.
-// 12.3 adds BrewTheme.
-// 12.5 adds the first component, BrewButton.
+export 'src/theme/brew_theme.dart';
+export 'src/tokens/brew_tokens.g.dart';
