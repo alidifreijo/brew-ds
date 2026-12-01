@@ -1,0 +1,109 @@
+{
+  "breakpoint": {
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{breakpoint.md}",
+      "$description": "Smallest window width for this mode, in logical px. Mobile below 600, Tablet from 600, Desktop from 1024.",
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "grid": {
+    "columns": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "A count, not a size — stays a raw number.",
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{dimension.64}",
+      "$description": "Outer margin of the page."
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "Space between grid columns and between product cards."
+    },
+    "product-columns": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "A count, not a size — stays a raw number.",
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "layout": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{breakpoint.lg}",
+      "$description": "Content never grows wider than this; it centres."
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{dimension.80}",
+      "$description": "Vertical space between page sections."
+    }
+  },
+  "nav": {
+    "bar-height": {
+      "$type": "dimension",
+      "$value": "{dimension.72}",
+      "$description": "Height of the tab bar (Mobile, Tablet) and the top bar (Desktop)."
+    }
+  },
+  "type": {
+    "display": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.56}",
+        "$description": "Display size per breakpoint."
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{font.line-height.64}",
+        "$description": "Display line height per breakpoint."
+      }
+    },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.24}",
+        "$description": "Title size per breakpoint."
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{font.line-height.32}",
+        "$description": "Title line height per breakpoint."
+      }
+    }
+  },
+  "typography": {
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "{type.display.size}",
+        "fontWeight": 500,
+        "letterSpacing": "{tracking.display}",
+        "lineHeight": 1.1429
+      },
+      "$description": "From text style Type/display. lineHeight is a ratio."
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "{type.title.size}",
+        "fontWeight": 500,
+        "letterSpacing": "{tracking.title}",
+        "lineHeight": 1.3333
+      },
+      "$description": "From text style Type/title. lineHeight is a ratio."
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "color": {
+    "ink": {
+      "$type": "color",
+      "$value": "{color.neutral.50}",
+      "$description": "Headings and main text. AA in every brand and theme."
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$description": "Page background. Light: neutral/300. Dark: neutral/950. Never pure white."
+    },
+    "ghost": {
+      "$type": "color",
+      "$value": "{color.neutral.750}",
+      "$description": "Empty media and image placeholders. Decorative only."
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.neutral.900}",
+      "$description": "Card fill. One step lighter than canvas so the card floats without a dark border."
+    },
+    "halo": {
+      "$type": "color",
+      "$value": "{color.neutral.800}",
+      "$description": "The card ring and the fill of buttons, chips and fields."
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": "{color.neutral.300}",
+      "$description": "Body text, ledes, button labels, placeholders. AA on canvas, surface and halo."
+    },
+    "ink-subtle": {
+      "$type": "color",
+      "$value": "{color.neutral.400}",
+      "$description": "Metadata and tertiary text. Passes AA (≥ 4.5:1) on canvas, surface and halo in both themes; for more hierarchy use size or weight, not a lighter grey."
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": "{color.neutral.700}",
+      "$description": "Decorative only: the Lede line and dividers. Not for outlining controls (below 3:1); use line-control for that."
+    },
+    "line-control": {
+      "$type": "color",
+      "$value": "{color.neutral.500}",
+      "$description": "1px border of fields, ghost buttons, checkboxes and radios: ≥ 3:1 against canvas, surface and halo in both themes (WCAG 1.4.11)."
+    },
+    "surface-disabled": {
+      "$type": "color",
+      "$value": "{color.neutral.800}",
+      "$description": "Solid fill of disabled buttons and fields. Never opacity."
+    },
+    "ink-disabled": {
+      "$type": "color",
+      "$value": "{color.neutral.500}",
+      "$description": "Solid text of disabled controls: ≥ 3:1 on surface-disabled, surface and canvas in both themes, so it reads but looks off. Never opacity on text."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.ink}",
+      "$description": "Focus ring colour: 2px ring after a 2px gap (focus/gap, focus/outer)."
+    },
+    "obsidian": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "Contrast mass: ink button, ink chip, selected checkbox and radio. Light: primary/900 (espresso or garnet). Dark: inverts to neutral/100. One per view."
+    },
+    "on-obsidian": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$description": "Text and icons on obsidian (≥ 16:1)."
+    },
+    "signal": {
+      "$type": "color",
+      "$value": "{color.accent.400}",
+      "$description": "Indicator line or status dot next to text. 3:1 on canvas. Never a fill or a text colour."
+    },
+    "danger-ink": {
+      "$type": "color",
+      "$value": "{color.danger.200}",
+      "$description": "Errors and destructive actions: text and icons. AA ≥ 5:1 on canvas, surface, halo and danger-soft in both themes."
+    },
+    "danger-soft": {
+      "$type": "color",
+      "$value": "{color.danger.900}",
+      "$description": "Errors and destructive actions: fill of chips, notices and states. Always with danger-ink on top."
+    },
+    "warning-ink": {
+      "$type": "color",
+      "$value": "{color.warning.300}",
+      "$description": "Warnings: text and icons. AA ≥ 5:1 on canvas, surface, halo and warning-soft in both themes."
+    },
+    "warning-soft": {
+      "$type": "color",
+      "$value": "{color.warning.900}",
+      "$description": "Warnings: fill of chips, notices and states. Always with warning-ink on top."
+    },
+    "success-ink": {
+      "$type": "color",
+      "$value": "{color.success.300}",
+      "$description": "Confirmations: text and icons. AA ≥ 5:1 on canvas, surface, halo and success-soft in both themes."
+    },
+    "success-soft": {
+      "$type": "color",
+      "$value": "{color.success.900}",
+      "$description": "Confirmations: fill of chips, notices and states. Always with success-ink on top."
+    },
+    "info-ink": {
+      "$type": "color",
+      "$value": "{color.info.200}",
+      "$description": "Neutral information: text and icons. AA ≥ 5:1 on canvas, surface, halo and info-soft in both themes."
+    },
+    "info-soft": {
+      "$type": "color",
+      "$value": "{color.info.900}",
+      "$description": "Neutral information: fill of chips, notices and states. Always with info-ink on top."
+    }
+  },
+  "shadow": {
+    "float": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.45
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 32,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 40,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "lift": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.35
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 6,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 16,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -6,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

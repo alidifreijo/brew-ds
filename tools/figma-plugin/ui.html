@@ -1,0 +1,75 @@
+<style>
+  body { font: 13px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  p { margin: 0 0 12px; color: var(--figma-color-text-secondary); }
+  label { display: block; font-weight: 500; margin-bottom: 4px; }
+  input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--figma-color-border); border-radius: 6px; background: var(--figma-color-bg); color: inherit; font: inherit; }
+  button { margin-top: 12px; width: 100%; padding: 10px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); }
+  button:focus-visible { outline: 2px solid var(--figma-color-border-brand-strong); outline-offset: 2px; }
+  button[disabled] { opacity: .5; cursor: default; }
+  ul { list-style: none; padding: 0; margin: 12px 0 0; max-height: 260px; overflow: auto; border-top: 1px solid var(--figma-color-border); }
+  li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--figma-color-border); font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  li span:last-child { color: var(--figma-color-text-secondary); }
+  .status { margin-top: 10px; min-height: 18px; }
+  .error { color: var(--figma-color-text-danger); }
+</style>
+
+<h1>Export tokens and catalog</h1>
+<p>DTCG 2025.10 tokens (one file per collection and mode, plus a resolver) and catalog.json for agents.</p>
+
+<label for="name">System name</label>
+<input id="name" value="Brew" />
+<label for="link">Figma file link (for the links in catalog.json)</label>
+<input id="link" placeholder="https://www.figma.com/design/…" />
+<button id="go">Export and download .zip</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<ul id="list" aria-label="Exported files"></ul>
+
+<script>
+  const $ = id => document.getElementById(id);
+  $('go').onclick = () => {
+    $('go').disabled = true;
+    $('status').textContent = 'Reading variables…';
+    $('status').className = 'status';
+    parent.postMessage({ pluginMessage: { type: 'export', name: $('name').value.trim() || 'tokens', link: $('link').value.trim() } }, '*');
+  };
+
+  // --- minimal ZIP writer (store, no compression) ---
+  const crcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcTable[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zip(files) {
+    const enc = new TextEncoder(); const parts = []; const central = []; let offset = 0;
+    for (const [name, text] of Object.entries(files)) {
+      const nameB = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+      const local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true); local.setUint16(6, 0x0800, true);
+      local.setUint32(14, crc, true); local.setUint32(18, data.length, true); local.setUint32(22, data.length, true);
+      local.setUint16(26, nameB.length, true);
+      parts.push(new Uint8Array(local.buffer), nameB, data);
+      const cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true); cen.setUint16(8, 0x0800, true);
+      cen.setUint32(16, crc, true); cen.setUint32(20, data.length, true); cen.setUint32(24, data.length, true);
+      cen.setUint16(28, nameB.length, true); cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nameB);
+      offset += 30 + nameB.length + data.length;
+    }
+    const cenSize = central.reduce((s, p) => s + p.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, Object.keys(files).length, true); end.setUint16(10, Object.keys(files).length, true);
+    end.setUint32(12, cenSize, true); end.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+  }
+
+  onmessage = (e) => {
+    const msg = e.data.pluginMessage; if (!msg) return;
+    $('go').disabled = false;
+    if (msg.type === 'error') { $('status').textContent = 'Export failed: ' + msg.message; $('status').className = 'status error'; return; }
+    const files = msg.files;
+    $('list').innerHTML = Object.entries(files).map(([p, t]) => `<li><span>${p}</span><span>${(t.length / 1024).toFixed(1)} KB</span></li>`).join('');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(zip(files));
+    a.download = ($('name').value.trim() || 'tokens').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-tokens.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('status').textContent = `Exported ${Object.keys(files).length} files.`;
+  };
+</script>

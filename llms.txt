@@ -1,0 +1,20 @@
+# Brew design system
+
+> One component library, two brands (Crema for coffee, Rooibos for tea), light and dark, mobile to desktop, LTR and RTL. Tokens and catalog are generated from Figma. No Flutter code yet: every component is designed, none built.
+
+## Start here
+- [AGENTS.md](AGENTS.md): rules for agents, in priority order
+- [catalog.json](design-system/catalog.json): every component, with purpose, notFor, props, slots, tokens, platforms and Figma link
+
+## Tokens (DTCG 2025.10)
+- [Resolver](design-system/tokens/brew/brew.resolver.json): which files to combine for brand × theme × viewport × locale
+- [Primitives](design-system/tokens/brew/tokens/primitives.tokens.json): raw values; never use them in UI code
+- [Brand: Crema](design-system/tokens/brew/tokens/brand/crema.tokens.json) · [Brand: Rooibos](design-system/tokens/brew/tokens/brand/rooibos.tokens.json)
+- [Theme: Light](design-system/tokens/brew/tokens/theme/light.tokens.json) · [Theme: Dark](design-system/tokens/brew/tokens/theme/dark.tokens.json)
+
+## Rules and workflows
+- [Composition rules](design-system/system/composition-rules.md)
+- [Accessibility](design-system/system/accessibility.md)
+- [Build a screen](.ai/skills/build-brew-ui/SKILL.md)
+- [Find a component](.ai/skills/find-component/SKILL.md)
+- [Stress prompts](evals/stress-prompts.md)

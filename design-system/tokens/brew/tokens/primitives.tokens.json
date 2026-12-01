@@ -1,0 +1,2188 @@
+{
+  "color": {
+    "sand": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9765,
+            0.9608
+          ],
+          "alpha": 1,
+          "hex": "#FBF9F5"
+        },
+        "$description": "Sand scale, step 50.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.9373,
+            0.9137
+          ],
+          "alpha": 1,
+          "hex": "#F2EFE9"
+        },
+        "$description": "Sand scale, step 100.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8941,
+            0.8784,
+            0.8471
+          ],
+          "alpha": 1,
+          "hex": "#E4E0D8"
+        },
+        "$description": "Sand scale, step 200.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8235,
+            0.8118,
+            0.7882
+          ],
+          "alpha": 1,
+          "hex": "#D2CFC9"
+        },
+        "$description": "Sand scale, step 300.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "350": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7412,
+            0.7176,
+            0.6784
+          ],
+          "alpha": 1,
+          "hex": "#BDB7AD"
+        },
+        "$description": "Half-step added so every Crema semantic colour sits on the ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.651,
+            0.6275,
+            0.5843
+          ],
+          "alpha": 1,
+          "hex": "#A6A095"
+        },
+        "$description": "Sand scale, step 400.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4706,
+            0.4431,
+            0.4
+          ],
+          "alpha": 1,
+          "hex": "#787166"
+        },
+        "$description": "Sand scale, step 500. Crema neutral.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3961,
+            0.3647,
+            0.3216
+          ],
+          "alpha": 1,
+          "hex": "#655D52"
+        },
+        "$description": "Sand scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3255,
+            0.298,
+            0.2549
+          ],
+          "alpha": 1,
+          "hex": "#534C41"
+        },
+        "$description": "Sand scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "750": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2784,
+            0.251,
+            0.2157
+          ],
+          "alpha": 1,
+          "hex": "#474037"
+        },
+        "$description": "Half-step added so every Crema semantic colour sits on the ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2314,
+            0.2118,
+            0.1843
+          ],
+          "alpha": 1,
+          "hex": "#3B362F"
+        },
+        "$description": "Sand scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1569,
+            0.1412,
+            0.1216
+          ],
+          "alpha": 1,
+          "hex": "#28241F"
+        },
+        "$description": "Sand scale, step 900.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.098,
+            0.0863
+          ],
+          "alpha": 1,
+          "hex": "#1C1916"
+        },
+        "$description": "Sand scale, step 950.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "espresso": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5255,
+            0.4275,
+            0.3725
+          ],
+          "alpha": 1,
+          "hex": "#866D5F"
+        },
+        "$description": "Espresso scale, step 500. Crema primary.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.3529,
+            0.3216
+          ],
+          "alpha": 1,
+          "hex": "#6E5A52"
+        },
+        "$description": "Espresso scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.349,
+            0.2863,
+            0.2627
+          ],
+          "alpha": 1,
+          "hex": "#594943"
+        },
+        "$description": "Espresso scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2549,
+            0.2039,
+            0.1843
+          ],
+          "alpha": 1,
+          "hex": "#41342F"
+        },
+        "$description": "Espresso scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1647,
+            0.1373,
+            0.1176
+          ],
+          "alpha": 1,
+          "hex": "#2A231E"
+        },
+        "$description": "Espresso scale, step 900. Crema obsidian in Light.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "terracotta": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9725,
+            0.9647
+          ],
+          "alpha": 1,
+          "hex": "#FFF8F6"
+        },
+        "$description": "Terracotta scale, step 50.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9216,
+            0.8941
+          ],
+          "alpha": 1,
+          "hex": "#FFEBE4"
+        },
+        "$description": "Terracotta scale, step 100.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.8471,
+            0.8
+          ],
+          "alpha": 1,
+          "hex": "#FED8CC"
+        },
+        "$description": "Terracotta scale, step 200.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9922,
+            0.7608,
+            0.6941
+          ],
+          "alpha": 1,
+          "hex": "#FDC2B1"
+        },
+        "$description": "Terracotta scale, step 300.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9333,
+            0.5137,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#EE8368"
+        },
+        "$description": "Terracotta scale, step 400.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.749,
+            0.3059,
+            0.2157
+          ],
+          "alpha": 1,
+          "hex": "#BF4E37"
+        },
+        "$description": "Earth red: signal (500) and danger (700 / 100).",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6314,
+            0.2431,
+            0.1686
+          ],
+          "alpha": 1,
+          "hex": "#A13E2B"
+        },
+        "$description": "Terracotta scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5098,
+            0.2039,
+            0.149
+          ],
+          "alpha": 1,
+          "hex": "#823426"
+        },
+        "$description": "Terracotta scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.1412,
+            0.1059
+          ],
+          "alpha": 1,
+          "hex": "#5E241B"
+        },
+        "$description": "Terracotta scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2471,
+            0.0941,
+            0.0745
+          ],
+          "alpha": 1,
+          "hex": "#3F1813"
+        },
+        "$description": "Terracotta scale, step 900.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "ochre": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9765,
+            0.9294
+          ],
+          "alpha": 1,
+          "hex": "#FFF9ED"
+        },
+        "$description": "Ochre scale, step 50.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.9333,
+            0.7961
+          ],
+          "alpha": 1,
+          "hex": "#FEEECB"
+        },
+        "$description": "Ochre scale, step 100.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.8667,
+            0.6196
+          ],
+          "alpha": 1,
+          "hex": "#FADD9E"
+        },
+        "$description": "Ochre scale, step 200.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.7922,
+            0.4588
+          ],
+          "alpha": 1,
+          "hex": "#F4CA75"
+        },
+        "$description": "Ochre scale, step 300.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7843,
+            0.6,
+            0.2314
+          ],
+          "alpha": 1,
+          "hex": "#C8993B"
+        },
+        "$description": "Ochre scale, step 400.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5922,
+            0.4157,
+            0.0275
+          ],
+          "alpha": 1,
+          "hex": "#976A07"
+        },
+        "$description": "Ochre: warning (700 / 100).",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4902,
+            0.3412,
+            0.0549
+          ],
+          "alpha": 1,
+          "hex": "#7D570E"
+        },
+        "$description": "Ochre scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3961,
+            0.2784,
+            0.0784
+          ],
+          "alpha": 1,
+          "hex": "#654714"
+        },
+        "$description": "Ochre scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2824,
+            0.2,
+            0.0588
+          ],
+          "alpha": 1,
+          "hex": "#48330F"
+        },
+        "$description": "Ochre scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1882,
+            0.1333,
+            0.0431
+          ],
+          "alpha": 1,
+          "hex": "#30220B"
+        },
+        "$description": "Ochre scale, step 900.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "sage": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.9804,
+            0.9529
+          ],
+          "alpha": 1,
+          "hex": "#F7FAF3"
+        },
+        "$description": "Sage scale, step 50.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9176,
+            0.949,
+            0.8902
+          ],
+          "alpha": 1,
+          "hex": "#EAF2E3"
+        },
+        "$description": "Sage scale, step 100.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8392,
+            0.898,
+            0.7882
+          ],
+          "alpha": 1,
+          "hex": "#D6E5C9"
+        },
+        "$description": "Sage scale, step 200.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7569,
+            0.8431,
+            0.6863
+          ],
+          "alpha": 1,
+          "hex": "#C1D7AF"
+        },
+        "$description": "Sage scale, step 300.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5608,
+            0.6588,
+            0.4824
+          ],
+          "alpha": 1,
+          "hex": "#8FA87B"
+        },
+        "$description": "Sage scale, step 400.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3804,
+            0.4745,
+            0.3098
+          ],
+          "alpha": 1,
+          "hex": "#61794F"
+        },
+        "$description": "Sage: success (700 / 100).",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3098,
+            0.3922,
+            0.2549
+          ],
+          "alpha": 1,
+          "hex": "#4F6441"
+        },
+        "$description": "Sage scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2549,
+            0.3176,
+            0.2157
+          ],
+          "alpha": 1,
+          "hex": "#415137"
+        },
+        "$description": "Sage scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.2275,
+            0.1608
+          ],
+          "alpha": 1,
+          "hex": "#2F3A29"
+        },
+        "$description": "Sage scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.149,
+            0.1059
+          ],
+          "alpha": 1,
+          "hex": "#1F261B"
+        },
+        "$description": "Sage scale, step 900.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "mist": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.9804,
+            0.9882
+          ],
+          "alpha": 1,
+          "hex": "#F6FAFC"
+        },
+        "$description": "Mist scale, step 50.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.9451,
+            0.9647
+          ],
+          "alpha": 1,
+          "hex": "#E7F1F6"
+        },
+        "$description": "Mist scale, step 100.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8196,
+            0.8902,
+            0.9294
+          ],
+          "alpha": 1,
+          "hex": "#D1E3ED"
+        },
+        "$description": "Mist scale, step 200.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7294,
+            0.8275,
+            0.8863
+          ],
+          "alpha": 1,
+          "hex": "#BAD3E2"
+        },
+        "$description": "Mist scale, step 300.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5294,
+            0.6471,
+            0.7137
+          ],
+          "alpha": 1,
+          "hex": "#87A5B6"
+        },
+        "$description": "Mist scale, step 400.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.349,
+            0.4627,
+            0.5294
+          ],
+          "alpha": 1,
+          "hex": "#597687"
+        },
+        "$description": "Mist blue: info (700 / 100).",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2863,
+            0.3804,
+            0.4353
+          ],
+          "alpha": 1,
+          "hex": "#49616F"
+        },
+        "$description": "Mist scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2353,
+            0.3098,
+            0.3569
+          ],
+          "alpha": 1,
+          "hex": "#3C4F5B"
+        },
+        "$description": "Mist scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1647,
+            0.2196,
+            0.2549
+          ],
+          "alpha": 1,
+          "hex": "#2A3841"
+        },
+        "$description": "Mist scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.149,
+            0.1686
+          ],
+          "alpha": 1,
+          "hex": "#1C262B"
+        },
+        "$description": "Mist scale, step 900.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "clay": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9725,
+            0.9647
+          ],
+          "alpha": 1,
+          "hex": "#FFF8F6"
+        },
+        "$description": "Clay scale, step 50.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.9216,
+            0.898
+          ],
+          "alpha": 1,
+          "hex": "#FEEBE5"
+        },
+        "$description": "Clay scale, step 100.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.8471,
+            0.8039
+          ],
+          "alpha": 1,
+          "hex": "#FED8CD"
+        },
+        "$description": "Clay scale, step 200.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9882,
+            0.7647,
+            0.698
+          ],
+          "alpha": 1,
+          "hex": "#FCC3B2"
+        },
+        "$description": "Clay scale, step 300.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8314,
+            0.5647,
+            0.4902
+          ],
+          "alpha": 1,
+          "hex": "#D4907D"
+        },
+        "$description": "Clay scale, step 400.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6353,
+            0.3804,
+            0.3137
+          ],
+          "alpha": 1,
+          "hex": "#A26150"
+        },
+        "$description": "Clay pink: decorative accent and charts. Never carries a status meaning.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5216,
+            0.3137,
+            0.2627
+          ],
+          "alpha": 1,
+          "hex": "#855043"
+        },
+        "$description": "Clay scale, step 600.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.2588,
+            0.2196
+          ],
+          "alpha": 1,
+          "hex": "#6B4238"
+        },
+        "$description": "Clay scale, step 700.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.298,
+            0.1843,
+            0.1569
+          ],
+          "alpha": 1,
+          "hex": "#4C2F28"
+        },
+        "$description": "Clay scale, step 800.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1961,
+            0.1255,
+            0.1059
+          ],
+          "alpha": 1,
+          "hex": "#32201B"
+        },
+        "$description": "Clay scale, step 900.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "rosewood": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9922,
+            0.9725,
+            0.9686
+          ],
+          "alpha": 1,
+          "hex": "#FDF8F7"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.9294,
+            0.9216
+          ],
+          "alpha": 1,
+          "hex": "#F7EDEB"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9216,
+            0.8667,
+            0.8549
+          ],
+          "alpha": 1,
+          "hex": "#EBDDDA"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8745,
+            0.7961,
+            0.7804
+          ],
+          "alpha": 1,
+          "hex": "#DFCBC7"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "350": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7882,
+            0.698,
+            0.6824
+          ],
+          "alpha": 1,
+          "hex": "#C9B2AE"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.6078,
+            0.5882
+          ],
+          "alpha": 1,
+          "hex": "#B49B96"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5294,
+            0.4235,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#876C68"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4392,
+            0.3451,
+            0.3333
+          ],
+          "alpha": 1,
+          "hex": "#705855"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3647,
+            0.2824,
+            0.2745
+          ],
+          "alpha": 1,
+          "hex": "#5D4846"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "750": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3137,
+            0.2392,
+            0.2353
+          ],
+          "alpha": 1,
+          "hex": "#503D3C"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2588,
+            0.2,
+            0.2
+          ],
+          "alpha": 1,
+          "hex": "#423333"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1725,
+            0.1294,
+            0.1333
+          ],
+          "alpha": 1,
+          "hex": "#2C2122"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1255,
+            0.0902,
+            0.0941
+          ],
+          "alpha": 1,
+          "hex": "#201718"
+        },
+        "$description": "Rooibos neutral ramp — warm, garnet-tinted.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "garnet": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9725,
+            0.9765
+          ],
+          "alpha": 1,
+          "hex": "#FFF8F9"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9176,
+            0.9333
+          ],
+          "alpha": 1,
+          "hex": "#FFEAEE"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.8392,
+            0.8667
+          ],
+          "alpha": 1,
+          "hex": "#FED6DD"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9961,
+            0.749,
+            0.7922
+          ],
+          "alpha": 1,
+          "hex": "#FEBFCA"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.4902,
+            0.5686
+          ],
+          "alpha": 1,
+          "hex": "#F17D91"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7412,
+            0.298,
+            0.3961
+          ],
+          "alpha": 1,
+          "hex": "#BD4C65"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6235,
+            0.2314,
+            0.3255
+          ],
+          "alpha": 1,
+          "hex": "#9F3B53"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5176,
+            0.1843,
+            0.2706
+          ],
+          "alpha": 1,
+          "hex": "#842F45"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3804,
+            0.1216,
+            0.1922
+          ],
+          "alpha": 1,
+          "hex": "#611F31"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2667,
+            0.0706,
+            0.1255
+          ],
+          "alpha": 1,
+          "hex": "#441220"
+        },
+        "$description": "Rooibos brand ramp.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    }
+  },
+  "dimension": {
+    "0": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "999": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Pill / fully round.",
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "font": {
+    "size": {
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "22": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "56": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "line-height": {
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "44": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "52": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "64": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "tracking": {
+      "tight": {
+        "$type": "dimension",
+        "$value": {
+          "value": -1,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "snug": {
+        "$type": "dimension",
+        "$value": {
+          "value": -0.25,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "none": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "family": {
+      "inter": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "sans-serif"
+        ],
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "noto-sans-arabic": {
+        "$type": "fontFamily",
+        "$value": [
+          "Noto Sans Arabic",
+          "sans-serif"
+        ],
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    }
+  },
+  "duration": {
+    "80": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "120": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "160": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "240": {
+      "$type": "duration",
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "320": {
+      "$type": "duration",
+      "$value": {
+        "value": 320,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "400": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "easing": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "emphasized": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "snappy": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.3,
+        0,
+        0,
+        1
+      ],
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "opacity": {
+    "0": {
+      "$type": "number",
+      "$value": 0,
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "8": {
+      "$type": "number",
+      "$value": 0.08,
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "16": {
+      "$type": "number",
+      "$value": 0.16,
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "40": {
+      "$type": "number",
+      "$value": 0.4,
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "64": {
+      "$type": "number",
+      "$value": 0.64,
+      "$extensions": {
+        "figma.hidden": true
+      }
+    },
+    "100": {
+      "$type": "number",
+      "$value": 1,
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  }
+}

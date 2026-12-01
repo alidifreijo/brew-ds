@@ -1,0 +1,31 @@
+{
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "{font.family.noto-sans-arabic}",
+      "$description": "Typeface for every text style. Inter covers Latin, Greek and Cyrillic; Arabic switches to Noto Sans Arabic, which is drawn to sit next to Inter."
+    }
+  },
+  "text": {
+    "direction": {
+      "$value": "rtl",
+      "$description": "Reading direction. Code reads it (Flutter Directionality, CSS dir); Figma cannot flip auto layout from a variable, so RTL screens are mirrored by hand.",
+      "$extensions": {
+        "figma.resolvedType": "STRING",
+        "figma.hidden": true
+      }
+    }
+  },
+  "tracking": {
+    "display": {
+      "$type": "dimension",
+      "$value": "{font.tracking.none}",
+      "$description": "Display letter spacing in px. Negative in Latin scripts; 0 in Arabic, because tracking breaks the joins between letters."
+    },
+    "title": {
+      "$type": "dimension",
+      "$value": "{font.tracking.none}",
+      "$description": "Title letter spacing in px. 0 in Arabic for the same reason."
+    }
+  }
+}

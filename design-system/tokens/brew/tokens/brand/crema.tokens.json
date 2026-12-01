@@ -1,0 +1,547 @@
+{
+  "spacing": {
+    "2xs": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$description": "Gap between an icon and its label."
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{dimension.8}",
+      "$description": "Gap inside labels and chips."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{dimension.12}",
+      "$description": "Gap between small controls."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "Horizontal padding of chips; gap between controls."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$description": "Gap between groups of controls."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "Card body padding and the gap from media to text; horizontal padding of buttons and fields."
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{dimension.32}",
+      "$description": "Gap between cards."
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "{dimension.48}",
+      "$description": "Space between blocks of a page."
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": "{dimension.64}",
+      "$description": "Page margins and the air around a stage."
+    },
+    "3xs": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Hairline gaps inside a component (label to helper text)."
+    }
+  },
+  "radius": {
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{dimension.48}",
+      "$description": "Cards and sheets."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{dimension.40}",
+      "$description": "Inner radius of a ringed surface = radius/2xl minus border/lg."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{dimension.32}",
+      "$description": "Nested surfaces that do not touch the frame (loose images, blocks inside media). iOS squircle."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "Menu panel and list group panel. iOS squircle."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "Items inside a menu or list panel = radius/md minus the panel padding."
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{dimension.999}",
+      "$description": "Pills and circles."
+    },
+    "2xs": {
+      "$type": "dimension",
+      "$value": "{dimension.1}",
+      "$description": "Ends of the signal line."
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{dimension.6}",
+      "$description": "Small squircle for the checkbox box. 6 on a 20 box keeps the iOS corner without turning into a circle."
+    }
+  },
+  "border": {
+    "lg": {
+      "$type": "dimension",
+      "$value": "{dimension.6}",
+      "$description": "The brand ring (Crema 6, Rooibos 2). Also used as the ring gap."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{dimension.1}",
+      "$description": "Hairlines and dividers."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Signal and focus strokes."
+    }
+  },
+  "size": {
+    "tap-target": {
+      "$type": "dimension",
+      "$value": "{dimension.48}",
+      "$description": "Minimum touch target. Same in every brand (accessibility)."
+    }
+  },
+  "color": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.sand.50}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.sand.100}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.sand.200}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.sand.300}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "350": {
+        "$type": "color",
+        "$value": "{color.sand.350}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.sand.400}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.sand.500}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.sand.600}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.sand.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "750": {
+        "$type": "color",
+        "$value": "{color.sand.750}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.sand.800}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.sand.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.sand.950}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "primary": {
+      "500": {
+        "$type": "color",
+        "$value": "{color.espresso.500}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.espresso.600}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.espresso.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.espresso.800}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.espresso.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "accent": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.terracotta.50}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.terracotta.100}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.terracotta.200}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.terracotta.300}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.terracotta.400}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.terracotta.500}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.terracotta.600}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.terracotta.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.terracotta.800}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.terracotta.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "danger": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.terracotta.100}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.terracotta.200}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.terracotta.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.terracotta.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "warning": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.ochre.100}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.ochre.200}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.ochre.300}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.ochre.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.ochre.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "success": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.sage.100}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.sage.200}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.sage.300}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.sage.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.sage.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "info": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.mist.100}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.mist.200}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.mist.300}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.mist.700}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.mist.900}",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    }
+  },
+  "icon": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "Inline icons next to small text."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$description": "Default icon in buttons, list rows and fields."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{dimension.24}",
+      "$description": "Navigation and icon buttons."
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "{duration.120}",
+        "$description": "Hover, press, toggles. Rooibos is snappier.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "{duration.240}",
+        "$description": "Most transitions: menus, chips, lift.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "{duration.400}",
+        "$description": "Sheets and dialogs entering.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.emphasized}",
+      "$description": "One curve per brand. Crema is soft; Rooibos is crisp.",
+      "$extensions": {
+        "figma.hidden": true
+      }
+    }
+  },
+  "opacity": {
+    "scrim": {
+      "$type": "number",
+      "$value": "{opacity.40}",
+      "$description": "Dimmed background behind sheets and dialogs."
+    },
+    "hover": {
+      "$type": "number",
+      "$value": "{opacity.8}",
+      "$description": "State layer on hover."
+    },
+    "pressed": {
+      "$type": "number",
+      "$value": "{opacity.16}",
+      "$description": "State layer on press."
+    }
+  },
+  "focus": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Space between a control and its focus ring."
+    },
+    "outer": {
+      "$type": "dimension",
+      "$value": "{dimension.4}",
+      "$description": "Outer edge of the focus ring = focus/gap + border/md (2px ring)."
+    }
+  }
+}

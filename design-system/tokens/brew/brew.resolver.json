@@ -1,0 +1,112 @@
+{
+  "name": "Brew",
+  "version": "2025-10-01",
+  "sets": {
+    "primitives": {
+      "sources": [
+        {
+          "$ref": "./tokens/primitives.tokens.json"
+        }
+      ]
+    },
+    "typography": {
+      "sources": [
+        {
+          "$ref": "./tokens/typography.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "default": "crema",
+      "contexts": {
+        "crema": [
+          {
+            "$ref": "./tokens/brand/crema.tokens.json"
+          }
+        ],
+        "rooibos": [
+          {
+            "$ref": "./tokens/brand/rooibos.tokens.json"
+          }
+        ]
+      }
+    },
+    "theme": {
+      "default": "light",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./tokens/theme/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./tokens/theme/dark.tokens.json"
+          }
+        ]
+      }
+    },
+    "locale": {
+      "default": "en-ltr",
+      "contexts": {
+        "en-ltr": [
+          {
+            "$ref": "./tokens/locale/en-ltr.tokens.json"
+          }
+        ],
+        "es-ltr": [
+          {
+            "$ref": "./tokens/locale/es-ltr.tokens.json"
+          }
+        ],
+        "ar-rtl": [
+          {
+            "$ref": "./tokens/locale/ar-rtl.tokens.json"
+          }
+        ]
+      }
+    },
+    "viewport": {
+      "default": "mobile",
+      "contexts": {
+        "mobile": [
+          {
+            "$ref": "./tokens/viewport/mobile.tokens.json"
+          }
+        ],
+        "tablet": [
+          {
+            "$ref": "./tokens/viewport/tablet.tokens.json"
+          }
+        ],
+        "desktop": [
+          {
+            "$ref": "./tokens/viewport/desktop.tokens.json"
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitives"
+    },
+    {
+      "$ref": "#/sets/typography"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/modifiers/locale"
+    },
+    {
+      "$ref": "#/modifiers/viewport"
+    }
+  ]
+}

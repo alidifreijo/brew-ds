@@ -1,0 +1,71 @@
+# Brew — learning path
+
+The route we followed to build Brew, one chapter at a time. When a chapter closes, it gets documented in Figma. Each entry: what we did, the key idea, and the one sentence to say in an interview.
+
+| # | Chapter | Status | In Figma |
+|---|---|---|---|
+| 1 | Token architecture | done | partly (Tokens page) |
+| 2 | Multi-brand: Crema + Rooibos | done | partly |
+| 3 | Colour ramps with even luminance | done | yes (Colour ramps board) |
+| 4 | Component documentation | done | yes (doc frames) |
+| 5 | Accessibility and platform best practices | done | partly |
+| 6 | DTCG export and the resolver | done | no |
+| 7 | Our own Figma plugin | done | no |
+| 8 | The agent layer | done | no |
+| 9 | First real export, Halo → Crema | done | no |
+| 10 | Repo on GitHub: PRs, CI, issues, changelog | in progress | no |
+| 11 | Ways of working: 1 designer + 4 devs, 2 products live | discussed | no |
+| 12 | Flutter from scratch | next | no |
+
+---
+
+## 1. Token architecture
+- **What:** five collections. Primitives (raw values, hidden) → Brand (Crema | Rooibos) → Theme (Light | Dark). Viewport (mobile | tablet | desktop) and Locale (en, es, ar) sit on the side and alias Primitives.
+- **Key idea:** each layer answers one question. Primitives: what values exist? Brand: which ones does this brand pick? Theme: what does each role mean in light or dark? Components only read the last layer.
+- **Naming:** t-shirt sizes (`spacing/xs…4xl`, `radius/2xs…2xl`) for semantic scales; numbers (`dimension/16`) only in primitives.
+- **Say it:** "Components never know the brand. A brand difference is always a token difference."
+
+## 2. Multi-brand
+- **What:** we invented Rooibos (tea): garnet, crisp corners, thinner strokes, snappier motion. Same components, different Brand mode.
+- **Key idea:** if you need an `if (brand == rooibos)` in a component, the token architecture is missing a token.
+
+## 3. Colour ramps
+- **What:** every ramp step has the same luminance across hues (the USWDS "magic number" idea). Step 500 passes AA on white, 50–400 pass AA on black, and any two steps 500 apart pass AA.
+- **Say it:** "Accessibility is built into the ramp, so designers pick by step number, not by eye."
+
+## 4. Component documentation
+- **What:** a doc frame per component: anatomy, variants, states, do/don't, **notFor**, a brand × theme matrix, a platforms table (iOS / Android / Web), text scaling, and a Flutter proposal.
+- **Key idea:** "notFor" is the most useful line: it sends people (and agents) to the right component.
+
+## 5. Accessibility and platform best practices
+- **What:** a raw-value audit; new token families (motion, opacity, icon, focus); the focus ring (2px gap + 2px ring); text scaling to 200% using min-height + hug instead of fixed heights.
+- **Lesson:** fixed heights break at 200%; the tab bar needs a Large Content Viewer pattern.
+
+## 6. DTCG export and the resolver
+- **What:** tokens exported in the W3C DTCG 2025.10 format: `$type`, `$value`, aliases as `{a.b}`, composites (typography, shadow). The resolver file says which files to combine for each brand × theme × viewport × locale (36 combinations).
+- **Say it:** "One JSON standard, any platform: Flutter, web, iOS read the same source."
+
+## 7. Our own Figma plugin
+- **What:** Brew Token Exporter, built on the Figma Plugin API. Reads variables, text and effect styles, and components; writes the DTCG files plus `catalog.json`; downloads a zip.
+- **Install:** Figma desktop → Plugins → Development → Import plugin from manifest.
+- **Lesson:** Figma escapes quotes in descriptions (`&#39;`); scripts must decode before writing back, or escaping stacks up.
+
+## 8. The agent layer
+- **What:** AGENTS.md (rules in priority order), `catalog.json` (machine-readable components), skills (find-component, build-brew-ui), `llms.txt`, stress prompts (try to break the system), an MCP server agents can query.
+- **Say it:** "Agents shouldn't guess. The system tells them what exists, what it's for and what it's not for."
+
+## 9. First real export, Halo → Crema
+- **What:** renamed the coffee brand everywhere; imported the first export made by the plugin; compared it with the script-generated files (166 identical, 0 real value changes).
+- **Key idea:** Figma owns design facts, the repo owns code facts (built or not), and `merge_figma_export.py` joins them.
+
+## 10. Repo on GitHub
+- **What:** private repo, `main` protected, everything through Pull Requests. CI (GitHub Actions) checks every PR. CODEOWNERS says who reviews what. Issue templates for component requests, token changes and bugs.
+- **Changelog vs backlog:** the changelog lives in the repo and is generated from commit messages; the backlog lives in GitHub Issues + Projects (or Jira), not in the repo.
+
+## 11. Ways of working (scenario: 1 designer + 4 devs, 2 products live)
+- **Roles:** DS lead (Figma, tokens, triage), 2 component devs, 1 platform dev (tokens pipeline, CI, releases), 1 rotating support dev. A "DS champion" in each product.
+- **Rituals:** weekly triage, component lifecycle (proposed → designed → in dev → beta → stable → deprecated), design–dev pairing per component, release every 2 weeks, majors at most once a quarter, monthly demo.
+- **Say it:** "With products in production, the design system is a product: it has users, versions, support and metrics."
+
+## 12. Flutter from scratch (next)
+- `packages/brew_ui`, a generator that reads `brew.resolver.json` and writes one ThemeExtension per brand × theme, breakpoints from Viewport, Directionality from Locale, then components one by one with golden tests.
