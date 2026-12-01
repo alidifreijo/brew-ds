@@ -56,6 +56,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.50.1'   # pinned: golden images must render with the same engine
           cache: true
 
       - name: Generated Dart tokens match the exported JSON
@@ -70,6 +71,13 @@ jobs:
           flutter pub get
           flutter analyze
           flutter test
+
+      - name: If a golden image changed, attach the before/after images to the run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: packages/brew_ui/test/failures/
 
       - name: Gallery — analyze
         working-directory: apps/gallery

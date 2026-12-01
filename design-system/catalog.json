@@ -138,8 +138,8 @@
       "textScaling": "Height hugs the text with a minimum of size/tap-target, so the component grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewButton(label: 'Add to cart', variant: BrewButtonVariant.soft | ink | ghost, danger: false, loading: false, icon: LucideIcons.arrowRight, onPressed: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewButton"
       },
       "figma": {
         "node": "5:102",

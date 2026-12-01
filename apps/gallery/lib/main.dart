@@ -160,6 +160,12 @@ class GalleryPage extends StatelessWidget {
                   ),
                   gap,
                   _Section(
+                    title: 'Button',
+                    note: 'BrewButton: Soft, Ink and Ghost; Danger; disabled and loading. Hover, press and Tab to see the states.',
+                    child: _Buttons(locale: locale),
+                  ),
+                  gap,
+                  _Section(
                     title: 'Colour',
                     note: 'Theme layer: the only colours components may use.',
                     child: _Swatches(colors: t.colors),
@@ -443,20 +449,10 @@ class _PreviewCard extends StatelessWidget {
                       style: text.bodyMedium?.copyWith(color: t.colorInkMuted),
                     ),
                     SizedBox(height: t.spacingXl),
-                    Container(
-                      constraints: BoxConstraints(minHeight: t.sizeTapTarget),
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(horizontal: t.spacingXl),
-                      decoration: BoxDecoration(
-                        color: t.colorObsidian,
-                        borderRadius: BorderRadius.circular(t.radiusFull),
-                      ),
-                      child: Text(
-                        _button[locale.name]!,
-                        style: text.labelLarge?.copyWith(
-                          color: t.colorOnObsidian,
-                        ),
-                      ),
+                    BrewButton(
+                      label: _button[locale.name]!,
+                      variant: BrewButtonVariant.ink,
+                      onPressed: () {},
                     ),
                   ],
                 ),
@@ -722,6 +718,59 @@ class _MotionState extends State<_Motion> {
         Text(
           'fast ${t.motionDurationFast.inMilliseconds} ms · base ${t.motionDurationBase.inMilliseconds} ms · slow ${t.motionDurationSlow.inMilliseconds} ms',
           style: text.bodySmall?.copyWith(color: t.colorInkMuted),
+        ),
+      ],
+    );
+  }
+}
+
+class _Buttons extends StatelessWidget {
+  const _Buttons({required this.locale});
+  final BrewLocale locale;
+
+  static const _copy = {
+    'add': {
+      'en-ltr': 'Add to cart',
+      'es-ltr': 'Añadir a la cesta',
+      'ar-rtl': 'أضف إلى السلة',
+    },
+    'delete': {
+      'en-ltr': 'Delete address',
+      'es-ltr': 'Borrar dirección',
+      'ar-rtl': 'احذف العنوان',
+    },
+    'off': {'en-ltr': 'Sold out', 'es-ltr': 'Agotado', 'ar-rtl': 'نفدت الكمية'},
+    'busy': {'en-ltr': 'Paying', 'es-ltr': 'Pagando', 'ar-rtl': 'جارٍ الدفع'},
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    String c(String k) => _copy[k]![locale.name]!;
+    return Wrap(
+      spacing: t.spacingMd,
+      runSpacing: t.spacingMd,
+      children: [
+        for (final v in BrewButtonVariant.values)
+          BrewButton(
+            label: c('add'),
+            variant: v,
+            icon: Icons.arrow_forward,
+            onPressed: () {},
+          ),
+        for (final v in BrewButtonVariant.values)
+          BrewButton(
+            label: c('delete'),
+            variant: v,
+            danger: true,
+            onPressed: () {},
+          ),
+        BrewButton(label: c('off'), onPressed: null),
+        BrewButton(
+          label: c('busy'),
+          variant: BrewButtonVariant.ink,
+          loading: true,
+          onPressed: () {},
         ),
       ],
     );

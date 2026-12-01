@@ -2,6 +2,17 @@
 
 The route we followed to build Brew, one chapter at a time. When a chapter closes, it gets documented in Figma. Each entry: what we did, the key idea, and the one sentence to say in an interview.
 
+## The whole pipeline
+
+```mermaid
+flowchart TD
+  F["Figma<br/>variables, components, docs"] --> P["Brew Token Exporter plugin<br/>DTCG tokens + catalog"]
+  P --> R["brew-ds repo on GitHub<br/>branches, PRs, agent layer"]
+  R --> CI["CI robot<br/>checks every PR"]
+  R --> G["Flutter generator<br/>JSON → Dart"]
+  G --> A["Flutter gallery<br/>2 brands, 2 themes, 3 languages"]
+```
+
 | # | Chapter | Status | In Figma |
 |---|---|---|---|
 | 1 | Token architecture | done | partly (Tokens page) |
@@ -15,7 +26,7 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 | 9 | First real export, Halo → Crema | done | no |
 | 10 | Repo on GitHub: PRs, CI, issues, changelog | done | no |
 | 11 | Ways of working: 1 designer + 4 devs, 2 products live | discussed | no |
-| 12 | Flutter from scratch | in progress (12.1–12.4 done) | no |
+| 12 | Flutter from scratch | in progress (12.1–12.5 done) | no |
 
 ---
 
@@ -62,7 +73,7 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 - **What:** private repo `alidifreijo/brew-ds`, managed 100% from the browser (work laptop: no installs, no shared credentials). Normal web upload skips hidden folders, so `.github`, `.ai` and `.gitignore` went in through github.dev (press `.` in the repo).
 - **Flow:** branch → change → PR (the template asks what, type, Figma, checklist) → CI check → squash and merge → delete the branch.
 - **CI:** GitHub Actions runs `checks.yml` on every PR: tokens resolve in 36 combinations, every component has a level, the MCP knowledge loads.
-- **Protection:** ruleset "protect main": PR required, status check `tokens-and-catalog` required, no deletions, no force pushes. Required approvals: 0 alone; 1 + CODEOWNERS in a team.
+- **Protection:** ruleset "protect main": PR required, status check `tokens-and-catalog` required, no deletions, no force pushes. Required approvals: 0 alone; 1 + CODEOWNERS in a team. Required checks: `tokens-and-catalog` and `flutter`. **Limit:** on a private repo of a free personal account GitHub stores rulesets but does not enforce them (needs Pro, Team or Enterprise, or a public repo). In a company plan, a red check blocks the merge.
 - **Squash and merge:** one PR = one commit on `main`. The PR title must follow Conventional Commits (`docs:`, `feat(tokens):`…) because the changelog is generated from it. After a squash, the old branch looks "ahead": normal, safe to delete.
 - **Changelog vs backlog:** the changelog lives in the repo, generated from commit messages; the backlog lives in GitHub Issues + Projects (or Jira), not in the repo.
 - **Say it:** "main is protected: every change is a PR that a robot has checked and someone has reviewed."
@@ -85,7 +96,15 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 - **CI:** a new `flutter` job checks the generated file is up to date, then runs analyze and test.
 - **Key idea:** the Dart file is generated, never written by hand. Change a token in Figma → export → `npm run tokens:flutter` → PR. Same pipeline, new platform.
 - **Say it:** "Our Flutter theme is generated from the same DTCG files as everything else. A brand is a ThemeExtension instance; components never know which brand they're in."
-- **Next:** 12.5 BrewButton, the first component, with golden tests in the 4 combos.
+- **12.5 BrewButton:** the first component, built straight from its catalog entry (purpose, variants, states, platforms, text scaling).
+  - Anatomy → code: Variant (Soft | Ink | Ghost) and Tone (Danger) become parameters; State is not a parameter, it comes from interaction (hover, pressed, focus) or `onPressed: null` (disabled).
+  - Every value is a token: `radius/full`, `size/tap-target`, `spacing/xl`, `motion/duration/fast`, `opacity/pressed`, `focus/gap` + `focus/outer`.
+  - Accessibility: semantics (button, label, enabled), keyboard (Tab, Enter, Space), 48 minimum, grows at 200% text, icon mirrors in RTL, haptics on iOS.
+  - Tests (13): golden images in the 4 brand × theme combos, Flutter's accessibility guidelines (tap target, labels, text contrast) in the 4 combos, tap, keyboard, screen reader, 200%, RTL.
+  - The tests caught a real bug: the button stretched to fill its parent. Fixed before anyone saw it.
+  - `merge_figma_export.py --refresh` flips Button to `built` in the catalog, so agents know it exists.
+  - **Say it:** "A Figma variant becomes a parameter; a Figma state becomes behaviour. Golden tests in every brand and theme catch visual regressions; Flutter's accessibility guidelines run as tests."
+- **Next:** the rest of phase 1 (Icon Button, Text Button, Field, Toggle), each one the same recipe.
 
 ---
 
