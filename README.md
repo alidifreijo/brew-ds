@@ -7,7 +7,7 @@
 
 Each brand comes in Light and Dark, from mobile to desktop, in LTR and RTL. Figma is the source of truth for design. This repo holds what Figma exports, plus the layer agents use to read it.
 
-**There is no Flutter code yet, on purpose.** The Flutter layer gets built from scratch on top of these tokens and this catalog. The earlier v3 package (`halo_ui`) is in git history if you want to compare.
+**There is no Flutter code yet, on purpose.** The Flutter layer gets built from scratch on top of these tokens and this catalog. The earlier v3 package (`halo_ui`) was removed before this repo was published.
 
 ```
 FIGMA (file yaqY7HO9KfYVS1HhA5ZsOV)
@@ -45,7 +45,7 @@ Register the MCP server in Claude Code: `claude mcp add brew -- node tools/mcp/s
 
 ## Other files
 
-- `design-system/HALO.md`: the original style guide that Crema grew from.
+- `design-system/CREMA.md`: the original style guide that Crema grew from.
 - `design-system/system/`: composition and accessibility rules the catalog can't express.
 - `design-system/catalog.levels.json`: atom / molecule / organism for each component (repo-side, not in Figma).
 - Lowercase `color/halo` is a token (the white ring), not the old brand name.
