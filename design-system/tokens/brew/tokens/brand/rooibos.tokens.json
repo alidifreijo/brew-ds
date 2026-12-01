@@ -477,6 +477,11 @@
       "$type": "dimension",
       "$value": "{dimension.24}",
       "$description": "Navigation and icon buttons."
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": "{dimension.2}",
+      "$description": "Stroke of drawn icons and progress indicators (spinner). 2 in every brand: Rooibos keeps thin borders, but a 1px arc is barely visible. Never use border/* for icons."
     }
   },
   "motion": {
