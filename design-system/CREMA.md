@@ -1,6 +1,6 @@
-> Source of truth for the visual language. Written by Ali in the Halo style guide (Claude Design); copied here verbatim so agents and the MCP server can read it. The Flutter mapping of each term is in `components/*/metadata.json`.
+> Source of truth for the visual language of **Crema**, the coffee brand of Brew. It started as the "Halo" style guide (Claude Design); the brand was renamed Crema in December 2026. Lowercase `halo` below is the white ring (`color/halo`), not the brand.
 
-# Halo
+# Crema
 
 Halo es una guía de estilo UI suave, mínima y cuidada. Todo se construye con tres gestos: **radios grandes que encajan entre sí**, **aire generoso** y **un marco blanco (el halo) que recorta cada card sobre un fondo greige**. El color casi no existe: neutros cálidos, una masa espresso y un hilo terracota.
 
