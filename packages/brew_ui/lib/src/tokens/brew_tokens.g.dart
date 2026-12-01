@@ -70,6 +70,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
     required this.iconSm,
     required this.iconMd,
     required this.iconLg,
+    required this.iconStroke,
     required this.motionDurationFast,
     required this.motionDurationBase,
     required this.motionDurationSlow,
@@ -229,6 +230,9 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
   /// Navigation and icon buttons.
   final double iconLg;
 
+  /// Stroke of drawn icons and progress indicators (spinner). 2 in every brand: Rooibos keeps thin borders, but a 1px arc is barely visible. Never use border/* for icons.
+  final double iconStroke;
+
   /// Hover, press, toggles. Rooibos is snappier.
   final Duration motionDurationFast;
 
@@ -308,6 +312,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
     iconSm: 16.0,
     iconMd: 20.0,
     iconLg: 24.0,
+    iconStroke: 2.0,
     motionDurationFast: Duration(milliseconds: 120),
     motionDurationBase: Duration(milliseconds: 240),
     motionDurationSlow: Duration(milliseconds: 400),
@@ -371,6 +376,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
     iconSm: 16.0,
     iconMd: 20.0,
     iconLg: 24.0,
+    iconStroke: 2.0,
     motionDurationFast: Duration(milliseconds: 120),
     motionDurationBase: Duration(milliseconds: 240),
     motionDurationSlow: Duration(milliseconds: 400),
@@ -434,6 +440,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
     iconSm: 16.0,
     iconMd: 20.0,
     iconLg: 24.0,
+    iconStroke: 2.0,
     motionDurationFast: Duration(milliseconds: 80),
     motionDurationBase: Duration(milliseconds: 160),
     motionDurationSlow: Duration(milliseconds: 320),
@@ -497,6 +504,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
     iconSm: 16.0,
     iconMd: 20.0,
     iconLg: 24.0,
+    iconStroke: 2.0,
     motionDurationFast: Duration(milliseconds: 80),
     motionDurationBase: Duration(milliseconds: 160),
     motionDurationSlow: Duration(milliseconds: 320),
@@ -581,6 +589,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
     double? iconSm,
     double? iconMd,
     double? iconLg,
+    double? iconStroke,
     Duration? motionDurationFast,
     Duration? motionDurationBase,
     Duration? motionDurationSlow,
@@ -642,6 +651,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
         iconSm: iconSm ?? this.iconSm,
         iconMd: iconMd ?? this.iconMd,
         iconLg: iconLg ?? this.iconLg,
+        iconStroke: iconStroke ?? this.iconStroke,
         motionDurationFast: motionDurationFast ?? this.motionDurationFast,
         motionDurationBase: motionDurationBase ?? this.motionDurationBase,
         motionDurationSlow: motionDurationSlow ?? this.motionDurationSlow,
@@ -707,6 +717,7 @@ class BrewTokens extends ThemeExtension<BrewTokens> {
       iconSm: lerpDouble(iconSm, other.iconSm, t)!,
       iconMd: lerpDouble(iconMd, other.iconMd, t)!,
       iconLg: lerpDouble(iconLg, other.iconLg, t)!,
+      iconStroke: lerpDouble(iconStroke, other.iconStroke, t)!,
       motionDurationFast: t < 0.5 ? motionDurationFast : other.motionDurationFast,
       motionDurationBase: t < 0.5 ? motionDurationBase : other.motionDurationBase,
       motionDurationSlow: t < 0.5 ? motionDurationSlow : other.motionDurationSlow,
