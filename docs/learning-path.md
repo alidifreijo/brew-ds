@@ -13,7 +13,7 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 | 7 | Our own Figma plugin | done | no |
 | 8 | The agent layer | done | no |
 | 9 | First real export, Halo → Crema | done | no |
-| 10 | Repo on GitHub: PRs, CI, issues, changelog | in progress | no |
+| 10 | Repo on GitHub: PRs, CI, issues, changelog | done | no |
 | 11 | Ways of working: 1 designer + 4 devs, 2 products live | discussed | no |
 | 12 | Flutter from scratch | next | no |
 
@@ -59,8 +59,13 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 - **Key idea:** Figma owns design facts, the repo owns code facts (built or not), and `merge_figma_export.py` joins them.
 
 ## 10. Repo on GitHub
-- **What:** private repo, `main` protected, everything through Pull Requests. CI (GitHub Actions) checks every PR. CODEOWNERS says who reviews what. Issue templates for component requests, token changes and bugs.
-- **Changelog vs backlog:** the changelog lives in the repo and is generated from commit messages; the backlog lives in GitHub Issues + Projects (or Jira), not in the repo.
+- **What:** private repo `alidifreijo/brew-ds`, managed 100% from the browser (work laptop: no installs, no shared credentials). Normal web upload skips hidden folders, so `.github`, `.ai` and `.gitignore` went in through github.dev (press `.` in the repo).
+- **Flow:** branch → change → PR (the template asks what, type, Figma, checklist) → CI check → squash and merge → delete the branch.
+- **CI:** GitHub Actions runs `checks.yml` on every PR: tokens resolve in 36 combinations, every component has a level, the MCP knowledge loads.
+- **Protection:** ruleset "protect main": PR required, status check `tokens-and-catalog` required, no deletions, no force pushes. Required approvals: 0 alone; 1 + CODEOWNERS in a team.
+- **Squash and merge:** one PR = one commit on `main`. The PR title must follow Conventional Commits (`docs:`, `feat(tokens):`…) because the changelog is generated from it. After a squash, the old branch looks "ahead": normal, safe to delete.
+- **Changelog vs backlog:** the changelog lives in the repo, generated from commit messages; the backlog lives in GitHub Issues + Projects (or Jira), not in the repo.
+- **Say it:** "main is protected: every change is a PR that a robot has checked and someone has reviewed."
 
 ## 11. Ways of working (scenario: 1 designer + 4 devs, 2 products live)
 - **Roles:** DS lead (Figma, tokens, triage), 2 component devs, 1 platform dev (tokens pipeline, CI, releases), 1 rotating support dev. A "DS champion" in each product.
