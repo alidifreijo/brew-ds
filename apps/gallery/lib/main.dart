@@ -166,6 +166,36 @@ class GalleryPage extends StatelessWidget {
                   ),
                   gap,
                   _Section(
+                    title: 'Toggle',
+                    note: 'BrewToggle: tap the whole row, or Tab and Space. In Arabic the switch moves to the left.',
+                    child: _Toggles(locale: locale),
+                  ),
+                  gap,
+                  _Section(
+                    title: 'Icon button',
+                    note: 'BrewIconButton: 48 on touch, 40 on desktop toolbars. Hover for the tooltip; the label is what screen readers say.',
+                    child: _IconButtons(),
+                  ),
+                  gap,
+                  _Section(
+                    title: 'Forms and status',
+                    note: 'Text Button, Chip, Badge, Checkbox, Radio and Field. Try Tab, Space and the arrow keys; switch to Arabic.',
+                    child: _Phase2(),
+                  ),
+                  gap,
+                  _Section(
+                    title: 'Shop and lists',
+                    note: 'Card, Quantity Stepper, List, Menu, and Sheet or Dialog. "Choose grind" opens a sheet on mobile and tablet, a dialog on desktop: resize the window.',
+                    child: _Phase3(),
+                  ),
+                  gap,
+                  _Section(
+                    title: 'Navigation',
+                    note: 'Top Bar with Nav Links on desktop, floating Tab Bar on mobile and tablet. Tab through them; switch to Arabic to see the order reverse.',
+                    child: _Navigation(),
+                  ),
+                  gap,
+                  _Section(
                     title: 'Colour',
                     note: 'Theme layer: the only colours components may use.',
                     child: _Swatches(colors: t.colors),
@@ -771,6 +801,465 @@ class _Buttons extends StatelessWidget {
           variant: BrewButtonVariant.ink,
           loading: true,
           onPressed: () {},
+        ),
+      ],
+    );
+  }
+}
+
+class _Toggles extends StatefulWidget {
+  const _Toggles({required this.locale});
+  final BrewLocale locale;
+
+  @override
+  State<_Toggles> createState() => _TogglesState();
+}
+
+class _TogglesState extends State<_Toggles> {
+  bool roast = true, orders = false;
+
+  static const _copy = {
+    'roast': {
+      'en-ltr': 'Roast-day reminders',
+      'es-ltr': 'Aviso del día de tueste',
+      'ar-rtl': 'تذكير بيوم التحميص',
+    },
+    'roastDesc': {
+      'en-ltr': 'A message the day we roast your coffee',
+      'es-ltr': 'Un mensaje el día que tostamos tu café',
+      'ar-rtl': 'رسالة في اليوم الذي نحمّص فيه قهوتك',
+    },
+    'orders': {
+      'en-ltr': 'Order updates',
+      'es-ltr': 'Novedades del pedido',
+      'ar-rtl': 'تحديثات الطلب',
+    },
+    'offers': {
+      'en-ltr': 'Offers (not available)',
+      'es-ltr': 'Ofertas (no disponible)',
+      'ar-rtl': 'العروض (غير متاحة)',
+    },
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    String c(String k) => _copy[k]![widget.locale.name]!;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Column(
+        children: [
+          BrewToggle(
+            value: roast,
+            label: c('roast'),
+            description: c('roastDesc'),
+            onChanged: (v) => setState(() => roast = v),
+          ),
+          BrewToggle(
+            value: orders,
+            label: c('orders'),
+            onChanged: (v) => setState(() => orders = v),
+          ),
+          BrewToggle(value: true, label: c('offers'), onChanged: null),
+        ],
+      ),
+    );
+  }
+}
+
+class _IconButtons extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final size in BrewIconButtonSize.values)
+          Padding(
+            padding: EdgeInsets.only(bottom: t.spacingMd),
+            child: Wrap(
+              spacing: t.spacingMd,
+              children: [
+                BrewIconButton(
+                  icon: Icons.favorite_border,
+                  label: 'Save to favourites',
+                  size: size,
+                  onPressed: () {},
+                ),
+                BrewIconButton(
+                  icon: Icons.shopping_bag_outlined,
+                  label: 'Open cart',
+                  variant: BrewButtonVariant.ink,
+                  size: size,
+                  onPressed: () {},
+                ),
+                BrewIconButton(
+                  icon: Icons.tune,
+                  label: 'Filter',
+                  variant: BrewButtonVariant.ghost,
+                  size: size,
+                  onPressed: () {},
+                ),
+                BrewIconButton(
+                  icon: Icons.close,
+                  label: 'Close',
+                  size: size,
+                  onPressed: null,
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Phase2 extends StatefulWidget {
+  @override
+  State<_Phase2> createState() => _Phase2State();
+}
+
+class _Phase2State extends State<_Phase2> {
+  final notes = {'Chocolatey': true, 'Fruity': false, 'Floral': false};
+  String grind = 'espresso';
+  String postcode = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final all = notes.values.every((v) => v)
+        ? true
+        : (notes.values.any((v) => v) ? null : false);
+    return Wrap(
+      spacing: t.spacing3xl,
+      runSpacing: t.spacing2xl,
+      children: [
+        SizedBox(
+          width: 360,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(
+                spacing: t.spacingXs,
+                runSpacing: t.spacingXs,
+                children: [
+                  const BrewChip(label: 'New roast', dot: true),
+                  const BrewChip(label: 'Best seller', tone: BrewChipTone.ink),
+                  const BrewChip(
+                    label: 'Low stock',
+                    tone: BrewChipTone.warning,
+                  ),
+                  const BrewChip(label: 'In stock', tone: BrewChipTone.success),
+                ],
+              ),
+              SizedBox(height: t.spacingLg),
+              Row(
+                children: [
+                  BrewBadged(
+                    badge: const BrewBadge.count(2),
+                    semanticsValue: '2 items',
+                    child: BrewIconButton(
+                      icon: Icons.shopping_bag_outlined,
+                      label: 'Open cart',
+                      onPressed: () {},
+                    ),
+                  ),
+                  SizedBox(width: t.spacingLg),
+                  BrewBadged(
+                    badge: const BrewBadge.dot(),
+                    child: BrewIconButton(
+                      icon: Icons.mail_outline,
+                      label: 'Messages',
+                      onPressed: () {},
+                    ),
+                  ),
+                  const Spacer(),
+                  BrewTextButton(
+                    label: 'View all',
+                    trailingIcon: Icons.arrow_forward,
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+              SizedBox(height: t.spacingLg),
+              BrewTextField(
+                label: 'Postcode',
+                hint: '08013',
+                helper: 'Five digits.',
+                errorText:
+                    postcode.isNotEmpty &&
+                        !RegExp(r'^\d{5}$').hasMatch(postcode)
+                    ? 'Enter a postcode with 5 digits.'
+                    : null,
+                keyboardType: TextInputType.number,
+                onChanged: (v) => setState(() => postcode = v),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          width: 320,
+          child: BrewCheckboxGroup(
+            legend: 'Flavour notes',
+            helper: 'Pick as many as you like.',
+            children: [
+              BrewCheckbox(
+                value: all,
+                label: 'All notes',
+                onChanged: (v) => setState(() => notes.updateAll((_, _) => v)),
+              ),
+              for (final n in notes.keys)
+                BrewCheckbox(
+                  value: notes[n],
+                  label: n,
+                  onChanged: (v) => setState(() => notes[n] = v),
+                ),
+            ],
+          ),
+        ),
+        SizedBox(
+          width: 320,
+          child: BrewRadioGroup<String>(
+            legend: 'Grind',
+            helper: 'We grind on the day we ship.',
+            value: grind,
+            onChanged: (v) => setState(() => grind = v),
+            children: const [
+              BrewRadio(
+                value: 'espresso',
+                label: 'Espresso',
+                description: 'Fine, for espresso machines',
+              ),
+              BrewRadio(value: 'filter', label: 'Filter'),
+              BrewRadio(value: 'whole', label: 'Whole bean'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Phase3 extends StatefulWidget {
+  @override
+  State<_Phase3> createState() => _Phase3State();
+}
+
+class _Phase3State extends State<_Phase3> {
+  int bags = 1;
+  String delivery = 'std';
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    return Wrap(
+      spacing: t.spacing3xl,
+      runSpacing: t.spacing2xl,
+      crossAxisAlignment: WrapCrossAlignment.start,
+      children: [
+        BrewCard(
+          media: Container(
+            width: 360,
+            height: 200,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [t.colorSignal.withValues(alpha: .55), t.colorObsidian],
+              ),
+            ),
+            child: Icon(
+              Icons.local_cafe_outlined,
+              size: 56,
+              color: t.colorOnObsidian,
+            ),
+          ),
+          title: 'Ethiopia Guji',
+          lede: 'Peach, jasmine and black tea. A washed coffee roasted light for filter.',
+          action: BrewButton(
+            label: 'Choose grind',
+            variant: BrewButtonVariant.ink,
+            onPressed: () => BrewSheet.show<void>(
+              context,
+              title: 'Grind',
+              subtitle: 'Ethiopia Guji, 250 g',
+              content: const Text(
+                'Whole bean keeps longest. Filter for V60 and Chemex; espresso for moka and machines.',
+              ),
+              footer: SizedBox(
+                width: double.infinity,
+                child: BrewButton(
+                  label: 'Add to cart',
+                  variant: BrewButtonVariant.ink,
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 380,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              BrewListGroup(
+                header: 'Cart',
+                children: [
+                  BrewListItem(
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: t.colorSurface,
+                        borderRadius: BorderRadius.circular(t.radiusSm),
+                      ),
+                      child: Icon(
+                        Icons.local_cafe_outlined,
+                        size: t.iconMd,
+                        color: t.colorInk,
+                      ),
+                    ),
+                    title: 'Ethiopia Guji',
+                    supporting: '250 g, filter',
+                    trailing: BrewQuantityStepper(
+                      label: 'Bags of Ethiopia Guji',
+                      value: bags,
+                      size: BrewIconButtonSize.small,
+                      onChanged: (v) => setState(() => bags = v),
+                    ),
+                  ),
+                  BrewListItem(
+                    title: 'Subtotal',
+                    supporting: 'Shipping calculated at checkout',
+                    trailing: Text(
+                      '€${(14.5 * bags).toStringAsFixed(2)}',
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
+                  ),
+                  BrewListItem(
+                    title: 'Delivery address',
+                    supporting: 'Carrer de Provença',
+                    onTap: () {},
+                  ),
+                ],
+              ),
+              SizedBox(height: t.spacingXl),
+              BrewMenu<String>(
+                label: 'Delivery',
+                selected: delivery,
+                onSelected: (v) => setState(() => delivery = v),
+                items: const [
+                  BrewMenuItem(label: 'Standard', value: 'std', hint: 'Thu'),
+                  BrewMenuItem(
+                    label: 'Express',
+                    value: 'exp',
+                    hint: 'Tomorrow',
+                  ),
+                  BrewMenuItem(label: 'Pick up', value: 'pick', enabled: false),
+                  BrewMenuItem.separator(),
+                  BrewMenuItem(
+                    label: 'Skip this delivery',
+                    value: 'skip',
+                    danger: true,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Navigation extends StatefulWidget {
+  @override
+  State<_Navigation> createState() => _NavigationState();
+}
+
+class _NavigationState extends State<_Navigation> {
+  int tab = 0;
+  int link = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    const links = ['Shop', 'Subscriptions', 'Journal'];
+    Widget frame(double width, Widget child) => Container(
+      width: width,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: t.colorCanvas,
+        borderRadius: BorderRadius.circular(t.radiusMd),
+        border: Border.all(color: t.colorHairline, width: t.borderSm),
+      ),
+      child: child,
+    );
+    return Wrap(
+      spacing: t.spacing3xl,
+      runSpacing: t.spacing2xl,
+      children: [
+        frame(
+          760,
+          MediaQuery(
+            data: MediaQuery.of(context).copyWith(size: const Size(1280, 800)),
+            child: BrewTopBar(
+              wordmark: 'Brew',
+              links: [
+                for (var i = 0; i < links.length; i++)
+                  BrewNavLink(
+                    label: links[i],
+                    active: i == link,
+                    onTap: () => setState(() => link = i),
+                  ),
+              ],
+              actions: [
+                BrewIconButton(
+                  icon: Icons.search,
+                  label: 'Search',
+                  size: BrewIconButtonSize.small,
+                  onPressed: () {},
+                ),
+                BrewBadged(
+                  badge: const BrewBadge.count(2),
+                  child: BrewIconButton(
+                    icon: Icons.shopping_bag_outlined,
+                    label: 'Cart, 2 items',
+                    size: BrewIconButtonSize.small,
+                    onPressed: () {},
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        frame(
+          390,
+          SizedBox(
+            height: 140,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  size: const Size(390, 844),
+                  padding: EdgeInsets.zero,
+                ),
+                child: BrewTabBar(
+                  currentIndex: tab,
+                  onTap: (i) => setState(() => tab = i),
+                  items: const [
+                    BrewTabItem(icon: Icons.local_cafe_outlined, label: 'Shop'),
+                    BrewTabItem(icon: Icons.autorenew, label: 'Plans'),
+                    BrewTabItem(icon: Icons.favorite_outline, label: 'Saved'),
+                    BrewTabItem(
+                      icon: Icons.shopping_bag_outlined,
+                      label: 'Cart',
+                      badge: 2,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ],
     );

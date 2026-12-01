@@ -17,11 +17,16 @@ ThemeData brewTheme({
   BrewTypography typography = BrewTypography.mobileEnLtr,
 }) {
   final t = BrewTokens.resolve(brand, mode);
-  final brightness = mode == BrewThemeMode.dark ? Brightness.dark : Brightness.light;
+  final brightness = mode == BrewThemeMode.dark
+      ? Brightness.dark
+      : Brightness.light;
   TextStyle ink(TextStyle s) => s.copyWith(color: t.colorInk);
 
   return ThemeData(
     useMaterial3: true,
+    // Sizes come from tokens (size/tap-target), not from the platform: Flutter's
+    // default makes desktop 'compact' and would shrink a 48 field to 40.
+    visualDensity: VisualDensity.standard,
     brightness: brightness,
     scaffoldBackgroundColor: t.colorCanvas,
     canvasColor: t.colorCanvas,
