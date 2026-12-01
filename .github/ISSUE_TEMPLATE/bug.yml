@@ -1,0 +1,39 @@
+name: Bug
+description: A component or token behaves differently from the docs.
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component or token
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen?
+    validations: { required: true }
+  - type: checkboxes
+    id: context
+    attributes:
+      label: Where does it happen?
+      options:
+        - label: iOS
+        - label: Android
+        - label: Web
+        - label: Crema
+        - label: Rooibos
+        - label: Dark theme
+        - label: Large text (200%)
+        - label: RTL (Arabic)
+  - type: input
+    id: version
+    attributes:
+      label: brew_ui version
+      placeholder: 4.1.0
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad is it?
+      options: [Blocks a release, Users can work around it, Cosmetic]
+    validations: { required: true }

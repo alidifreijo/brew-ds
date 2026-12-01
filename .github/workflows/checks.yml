@@ -1,0 +1,44 @@
+# Runs on every pull request and on main. A PR can't be merged if this fails
+# (once "Require status checks" is on in the branch protection rule).
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tokens-and-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Every token reference resolves (36 combinations)
+        run: python3 tools/tokens/check_resolver.py
+
+      - name: The catalog is valid JSON and every component has a level
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          c = json.load(open('design-system/catalog.json'))
+          missing = [x['name'] for x in c['components'] if x.get('level') in (None, 'unknown')]
+          if missing:
+              sys.exit('No level for: ' + ', '.join(missing) + ' → add them to design-system/catalog.levels.json')
+          print(f"{len(c['components'])} components OK")
+          PY
+
+      - name: Agents can still read the system (MCP knowledge loads)
+        run: |
+          npm ci
+          npm run -s ask -- components > /dev/null
+          npm run -s ask -- tokens ink > /dev/null
+          echo "MCP knowledge OK"

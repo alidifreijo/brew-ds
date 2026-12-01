@@ -1,0 +1,31 @@
+name: Component request
+description: Ask for a new component, or a new variant of one that exists.
+title: "[Component] "
+labels: ["component-request", "triage"]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What does the user need to do?
+      description: The job, not the widget. "Rate a coffee after it arrives", not "a stars component".
+    validations: { required: true }
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try from the catalog, and why doesn't it fit?
+      description: Check design-system/catalog.json (purpose and notFor) first.
+    validations: { required: true }
+  - type: dropdown
+    id: product
+    attributes:
+      label: Which product needs it?
+      options: [Slow Pour (Crema), Rooibos & Co. (Rooibos), Both]
+    validations: { required: true }
+  - type: input
+    id: figma
+    attributes:
+      label: Figma link to the screen where it's needed
+  - type: input
+    id: when
+    attributes:
+      label: When do you need it, and what happens if it's late?

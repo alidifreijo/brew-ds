@@ -1,0 +1,33 @@
+name: Token change
+description: Change a colour, size, radius, motion or type value.
+title: "[Token] "
+labels: ["tokens", "triage"]
+body:
+  - type: input
+    id: token
+    attributes:
+      label: Which token(s)?
+      placeholder: color/signal, radius/md…
+    validations: { required: true }
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Which brands and themes?
+      options:
+        - label: Crema Light
+        - label: Crema Dark
+        - label: Rooibos Light
+        - label: Rooibos Dark
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? What's wrong today?
+      description: A screenshot helps. If it's a contrast problem, say which pair and the ratio.
+    validations: { required: true }
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Does it rename or remove a token?
+      description: Renaming or removing is a breaking change for both products.
+      options: ["No, only the value changes", "Yes, a token is renamed or removed"]
+    validations: { required: true }

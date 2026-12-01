@@ -1,0 +1,5 @@
+# Who must review what. GitHub asks these people automatically on every PR.
+# In a real team: tokens → DS lead, code → Flutter lead, agents → whoever owns AI tooling.
+*                          @alidifreijo
+/design-system/tokens/     @alidifreijo
+/tools/figma-plugin/       @alidifreijo
