@@ -26,7 +26,7 @@ flowchart TD
 | 9 | First real export, Halo → Crema | done | no |
 | 10 | Repo on GitHub: PRs, CI, issues, changelog | done | no |
 | 11 | Ways of working: 1 designer + 4 devs, 2 products live | discussed | no |
-| 12 | Flutter from scratch | in progress (12.1–12.5 done) | no |
+| 12 | Flutter from scratch | in progress (12.1–12.6 done) | yes (story page) |
 
 ---
 
@@ -104,7 +104,12 @@ flowchart TD
   - The tests caught a real bug: the button stretched to fill its parent. Fixed before anyone saw it.
   - `merge_figma_export.py --refresh` flips Button to `built` in the catalog, so agents know it exists.
   - **Say it:** "A Figma variant becomes a parameter; a Figma state becomes behaviour. Golden tests in every brand and theme catch visual regressions; Flutter's accessibility guidelines run as tests."
-- **Next:** the rest of phase 1 (Icon Button, Text Button, Field, Toggle), each one the same recipe.
+- **12.6 The designer loop, then two more components:**
+  - The spinner bug fixed the right way: a new Brand token `icon/stroke` created in Figma, exported with the plugin, merged, regenerated, its own PR (type Tokens). Then the widget uses it.
+  - BrewToggle (instant on/off, whole row tappable, switch keeps its size at 200%, moves left in RTL) and BrewIconButton (required label = screen-reader name + tooltip on Android/web, 48 or 40).
+  - BrewFocusRing extracted: one focus ring for every interactive component.
+  - **Say it:** "The fix started in Figma, not in code. A token for its meaning, decided by design, shipped through the same pipeline."
+- **Next:** Text Button and Field to close phase 1.
 
 ---
 

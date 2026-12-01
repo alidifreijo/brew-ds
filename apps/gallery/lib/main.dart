@@ -166,6 +166,18 @@ class GalleryPage extends StatelessWidget {
                   ),
                   gap,
                   _Section(
+                    title: 'Toggle',
+                    note: 'BrewToggle: tap the whole row, or Tab and Space. In Arabic the switch moves to the left.',
+                    child: _Toggles(locale: locale),
+                  ),
+                  gap,
+                  _Section(
+                    title: 'Icon button',
+                    note: 'BrewIconButton: 48 on touch, 40 on desktop toolbars. Hover for the tooltip; the label is what screen readers say.',
+                    child: _IconButtons(),
+                  ),
+                  gap,
+                  _Section(
                     title: 'Colour',
                     note: 'Theme layer: the only colours components may use.',
                     child: _Swatches(colors: t.colors),
@@ -772,6 +784,112 @@ class _Buttons extends StatelessWidget {
           loading: true,
           onPressed: () {},
         ),
+      ],
+    );
+  }
+}
+
+class _Toggles extends StatefulWidget {
+  const _Toggles({required this.locale});
+  final BrewLocale locale;
+
+  @override
+  State<_Toggles> createState() => _TogglesState();
+}
+
+class _TogglesState extends State<_Toggles> {
+  bool roast = true, orders = false;
+
+  static const _copy = {
+    'roast': {
+      'en-ltr': 'Roast-day reminders',
+      'es-ltr': 'Aviso del día de tueste',
+      'ar-rtl': 'تذكير بيوم التحميص',
+    },
+    'roastDesc': {
+      'en-ltr': 'A message the day we roast your coffee',
+      'es-ltr': 'Un mensaje el día que tostamos tu café',
+      'ar-rtl': 'رسالة في اليوم الذي نحمّص فيه قهوتك',
+    },
+    'orders': {
+      'en-ltr': 'Order updates',
+      'es-ltr': 'Novedades del pedido',
+      'ar-rtl': 'تحديثات الطلب',
+    },
+    'offers': {
+      'en-ltr': 'Offers (not available)',
+      'es-ltr': 'Ofertas (no disponible)',
+      'ar-rtl': 'العروض (غير متاحة)',
+    },
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    String c(String k) => _copy[k]![widget.locale.name]!;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Column(
+        children: [
+          BrewToggle(
+            value: roast,
+            label: c('roast'),
+            description: c('roastDesc'),
+            onChanged: (v) => setState(() => roast = v),
+          ),
+          BrewToggle(
+            value: orders,
+            label: c('orders'),
+            onChanged: (v) => setState(() => orders = v),
+          ),
+          BrewToggle(value: true, label: c('offers'), onChanged: null),
+        ],
+      ),
+    );
+  }
+}
+
+class _IconButtons extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final size in BrewIconButtonSize.values)
+          Padding(
+            padding: EdgeInsets.only(bottom: t.spacingMd),
+            child: Wrap(
+              spacing: t.spacingMd,
+              children: [
+                BrewIconButton(
+                  icon: Icons.favorite_border,
+                  label: 'Save to favourites',
+                  size: size,
+                  onPressed: () {},
+                ),
+                BrewIconButton(
+                  icon: Icons.shopping_bag_outlined,
+                  label: 'Open cart',
+                  variant: BrewButtonVariant.ink,
+                  size: size,
+                  onPressed: () {},
+                ),
+                BrewIconButton(
+                  icon: Icons.tune,
+                  label: 'Filter',
+                  variant: BrewButtonVariant.ghost,
+                  size: size,
+                  onPressed: () {},
+                ),
+                BrewIconButton(
+                  icon: Icons.close,
+                  label: 'Close',
+                  size: size,
+                  onPressed: null,
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

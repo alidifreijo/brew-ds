@@ -302,8 +302,8 @@
       "textScaling": "Fixed 48 hit area. The icon uses icon/md and does not grow with text, so the label lives in the tooltip and the screen reader.",
       "flutter": {
         "proposal": "BrewIconButton(icon: LucideIcons.heart, label: 'Save to favourites', variant: soft, size: large, onPressed: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewIconButton"
       },
       "figma": {
         "node": "26:99",
@@ -506,8 +506,8 @@
       "textScaling": "The label and helper text grow and wrap; the switch itself keeps its size. Checked at 200%.",
       "flutter": {
         "proposal": "BrewToggle(value: true, label: 'Roast-day reminders', description: …, onChanged: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewToggle"
       },
       "figma": {
         "node": "7:71",

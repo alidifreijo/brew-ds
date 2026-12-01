@@ -17,7 +17,9 @@ ThemeData brewTheme({
   BrewTypography typography = BrewTypography.mobileEnLtr,
 }) {
   final t = BrewTokens.resolve(brand, mode);
-  final brightness = mode == BrewThemeMode.dark ? Brightness.dark : Brightness.light;
+  final brightness = mode == BrewThemeMode.dark
+      ? Brightness.dark
+      : Brightness.light;
   TextStyle ink(TextStyle s) => s.copyWith(color: t.colorInk);
 
   return ThemeData(
