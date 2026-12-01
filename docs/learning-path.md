@@ -74,3 +74,16 @@ The route we followed to build Brew, one chapter at a time. When a chapter close
 
 ## 12. Flutter from scratch (next)
 - `packages/brew_ui`, a generator that reads `brew.resolver.json` and writes one ThemeExtension per brand × theme, breakpoints from Viewport, Directionality from Locale, then components one by one with golden tests.
+
+---
+
+## Interview toolbox
+
+Small, concrete things to show you've run a design system day to day.
+
+### GitHub: filter pull requests like a lead
+In the **Pull requests** tab search box:
+- `is:pr is:merged`: everything that went into `main`.
+- `is:pr is:open review-requested:@me`: what's waiting for your review (with CODEOWNERS, in a team).
+- `is:pr label:tokens`: only token changes, if PRs are labelled.
+- **Insights → Pulse**: the week at a glance (PRs opened and merged, issues, contributors). Good for a weekly team sync.
