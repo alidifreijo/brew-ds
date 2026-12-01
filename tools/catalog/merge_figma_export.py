@@ -2,6 +2,7 @@
 """Bring a Brew Token Exporter export into the repo.
 
 Usage:  python3 tools/catalog/merge_figma_export.py <unzipped-export-folder>
+        python3 tools/catalog/merge_figma_export.py --refresh   # after building a widget: only update code status
 
 Figma knows the design: tokens, purpose, props, brand, platforms, text scaling.
 The repo knows the code: is the widget built yet? This script joins the two.
@@ -19,20 +20,26 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 DS = os.path.join(ROOT, 'design-system')
 FILE_KEY = 'yaqY7HO9KfYVS1HhA5ZsOV'
 
-src = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else sys.exit(__doc__)
-for need in ('brew.resolver.json', 'catalog.json', 'tokens'):
-    if not os.path.exists(os.path.join(src, need)):
-        sys.exit(f'Missing {need} in {src}. Unzip the plugin export and pass that folder.')
-
-# 1. tokens + resolver
+if len(sys.argv) < 2:
+    sys.exit(__doc__)
+REFRESH = sys.argv[1] == '--refresh'
 dst = os.path.join(DS, 'tokens/brew')
-shutil.rmtree(os.path.join(dst, 'tokens'), ignore_errors=True)
-shutil.copytree(os.path.join(src, 'tokens'), os.path.join(dst, 'tokens'))
-shutil.copy(os.path.join(src, 'brew.resolver.json'), dst)
-resolver = json.load(open(os.path.join(dst, 'brew.resolver.json')))
 
-# 2. catalog
-exp = json.load(open(os.path.join(src, 'catalog.json')))
+if REFRESH:
+    # Re-read the catalog already in the repo; keep tokens as they are.
+    exp = json.load(open(os.path.join(DS, 'catalog.json')))
+else:
+    src = os.path.abspath(sys.argv[1])
+    for need in ('brew.resolver.json', 'catalog.json', 'tokens'):
+        if not os.path.exists(os.path.join(src, need)):
+            sys.exit(f'Missing {need} in {src}. Unzip the plugin export and pass that folder.')
+    # 1. tokens + resolver
+    shutil.rmtree(os.path.join(dst, 'tokens'), ignore_errors=True)
+    shutil.copytree(os.path.join(src, 'tokens'), os.path.join(dst, 'tokens'))
+    shutil.copy(os.path.join(src, 'brew.resolver.json'), dst)
+    # 2. catalog
+    exp = json.load(open(os.path.join(src, 'catalog.json')))
+resolver = json.load(open(os.path.join(dst, 'brew.resolver.json')))
 levels = json.load(open(os.path.join(DS, 'catalog.levels.json')))
 old = {}
 old_path = os.path.join(DS, 'catalog.json')
