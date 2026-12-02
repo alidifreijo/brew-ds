@@ -172,6 +172,7 @@ void main() {
           BrewButton(
             label: 'Next',
             icon: Icons.arrow_forward,
+            iconAlignment: IconAlignment.end,
             onPressed: () {},
           ),
           dir: dir,
@@ -183,5 +184,48 @@ void main() {
 
     expect(await iconIsRightOfLabel(TextDirection.ltr), isTrue);
     expect(await iconIsRightOfLabel(TextDirection.rtl), isFalse);
+  });
+
+  testWidgets('Icon position: start and end are logical sides', (tester) async {
+    Future<bool> iconFirst(IconAlignment a, TextDirection dir) async {
+      await tester.pumpWidget(
+        host(
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BrewButton(
+                label: 'Back',
+                icon: Icons.arrow_back,
+                iconAlignment: a,
+                onPressed: () {},
+              ),
+            ],
+          ),
+          dir: dir,
+        ),
+      );
+      return tester.getCenter(find.byType(Icon)).dx <
+          tester.getCenter(find.text('Back')).dx;
+    }
+
+    expect(await iconFirst(IconAlignment.start, TextDirection.ltr), isTrue);
+    expect(await iconFirst(IconAlignment.start, TextDirection.rtl), isFalse);
+    expect(await iconFirst(IconAlignment.end, TextDirection.ltr), isFalse);
+  });
+
+  testWidgets('Text Button: the icon defaults to the end side', (tester) async {
+    await tester.pumpWidget(
+      host(
+        BrewTextButton(
+          label: 'View all',
+          icon: Icons.arrow_forward,
+          onPressed: () {},
+        ),
+      ),
+    );
+    expect(
+      tester.getCenter(find.byType(Icon)).dx,
+      greaterThan(tester.getCenter(find.text('View all')).dx),
+    );
   });
 }

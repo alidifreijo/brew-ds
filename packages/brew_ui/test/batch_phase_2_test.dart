@@ -17,7 +17,7 @@ Widget textButtons() => pad(
     children: [
       BrewTextButton(
         label: 'View all',
-        trailingIcon: Icons.arrow_forward,
+        icon: Icons.arrow_forward,
         onPressed: () {},
       ),
       BrewTextButton(label: 'Remove', danger: true, onPressed: () {}),

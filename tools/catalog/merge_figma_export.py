@@ -87,6 +87,14 @@ for c in exp['components']:
     if fig.get('node') and '/design//' in fig.get('url', '/design//'):
         fig['url'] = f"https://www.figma.com/design/{FILE_KEY}/?node-id={fig['node'].replace(':', '-')}"
     c['level'] = levels.get(c['name'], 'unknown')
+    # The doc pages moved to the block format (Overview · Usage · Handoff). Until the exporter
+    # reads them, keep the guide fields the repo already has instead of wiping them.
+    prev = next((x for x in old.get('components', []) if x.get('name') == c['name']), {})
+    for k in ('notFor', 'brand', 'textScaling'):
+        if not c.get(k) and prev.get(k):
+            c[k] = prev[k]
+    if not any((c.get('platforms') or {}).values()) and prev.get('platforms'):
+        c['platforms'] = prev['platforms']
     comps.append(c)
 
 mods = resolver['modifiers']

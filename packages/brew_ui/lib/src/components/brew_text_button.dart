@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/brew_theme.dart';
 import 'brew_focus_ring.dart';
 
-/// The quietest action: no container, label in ink, optional trailing arrow.
+/// The quietest action: no container, label in ink, an optional icon (usually an arrow at the end).
 ///
 /// Spec: `design-system/catalog.json` › Text Button. For "View all", "Edit", "Remove"
 /// inside lists and cards. Underline on hover; 48-high hit area; the arrow mirrors in RTL.
@@ -13,7 +13,7 @@ import 'brew_focus_ring.dart';
 /// ```dart
 /// BrewTextButton(
 ///   label: 'View all',
-///   trailingIcon: Icons.arrow_forward,
+///   icon: Icons.arrow_forward,
 ///   onPressed: openShop,
 /// )
 /// ```
@@ -22,7 +22,8 @@ class BrewTextButton extends StatefulWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.trailingIcon,
+    this.icon,
+    this.iconAlignment = IconAlignment.end,
     this.danger = false,
   });
 
@@ -30,7 +31,11 @@ class BrewTextButton extends StatefulWidget {
   final VoidCallback? onPressed;
 
   /// Usually `Icons.arrow_forward`, which mirrors automatically in right-to-left languages.
-  final IconData? trailingIcon;
+  /// Null = Icon position None in Figma.
+  final IconData? icon;
+
+  /// End by default (Figma: Icon position = End). Logical side: in Arabic, end is the left.
+  final IconAlignment iconAlignment;
   final bool danger;
 
   @override
@@ -54,6 +59,9 @@ class _BrewTextButtonState extends State<BrewTextButton> {
           : TextDecoration.none,
       decorationColor: ink,
     );
+    final icon = widget.icon == null
+        ? null
+        : Icon(widget.icon, size: t.iconSm, color: ink, applyTextScaling: true);
     final content = ConstrainedBox(
       constraints: BoxConstraints(minHeight: t.sizeTapTarget),
       child: Padding(
@@ -61,15 +69,15 @@ class _BrewTextButtonState extends State<BrewTextButton> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Flexible(child: Text(widget.label, style: style)),
-            if (widget.trailingIcon != null) ...[
+            if (icon != null &&
+                widget.iconAlignment == IconAlignment.start) ...[
+              icon,
               SizedBox(width: t.spacing2xs),
-              Icon(
-                widget.trailingIcon,
-                size: t.iconSm,
-                color: ink,
-                applyTextScaling: true,
-              ),
+            ],
+            Flexible(child: Text(widget.label, style: style)),
+            if (icon != null && widget.iconAlignment == IconAlignment.end) ...[
+              SizedBox(width: t.spacing2xs),
+              icon,
             ],
           ],
         ),

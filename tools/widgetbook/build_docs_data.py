@@ -5,6 +5,9 @@ The Widgetbook docs pages read two sources, so nobody writes the same thing twic
 - design-system/catalog.json (from Figma): purpose, not for, props, tokens,
   platform notes, brand notes, text scaling, Figma link, status, atomic level.
 - the ```dart example in each widget's dartdoc (packages/brew_ui/lib): the code snippet.
+- design-system/docs/component-docs.json: use it for / use something else for,
+  Figma → Flutter map, edge cases and in-code notes. The same file feeds the
+  Figma doc pages, so Figma and Widgetbook always say the same thing.
 
 Run: python3 tools/widgetbook/build_docs_data.py
 """
@@ -14,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 catalog = json.loads((ROOT / 'design-system/catalog.json').read_text())
 lib = ROOT / 'packages/brew_ui/lib'
 OUT = ROOT / 'apps/widgetbook/lib/docs/catalog.g.dart'
+docs = json.loads((ROOT / 'design-system/docs/component-docs.json').read_text())['components']
 
 # 1. Dartdoc examples: the ```dart block right above `class <Name>`.
 snippets = {}
@@ -44,6 +48,10 @@ for c in catalog['components']:
         for p in c.get('props', []))
     tokens = ', '.join(f"{dart_str(k)}: [{', '.join(dart_str(t) for t in v)}]" for k, v in (c.get('tokens') or {}).items())
     plat = c.get('platforms') or {}
+    d = docs.get(c['name'], {})
+    strs = lambda xs: '[' + ', '.join(dart_str(x) for x in xs) + ']'
+    pairs = lambda xs: '[' + ', '.join(f"({dart_str(a)}, {dart_str(b)})" for a, b in xs) + ']'
+    triples = lambda xs: '[' + ', '.join(f"({dart_str(a)}, {dart_str(b)}, {dart_str(c3)})" for a, b, c3 in xs) + ']'
     lines.append(f"""  {dart_str(c['name'])}: DocSpec(
     name: {dart_str(c['name'])},
     level: {dart_str(c.get('level'))},
@@ -60,6 +68,11 @@ for c in catalog['components']:
     props: [{props}],
     tokens: {{{tokens}}},
     snippet: {dart_str(snippets.get(widget))},
+    useFor: {strs(d.get('useFor', []))},
+    useElse: {strs(d.get('useElse', []))},
+    figmaMap: {triples(d.get('map', []))},
+    edgeCases: {pairs(d.get('edge', []))},
+    inCode: {pairs(d.get('inCode', []))},
   ),""")
 lines.append('};')
 OUT.write_text('\n'.join(lines) + '\n')

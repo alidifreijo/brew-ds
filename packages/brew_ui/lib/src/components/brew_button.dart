@@ -17,6 +17,8 @@ enum BrewButtonVariant { soft, ink, ghost }
 /// - Focus: a 2px gap (`focus/gap`), then a 2px ring in `color/focus-ring`.
 /// - Disabled (`onPressed: null`): solid `surface-disabled` + `ink-disabled`, never opacity.
 /// - Height hugs the text, so it grows with the system text size.
+/// - Icon: `icon` + `iconAlignment` (Figma: Icon position = None · Start · End).
+///   Start and end are logical sides, so the icon moves with the text in right-to-left.
 ///
 /// Not for moving to another page: use Nav Link or a text link.
 ///
@@ -35,6 +37,7 @@ class BrewButton extends StatefulWidget {
     this.variant = BrewButtonVariant.soft,
     this.danger = false,
     this.icon,
+    this.iconAlignment = IconAlignment.start,
     this.loading = false,
   });
 
@@ -48,8 +51,12 @@ class BrewButton extends StatefulWidget {
   /// Destructive actions. Always with a clear verb ("Delete address").
   final bool danger;
 
-  /// Optional trailing icon, `icon/md`. It mirrors in right-to-left languages.
+  /// Optional icon, `icon/md`. Null = Icon position None in Figma.
   final IconData? icon;
+
+  /// Which side the icon sits on: start (Figma default) or end (arrows, chevrons).
+  /// Logical sides: in Arabic, start is the right.
+  final IconAlignment iconAlignment;
 
   /// Shows progress and ignores taps, but keeps the label for screen readers.
   final bool loading;
@@ -116,6 +123,14 @@ class _BrewButtonState extends State<BrewButton> {
         : fill;
     final lifted = _hovered && _enabled && !_pressed;
 
+    // While loading, the spinner takes the start side and the icon steps aside.
+    final showIcon = widget.icon != null && !widget.loading;
+    final icon = Icon(
+      widget.icon,
+      size: t.iconMd,
+      color: ink,
+      applyTextScaling: true,
+    );
     final content = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -130,12 +145,16 @@ class _BrewButtonState extends State<BrewButton> {
               ),
             ),
           ),
+        if (showIcon && widget.iconAlignment == IconAlignment.start) ...[
+          icon,
+          SizedBox(width: t.spacing2xs),
+        ],
         Flexible(
           child: Text(widget.label, style: label, textAlign: TextAlign.center),
         ),
-        if (widget.icon != null && !widget.loading) ...[
+        if (showIcon && widget.iconAlignment == IconAlignment.end) ...[
           SizedBox(width: t.spacing2xs),
-          Icon(widget.icon, size: t.iconMd, color: ink, applyTextScaling: true),
+          icon,
         ],
       ],
     );

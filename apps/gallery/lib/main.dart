@@ -786,6 +786,7 @@ class _Buttons extends StatelessWidget {
             label: c('add'),
             variant: v,
             icon: Icons.arrow_forward,
+            iconAlignment: IconAlignment.end,
             onPressed: () {},
           ),
         for (final v in BrewButtonVariant.values)
@@ -975,7 +976,7 @@ class _Phase2State extends State<_Phase2> {
                   const Spacer(),
                   BrewTextButton(
                     label: 'View all',
-                    trailingIcon: Icons.arrow_forward,
+                    icon: Icons.arrow_forward,
                     onPressed: () {},
                   ),
                 ],

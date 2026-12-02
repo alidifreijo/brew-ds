@@ -50,6 +50,24 @@ class _LiveState<T> extends State<_Live<T>> {
       widget.builder(v, (n) => setState(() => v = n));
 }
 
+/// The Figma property "Icon position", as a knob: None · Start · End.
+enum IconPosition {
+  none,
+  start,
+  end;
+
+  IconAlignment get alignment =>
+      this == IconPosition.end ? IconAlignment.end : IconAlignment.start;
+}
+
+IconPosition _iconPosition(BuildContext c, IconPosition initial) =>
+    c.knobs.object.segmented(
+      label: 'Icon position',
+      options: IconPosition.values,
+      initialOption: initial,
+      labelBuilder: (v) => v.name[0].toUpperCase() + v.name.substring(1),
+    );
+
 // ── Actions ───────────────────────────────────────────────────────────────────
 
 final _button = _component(
@@ -60,6 +78,7 @@ final _button = _component(
       label: 'Add to cart',
       variant: BrewButtonVariant.ink,
       icon: Icons.arrow_forward,
+      iconAlignment: IconAlignment.end,
       onPressed: noop,
     ),
     philosophy: const [
@@ -71,6 +90,7 @@ final _button = _component(
     anatomy: BrewButton(
       label: 'Add to cart',
       icon: Icons.arrow_forward,
+      iconAlignment: IconAlignment.end,
       onPressed: noop,
     ),
     anatomyParts: const [
@@ -79,7 +99,10 @@ final _button = _component(
         'radius/full capsule, min height size/tap-target (48). Fill by variant.',
       ),
       ('Label', 'Type/label (14/500), verb first, sentence case.'),
-      ('Icon (optional)', 'icon/md at the end side; mirrors in RTL.'),
+      (
+        'Icon (optional)',
+        'icon/md at the start or the end (Icon position); mirrors in RTL.',
+      ),
       (
         'Focus ring',
         'focus/gap then focus/outer in color/focus-ring. Keyboard only.',
@@ -219,7 +242,10 @@ final _button = _component(
     ),
     danger: c.knobs.boolean(label: 'Danger'),
     loading: c.knobs.boolean(label: 'Loading'),
-    icon: c.knobs.boolean(label: 'Icon') ? Icons.arrow_forward : null,
+    icon: _iconPosition(c, IconPosition.none) == IconPosition.none
+        ? null
+        : Icons.arrow_forward,
+    iconAlignment: _iconPosition(c, IconPosition.none).alignment,
     onPressed: c.knobs.boolean(label: 'Enabled', initialValue: true)
         ? noop
         : null,
@@ -232,7 +258,7 @@ final _textButton = _component(
     component: 'Text Button',
     hero: BrewTextButton(
       label: 'View all',
-      trailingIcon: Icons.arrow_forward,
+      icon: Icons.arrow_forward,
       onPressed: noop,
     ),
     philosophy: [
@@ -242,7 +268,7 @@ final _textButton = _component(
     ],
     anatomy: BrewTextButton(
       label: 'View all',
-      trailingIcon: Icons.arrow_forward,
+      icon: Icons.arrow_forward,
       onPressed: noop,
     ),
     anatomyParts: [
@@ -258,7 +284,7 @@ final _textButton = _component(
         'Default',
         BrewTextButton(
           label: 'View all',
-          trailingIcon: Icons.arrow_forward,
+          icon: Icons.arrow_forward,
           onPressed: noop,
         ),
         caption: 'Go further, edit, show more.',
@@ -303,9 +329,10 @@ final _textButton = _component(
   playground: (c) => BrewTextButton(
     label: c.knobs.string(label: 'Label', initialValue: 'View all'),
     danger: c.knobs.boolean(label: 'Danger'),
-    trailingIcon: c.knobs.boolean(label: 'Arrow', initialValue: true)
-        ? Icons.arrow_forward
-        : null,
+    icon: _iconPosition(c, IconPosition.end) == IconPosition.none
+        ? null
+        : Icons.arrow_forward,
+    iconAlignment: _iconPosition(c, IconPosition.end).alignment,
     onPressed: c.knobs.boolean(label: 'Enabled', initialValue: true)
         ? noop
         : null,
