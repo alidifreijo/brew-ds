@@ -1,5 +1,6 @@
 import 'package:brew_ui/brew_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -273,12 +274,8 @@ class _Ty {
       muted,
       x.bodySmall!.copyWith(color: t.colorInkMuted),
       x.labelLarge!,
-      TextStyle(
-        fontFamily: 'monospace',
-        fontSize: 13,
-        height: 1.5,
-        color: t.colorInk,
-      ),
+      // JetBrains Mono, as in the Figma doc pages.
+      GoogleFonts.jetBrainsMono(fontSize: 13, height: 1.6, color: t.colorInk),
     );
   }
 

@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import 'brew_addon.dart';
+import 'docs/catalog.g.dart';
 import 'pages/pages.dart';
 import 'pages/patterns.dart';
 import 'stories/components.dart';
@@ -159,7 +160,7 @@ class _Wordmark extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Text(
-          'v0.6',
+          'v$brewUiVersion',
           style: TextStyle(
             fontFamily: 'Inter',
             fontSize: 12,

@@ -1,7 +1,10 @@
 import 'package:brew_ui/brew_ui.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../docs/catalog.g.dart';
+import '../stories/shared.dart';
 
 /// A plain Brew page: title, lede and content, centred at 880.
 class BrewPage extends StatelessWidget {
@@ -50,6 +53,8 @@ class BrewPage extends StatelessWidget {
   }
 }
 
+/// The front door. Written for anyone, not only designers and developers:
+/// what Brew is, what it looks like in both brands, how it works, and where to start.
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
 
@@ -57,61 +62,395 @@ class WelcomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.brew;
     final text = Theme.of(context).textTheme;
-    Widget step(IconData i, String title, String body) => SizedBox(
-      width: 270,
-      child: Container(
-        padding: EdgeInsets.all(t.spacingXl),
-        decoration: BoxDecoration(
-          color: t.colorSurface,
-          borderRadius: BorderRadius.circular(t.radiusXl),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(i, color: t.colorInk, size: t.iconMd),
-            SizedBox(height: t.spacingSm),
-            Text(title, style: text.labelLarge),
-            Text(
-              body,
-              style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
+    final muted = text.bodyMedium!.copyWith(color: t.colorInkMuted);
+    final h2 = text.titleLarge!.copyWith(fontWeight: FontWeight.w600);
+    // Canvas behind, halo blocks on top: the same layering as the doc pages and Figma.
+    return SizedBox.expand(
+      child: ColoredBox(
+        color: t.colorCanvas,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            vertical: t.spacing2xl,
+            horizontal: t.spacingLg,
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1200),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Hero
+                  Container(
+                    padding: EdgeInsets.all(t.spacing3xl),
+                    decoration: BoxDecoration(
+                      color: t.colorHalo,
+                      borderRadius: BorderRadius.circular(40),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        LayoutBuilder(
+                          builder: (context, c) => Text(
+                            'Brew',
+                            style: text.displayLarge!.copyWith(
+                              fontSize: c.maxWidth > 700 ? 120 : 64,
+                              height: 1,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: t.spacingLg),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 720),
+                          child: Text(
+                            'One design system for two brands: Crema for coffee and Rooibos for tea. '
+                            'Designed in Figma, built in Flutter, documented here, and always in sync.',
+                            style: muted.copyWith(fontSize: 22, height: 1.4),
+                          ),
+                        ),
+                        SizedBox(height: t.spacing2xl),
+                        Wrap(
+                          spacing: t.spacing2xl,
+                          runSpacing: t.spacingLg,
+                          children: [
+                            _Stat('${brewCatalog.length}', 'components'),
+                            const _Stat('2 × 2', 'brands × themes'),
+                            const _Stat('3', 'languages, Arabic RTL'),
+                            const _Stat('AA', 'WCAG 2.2, tested'),
+                            const _Stat('1', 'source of truth: Figma'),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: t.spacing3xl),
+                  // One card, four looks
+                  Text('Same component, four looks', style: h2),
+                  SizedBox(height: t.spacing2xs),
+                  Text(
+                    'This is the real Flutter widget. Only the tokens change between brands and themes.',
+                    style: muted,
+                  ),
+                  SizedBox(height: t.spacingLg),
+                  const _FourLooks(),
+                  SizedBox(height: t.spacing3xl),
+                  // How it works
+                  Text('How it works', style: h2),
+                  SizedBox(height: t.spacing2xs),
+                  Text(
+                    'A change made once in Figma reaches the app and this book without anyone retyping it.',
+                    style: muted,
+                  ),
+                  SizedBox(height: t.spacingLg),
+                  const _Flow(),
+                  SizedBox(height: t.spacing3xl),
+                  // Start here
+                  Text('Start here', style: h2),
+                  SizedBox(height: t.spacingLg),
+                  _starts(context),
+                  SizedBox(height: t.spacing3xl),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );
-    return BrewPage(
-      title: 'Brew',
-      lede: 'One design system, two coffee and tea brands. Every component here is the real Flutter widget, drawn from the same tokens as Figma.',
-      children: [
-        Wrap(
-          spacing: t.spacingSm,
-          runSpacing: t.spacingSm,
+  }
+
+  Widget _starts(BuildContext context) {
+    Widget card(IconData i, String title, String body, String path) =>
+        _StartCard(icon: i, title: title, body: body, path: path);
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cols = c.maxWidth >= 900 ? 3 : (c.maxWidth >= 560 ? 2 : 1);
+        final gap = context.brew.spacingSm;
+        final w = (c.maxWidth - gap * (cols - 1)) / cols;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
           children: [
-            step(
-              Icons.palette_outlined,
-              'Switch the brand',
-              'Use the Brew controls on the right: Crema or Rooibos, light or dark, EN, ES or AR. Same code, different feel.',
-            ),
-            step(
-              Icons.devices_outlined,
-              'Try every viewport',
-              'Mobile, tablet and desktop use the same breakpoints as the tokens.',
-            ),
-            step(
-              Icons.tune,
-              'Play with props',
-              'Each component has a Playground. Change the knobs and copy the result.',
-            ),
+            for (final x in [
+              card(
+                Icons.smart_button_outlined,
+                'A component, end to end',
+                'Button: what it is, how to use it, how to build it.',
+                'components/actions/button/docs',
+              ),
+              card(
+                Icons.storefront_outlined,
+                'A real screen',
+                'The shop, built only from Brew components.',
+                'patterns/shop/shop',
+              ),
+              card(
+                Icons.palette_outlined,
+                'Colour',
+                'Tokens, both brands, contrast checked.',
+                'foundations/colour/colour',
+              ),
+              card(
+                Icons.auto_awesome_outlined,
+                'Principles',
+                'The few ideas every decision comes from.',
+                'foundations/principles/principles',
+              ),
+              card(
+                Icons.handshake_outlined,
+                'Working together',
+                'How design and code stay in sync.',
+                'how-we-work/working-together/working-together',
+              ),
+              card(
+                Icons.rocket_launch_outlined,
+                'Getting started',
+                'Add Brew to an app in three steps.',
+                'getting-started/getting-started',
+              ),
+            ])
+              SizedBox(width: w, child: x),
           ],
-        ),
-        SizedBox(height: t.spacing2xl),
-        Text('Where things come from', style: text.titleLarge),
-        SizedBox(height: t.spacingSm),
+        );
+      },
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat(this.value, this.label);
+  final String value, label;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         Text(
-          'Figma variables → token export → generated Dart → widgets → this book. The purpose, platform notes and props on each page come from the Figma catalog; the code snippet comes from the widget itself.',
-          style: text.bodyLarge!.copyWith(color: t.colorInkMuted),
+          value,
+          style: text.displayLarge!.copyWith(
+            fontSize: 40,
+            height: 1.1,
+            fontWeight: FontWeight.w500,
+          ),
         ),
+        Text(label, style: text.bodySmall!.copyWith(color: t.colorInkMuted)),
       ],
+    );
+  }
+}
+
+/// The same product card in Crema and Rooibos, light and dark, side by side.
+class _FourLooks extends StatelessWidget {
+  const _FourLooks();
+
+  @override
+  Widget build(BuildContext context) {
+    final gap = context.brew.spacingSm;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cols = c.maxWidth >= 1000 ? 4 : (c.maxWidth >= 520 ? 2 : 1);
+        final w = (c.maxWidth - gap * (cols - 1)) / cols;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final brand in BrewBrand.values)
+              for (final mode in BrewThemeMode.values)
+                SizedBox(
+                  width: w,
+                  child: Theme(
+                    data: brewTheme(brand: brand, mode: mode),
+                    child: Builder(
+                      builder: (context) {
+                        final t = context.brew;
+                        String cap(String s) =>
+                            s[0].toUpperCase() + s.substring(1);
+                        return Container(
+                          padding: EdgeInsets.all(t.spacingLg),
+                          decoration: BoxDecoration(
+                            color: t.colorCanvas,
+                            borderRadius: BorderRadius.circular(28),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${cap(brand.name)} · ${cap(mode.name)}',
+                                style: Theme.of(context).textTheme.bodySmall!
+                                    .copyWith(color: t.colorInk),
+                              ),
+                              SizedBox(height: t.spacingSm),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: BrewCard(
+                                  width: 260,
+                                  media: const CoffeeMedia(
+                                    width: 260,
+                                    height: 120,
+                                  ),
+                                  mediaHeight: 120,
+                                  title: brand == BrewBrand.crema
+                                      ? 'Ethiopia Guji'
+                                      : 'Rooibos Vanilla',
+                                  lede: brand == BrewBrand.crema
+                                      ? 'Peach, jasmine and black tea.'
+                                      : 'Honeyed, smooth, caffeine-free.',
+                                  action: BrewButton(
+                                    label: 'Add to cart',
+                                    variant: BrewButtonVariant.ink,
+                                    onPressed: () {},
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Figma → Export → Flutter → This book, as four connected steps.
+class _Flow extends StatelessWidget {
+  const _Flow();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final text = Theme.of(context).textTheme;
+    const steps = [
+      (
+        Icons.draw_outlined,
+        'Figma',
+        'Designers change a colour, a spacing or a component.',
+      ),
+      (
+        Icons.file_download_outlined,
+        'Export',
+        'One click turns it into tokens and a catalog.',
+      ),
+      (
+        Icons.phone_iphone,
+        'Flutter',
+        'The app reads the same tokens. Tests check every brand.',
+      ),
+      (
+        Icons.menu_book_outlined,
+        'This book',
+        'Updates itself on every merge. Nobody rewrites docs.',
+      ),
+    ];
+    Widget step((IconData, String, String) s, int i) => Container(
+      padding: EdgeInsets.all(t.spacingXl),
+      decoration: BoxDecoration(
+        color: t.colorHalo,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: t.colorSignal,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '${i + 1}',
+                  style: text.bodySmall!.copyWith(
+                    color: t.colorOnObsidian,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Icon(s.$1, size: t.iconMd, color: t.colorInk),
+            ],
+          ),
+          SizedBox(height: t.spacingLg),
+          Text(s.$2, style: text.titleLarge),
+          SizedBox(height: t.spacing2xs),
+          Text(s.$3, style: text.bodyMedium!.copyWith(color: t.colorInkMuted)),
+        ],
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, c) {
+        final cols = c.maxWidth >= 900 ? 4 : (c.maxWidth >= 520 ? 2 : 1);
+        final gap = t.spacingSm;
+        final w = (c.maxWidth - gap * (cols - 1)) / cols;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (var i = 0; i < steps.length; i++)
+              SizedBox(width: w, child: step(steps[i], i)),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _StartCard extends StatelessWidget {
+  const _StartCard({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.path,
+  });
+  final IconData icon;
+  final String title, body, path;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final text = Theme.of(context).textTheme;
+    return Semantics(
+      link: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: () =>
+            launchUrl(Uri.parse('#/?path=$path'), webOnlyWindowName: '_self'),
+        child: Container(
+          padding: EdgeInsets.all(t.spacingXl),
+          decoration: BoxDecoration(
+            color: t.colorHalo,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: t.iconMd, color: t.colorInk),
+              SizedBox(width: t.spacingSm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: text.labelLarge),
+                    SizedBox(height: t.spacing2xs),
+                    Text(
+                      body,
+                      style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward, size: t.iconSm, color: t.colorInkMuted),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -131,10 +470,9 @@ class GettingStartedPage extends StatelessWidget {
       ),
       child: SelectableText(
         c,
-        style: TextStyle(
-          fontFamily: 'monospace',
+        style: GoogleFonts.jetBrainsMono(
           fontSize: 13,
-          height: 1.5,
+          height: 1.6,
           color: t.colorOnObsidian,
         ),
       ),
@@ -217,9 +555,9 @@ class CatalogPage extends StatelessWidget {
                         SizedBox(height: t.spacingXs),
                         Text(
                           s.widget!,
-                          style: text.bodySmall!.copyWith(
+                          style: GoogleFonts.jetBrainsMono(
+                            fontSize: 12,
                             color: t.colorInkMuted,
-                            fontFamily: 'monospace',
                           ),
                         ),
                       ],
