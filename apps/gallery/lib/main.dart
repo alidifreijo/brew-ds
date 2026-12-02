@@ -1061,18 +1061,8 @@ class _Phase3State extends State<_Phase3> {
           media: Container(
             width: 360,
             height: 200,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [t.colorSignal.withValues(alpha: .55), t.colorObsidian],
-              ),
-            ),
-            child: Icon(
-              Icons.local_cafe_outlined,
-              size: 56,
-              color: t.colorOnObsidian,
-            ),
+            color: t.colorGhost,
+            child: Icon(Icons.local_cafe_outlined, size: 56, color: t.colorInk),
           ),
           title: 'Ethiopia Guji',
           lede: 'Peach, jasmine and black tea. A washed coffee roasted light for filter.',
