@@ -1,3 +1,9 @@
+## 0.6.1
+
+- Danger is now a true alert red, separate from the brand terracotta. New primitive ramp `color/red/50–900`.
+- `danger/200` is renamed `danger/300`. Danger ink: red/700 `#A31A12` in light, red/300 `#FF8F82` in dark. AA on canvas, surface, halo and danger-soft in both brands.
+- Goldens updated for button, text button, chip and field.
+
 ## 0.6.0
 
 - BrewCard, BrewListItem + BrewListGroup, BrewQuantityStepper, BrewMenu (+ BrewMenuItem, separator), BrewTabBar (+ BrewTabItem), BrewNavLink, BrewTopBar, BrewSheet and BrewDialog.
