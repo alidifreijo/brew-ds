@@ -1,12 +1,20 @@
 name: widgetbook
 
-# Builds the Widgetbook on every merge to main and keeps it as a downloadable
-# artifact (Actions → widgetbook → brew-widgetbook). To publish it as a website,
-# enable GitHub Pages (needs a public repo or a paid plan) and uncomment the deploy job.
+# Builds the Widgetbook on every merge to main and publishes it with GitHub Pages:
+# https://alidifreijo.github.io/brew-ds/
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -26,16 +34,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/widgetbook/build/web
-      - uses: actions/upload-artifact@v4
-        with:
-          name: brew-widgetbook
-          path: apps/widgetbook/build/web
 
-  # deploy:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-  #   permissions: { pages: write, id-token: write }
-  #   environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
-  #   steps:
-  #     - id: deployment
-  #       uses: actions/deploy-pages@v4
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
