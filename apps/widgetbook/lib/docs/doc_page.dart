@@ -26,13 +26,17 @@ class DocPair {
   final Widget doExample, dontExample;
 }
 
-/// The Brew component page. Sections follow `docs/widgetbook-structure.md` §4.
+/// The Brew component page, built like the Figma doc page so both always look alike:
 ///
-/// What comes from Figma (catalog.json) and from the code (dartdoc) fills in by
-/// itself: purpose, not for, platform and brand notes, text scaling, props,
-/// tokens, the code snippet and the Figma link. The hand-written parts are optional:
-/// a section only shows if it has content, so a new component starts with a
-/// useful page and gets richer over time.
+/// Overview, then three groups of block sections:
+/// 1 · What it is (variants and states, anatomy and behaviour),
+/// 2 · How to use it (do and don't, accessibility, RTL, platforms),
+/// 3 · How to build it (tokens, Figma → Flutter, edge cases, code).
+///
+/// Each section is a halo squircle with a title and a hairline; each row has a label
+/// on the start side and a surface "stage" on the end side, with halo cards inside.
+/// What comes from Figma (catalog.json, component-docs.json) and from the code
+/// (dartdoc) fills in by itself; the hand-written parts are optional.
 class BrewDocPage extends StatelessWidget {
   const BrewDocPage({
     super.key,
@@ -72,124 +76,103 @@ class BrewDocPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.brew;
     final s = spec;
-    // Same order as the Figma doc page: 1 what it is, 2 how to use it, 3 how to build it.
     return SizedBox.expand(
       child: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          vertical: t.spacing3xl,
-          horizontal: t.spacingXl,
+          vertical: t.spacing2xl,
+          horizontal: t.spacingLg,
         ),
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1040),
+            constraints: const BoxConstraints(maxWidth: 1200),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Block(
-                  title: null,
-                  children: [
-                    _Header(spec: s),
-                    SizedBox(height: t.spacingXl),
-                    _Stage(height: 280, child: hero),
-                    if (s.useFor.isNotEmpty || s.useElse.isNotEmpty) ...[
-                      SizedBox(height: t.spacingXl),
-                      _UseCards(s.useFor, s.useElse),
-                    ],
+                _Overview(spec: s, hero: hero),
+                const _GroupHeading(
+                  '1 · What it is',
+                  'Variants and states, anatomy and behaviour',
+                ),
+                _Section(
+                  title: 'Variants & states',
+                  rows: [
+                    if (variants.isNotEmpty)
+                      _Row(
+                        'Variants',
+                        'One look per job.',
+                        _Examples(variants),
+                      ),
+                    if (states.isNotEmpty)
+                      _Row(
+                        'States',
+                        'What changes, and why.',
+                        _Examples(states),
+                      ),
+                    _Row(
+                      'Brands and themes',
+                      'Same component, four looks. Only the tokens change.',
+                      _Brands(hero),
+                    ),
+                  ],
+                ),
+                _Section(
+                  title: 'Anatomy & behaviour',
+                  rows: [
+                    if (anatomy != null)
+                      _Row(
+                        'Anatomy',
+                        'Numbers match the layers in Figma.',
+                        _Anatomy(anatomy!, anatomyParts),
+                      ),
+                    if (philosophy.isNotEmpty)
+                      _Row(
+                        'Why it works this way',
+                        null,
+                        _Philosophy(philosophy),
+                      ),
+                    _Row(
+                      'Text scaling',
+                      s.textScaling,
+                      _TextScaling(anatomy ?? hero),
+                    ),
                   ],
                 ),
                 const _GroupHeading(
-                  '1 · What it is',
-                  'Variants and states, anatomy',
-                ),
-                if (variants.isNotEmpty || states.isNotEmpty)
-                  _Block(
-                    title: 'Variants & states',
-                    children: [
-                      if (variants.isNotEmpty)
-                        _Row(
-                          'Variants',
-                          'One look per job.',
-                          _Examples(variants),
-                        ),
-                      if (states.isNotEmpty)
-                        _Row(
-                          'States',
-                          'What changes, and why.',
-                          _Examples(states, columns: 3),
-                        ),
-                    ],
-                  ),
-                if (anatomy != null ||
-                    philosophy.isNotEmpty ||
-                    s.textScaling != null)
-                  _Block(
-                    title: 'Anatomy & behaviour',
-                    children: [
-                      if (anatomy != null)
-                        _Row(
-                          'Anatomy',
-                          'Numbers match the layers in Figma.',
-                          _Anatomy(anatomy!, anatomyParts),
-                        ),
-                      if (philosophy.isNotEmpty)
-                        _Row(
-                          'Why it works this way',
-                          null,
-                          _Philosophy(philosophy),
-                        ),
-                      if (s.textScaling != null)
-                        _Row('Text scaling', null, _Text(s.textScaling!)),
-                    ],
-                  ),
-                const _GroupHeading(
                   '2 · How to use it',
-                  'Do and don’t, accessibility, platforms',
+                  'Do and don’t, accessibility, RTL, platforms',
                 ),
-                _Block(
+                _Section(
                   title: 'Usage & accessibility',
-                  children: [
+                  rows: [
                     if (pairs.isNotEmpty || s.notFor != null)
                       _Row(
                         'Do and don’t',
-                        'Every rule with the picture that proves it.',
-                        Column(
-                          children: [
-                            for (final p in pairs) _Pair(p),
-                            if (s.notFor != null)
-                              _Note(
-                                icon: Icons.block,
-                                title: 'Not for',
-                                text: s.notFor!,
-                              ),
-                          ],
-                        ),
+                        'Every rule in one place, each with the picture that proves it.',
+                        _Pairs(pairs, notFor: s.notFor),
                       ),
                     if (accessibility.isNotEmpty)
                       _Row(
                         'Accessibility',
-                        'WCAG 2.2 AA. Each line is a test in code.',
-                        _CardGrid([
-                          for (final a in accessibility)
-                            (
-                              a.split(':').first,
-                              a.contains(':')
-                                  ? a.split(':').skip(1).join(':').trim()
-                                  : '',
-                            ),
-                        ]),
+                        'WCAG 2.2 AA. Each tile is a test in code.',
+                        _A11yTiles(accessibility),
                       ),
+                    _Row(
+                      'RTL',
+                      'Think start and end, never left and right. Flutter flips it for free.',
+                      _Rtl(anatomy ?? hero),
+                    ),
                     if (s.ios != null ||
                         s.android != null ||
                         s.web != null ||
                         s.brand != null)
                       _Row(
-                        'Platforms and brands',
+                        'Platforms',
                         'Same component; each platform keeps its own feel.',
                         _Table([
                           if (s.ios != null) ('iOS', s.ios!),
                           if (s.android != null) ('Android', s.android!),
                           if (s.web != null) ('Web', s.web!),
-                          if (s.brand != null) ('Crema and Rooibos', s.brand!),
+                          if (s.brand != null) ('Crema · Rooibos', s.brand!),
                         ]),
                       ),
                     if (designerTips.isNotEmpty || devTips.isNotEmpty)
@@ -201,8 +184,8 @@ class BrewDocPage extends StatelessWidget {
                     if (inContext != null)
                       _Row(
                         'In context',
-                        null,
-                        _Stage(height: 520, child: inContext!),
+                        'How it sits on a real screen.',
+                        _Centered(height: 520, child: inContext!),
                       ),
                   ],
                 ),
@@ -210,9 +193,9 @@ class BrewDocPage extends StatelessWidget {
                   '3 · How to build it',
                   'Tokens, Figma → Flutter, edge cases, code',
                 ),
-                _Block(
+                _Section(
                   title: 'Handoff',
-                  children: [
+                  rows: [
                     if (s.tokens.isNotEmpty)
                       _Row(
                         'Tokens',
@@ -222,26 +205,36 @@ class BrewDocPage extends StatelessWidget {
                     if (s.figmaMap.isNotEmpty)
                       _Row(
                         'Figma → Flutter',
-                        'Each Figma property becomes one parameter.',
+                        'Each Figma property becomes one parameter. Same names, same defaults.',
                         _MapList(s.figmaMap),
                       ),
                     if (s.edgeCases.isNotEmpty)
                       _Row(
                         'Edge cases',
                         'What happens at the limits.',
-                        _CardGrid(s.edgeCases),
+                        _Cards(s.edgeCases),
                       ),
                     if (s.inCode.isNotEmpty)
                       _Row(
                         'In code',
                         'What Flutter gives you, and what to wire.',
-                        _CardGrid(s.inCode),
+                        _Cards(s.inCode),
                       ),
                     if (s.snippet != null)
                       _Row('Code', 'Copy, paste, rename.', _Code(s.snippet!)),
-                    if (related.isNotEmpty)
-                      _Row('Related', null, _Related(related)),
+                    _Row(
+                      'Related and links',
+                      'Where to go next.',
+                      _Links(spec: s, related: related),
+                    ),
                   ],
+                ),
+                SizedBox(height: t.spacingXl),
+                Center(
+                  child: Text(
+                    'Brew design system · Figma is the source of truth, Flutter follows',
+                    style: _Ty.of(context).caption,
+                  ),
                 ),
               ],
             ),
@@ -252,6 +245,48 @@ class BrewDocPage extends StatelessWidget {
   }
 }
 
+// ── Type ──────────────────────────────────────────────────────────────────────
+
+/// The few text styles the doc page uses, all derived from Brew's type tokens.
+class _Ty {
+  _Ty._(
+    this.title,
+    this.section,
+    this.row,
+    this.body,
+    this.muted,
+    this.caption,
+    this.label,
+    this.mono,
+  );
+
+  factory _Ty.of(BuildContext context) {
+    final t = context.brew;
+    final x = Theme.of(context).textTheme;
+    final body = x.bodyMedium!;
+    final muted = body.copyWith(color: t.colorInkMuted);
+    return _Ty._(
+      x.displayLarge!,
+      x.titleLarge!.copyWith(fontWeight: FontWeight.w600),
+      x.bodyLarge!.copyWith(fontWeight: FontWeight.w600),
+      body,
+      muted,
+      x.bodySmall!.copyWith(color: t.colorInkMuted),
+      x.labelLarge!,
+      TextStyle(
+        fontFamily: 'monospace',
+        fontSize: 13,
+        height: 1.5,
+        color: t.colorInk,
+      ),
+    );
+  }
+
+  final TextStyle title, section, row, body, muted, caption, label, mono;
+}
+
+// ── Page structure ────────────────────────────────────────────────────────────
+
 /// "1 · What it is": the three groups of the Figma doc page.
 class _GroupHeading extends StatelessWidget {
   const _GroupHeading(this.title, this.subtitle);
@@ -260,7 +295,7 @@ class _GroupHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
+    final ty = _Ty.of(context);
     return Padding(
       padding: EdgeInsets.only(top: t.spacing3xl, bottom: t.spacingLg),
       child: Column(
@@ -268,61 +303,72 @@ class _GroupHeading extends StatelessWidget {
         children: [
           Semantics(
             header: true,
-            child: Text(title, style: text.headlineMedium),
+            child: Text(title, style: ty.title.copyWith(fontSize: 32)),
           ),
-          Text(
-            subtitle,
-            style: text.bodyLarge!.copyWith(color: t.colorInkMuted),
-          ),
+          SizedBox(height: t.spacing2xs),
+          Text(subtitle, style: ty.muted),
         ],
       ),
     );
   }
 }
 
-/// A block section: a halo squircle with a title, a hairline and rows (the Figma "section").
-class _Block extends StatelessWidget {
-  const _Block({required this.title, required this.children});
-  final String? title;
-  final List<Widget> children;
+/// A block section: halo squircle, title, a full-width hairline, then rows.
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.rows});
+  final String title;
+  final List<Widget> rows;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    if (children.isEmpty) return const SizedBox.shrink();
     return Container(
       margin: EdgeInsets.only(bottom: t.spacingXl),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: t.colorHalo,
-        borderRadius: BorderRadius.circular(t.radius2xl),
+        borderRadius: BorderRadius.circular(40),
       ),
-      padding: EdgeInsets.all(t.spacing2xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (title != null) ...[
-            Semantics(
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              t.spacing3xl,
+              t.spacing2xl,
+              t.spacing3xl,
+              t.spacing2xl,
+            ),
+            child: Semantics(
               header: true,
-              child: Text(
-                title!,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              child: Text(title, style: _Ty.of(context).section),
             ),
-            SizedBox(height: t.spacingLg),
-            Divider(height: 1, thickness: t.borderSm, color: t.colorHairline),
-          ],
-          for (final c in children)
-            Padding(
-              padding: EdgeInsets.only(top: t.spacingXl),
-              child: c,
+          ),
+          Divider(height: 1, thickness: 1, color: t.colorHairline),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              t.spacing3xl,
+              t.spacingXl,
+              t.spacing3xl,
+              t.spacing3xl,
             ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < rows.length; i++) ...[
+                  if (i > 0) SizedBox(height: t.spacing2xl),
+                  rows[i],
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-/// Label on the start side, the stage on the end side; stacked on narrow screens.
+/// Label on the start side, the surface stage on the end side; stacked when narrow.
 class _Row extends StatelessWidget {
   const _Row(this.label, this.description, this.child);
   final String label;
@@ -332,28 +378,33 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
+    final ty = _Ty.of(context);
     final head = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: text.titleMedium),
+        Text(label, style: ty.row),
         if (description != null) ...[
-          SizedBox(height: t.spacing2xs),
-          Text(
-            description!,
-            style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
-          ),
+          SizedBox(height: t.spacingXs),
+          Text(description!, style: ty.caption),
         ],
       ],
     );
+    final stage = Container(
+      padding: EdgeInsets.all(t.spacingXl),
+      decoration: BoxDecoration(
+        color: t.colorSurface,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: child,
+    );
     return LayoutBuilder(
-      builder: (context, c) => c.maxWidth >= 820
+      builder: (context, c) => c.maxWidth >= 760
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(width: 220, child: head),
+                SizedBox(width: 240, child: head),
                 SizedBox(width: t.spacing2xl),
-                Expanded(child: child),
+                Expanded(child: stage),
               ],
             )
           : Column(
@@ -361,38 +412,294 @@ class _Row extends StatelessWidget {
               children: [
                 head,
                 SizedBox(height: t.spacingSm),
-                child,
+                stage,
               ],
             ),
     );
   }
 }
 
-class _Text extends StatelessWidget {
-  const _Text(this.text);
-  final String text;
-  @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: Theme.of(context).textTheme.bodyMedium!
-        .copyWith(color: context.brew.colorInkMuted),
-  );
-}
-
-/// "Use it for" and "Use something else for", side by side.
-class _UseCards extends StatelessWidget {
-  const _UseCards(this.useFor, this.useElse);
-  final List<String> useFor, useElse;
+/// A halo card inside a stage (the Figma "card").
+class _Card extends StatelessWidget {
+  const _Card({required this.child, this.padding});
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
-    Widget card(String title, Color dot, List<String> items) => Container(
+    return Container(
+      padding: padding ?? EdgeInsets.all(t.spacingLg),
+      decoration: BoxDecoration(
+        color: t.colorHalo,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Lays out children in 1, 2 or 3 equal columns depending on the room.
+class _Grid extends StatelessWidget {
+  const _Grid({
+    required this.children,
+    this.maxColumns = 2,
+    this.minWidth = 260,
+  });
+  final List<Widget> children;
+  final int maxColumns;
+  final double minWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    return LayoutBuilder(
+      builder: (context, c) {
+        var cols = (c.maxWidth / minWidth).floor().clamp(1, maxColumns);
+        final w = (c.maxWidth - t.spacingSm * (cols - 1)) / cols;
+        return Wrap(
+          spacing: t.spacingSm,
+          runSpacing: t.spacingSm,
+          children: [for (final ch in children) SizedBox(width: w, child: ch)],
+        );
+      },
+    );
+  }
+}
+
+/// A live widget centred in a box, scaled down if it does not fit.
+class _Centered extends StatelessWidget {
+  const _Centered({required this.child, this.height = 120});
+  final Widget child;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: height,
+    child: Center(
+      child: FittedBox(fit: BoxFit.scaleDown, child: child),
+    ),
+  );
+}
+
+// ── Overview ──────────────────────────────────────────────────────────────────
+
+class _Overview extends StatelessWidget {
+  const _Overview({required this.spec, required this.hero});
+  final DocSpec spec;
+  final Widget hero;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    final purpose = spec.purpose?.split(RegExp(r'(?<=\.)\s')).first;
+    final level = spec.level == null
+        ? null
+        : spec.level![0].toUpperCase() + spec.level!.substring(1);
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: t.colorHalo,
+        borderRadius: BorderRadius.circular(40),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Top bar: wordmark and where it lives.
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              t.spacing3xl,
+              t.spacingXl,
+              t.spacing3xl,
+              0,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: t.colorObsidian,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                SizedBox(width: t.spacingXs),
+                Text('Brew', style: ty.row),
+                const Spacer(),
+                if (level != null) Text('Component · $level', style: ty.muted),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              t.spacing3xl,
+              t.spacing3xl,
+              t.spacing3xl,
+              t.spacing2xl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                LayoutBuilder(
+                  builder: (context, c) => Text(
+                    spec.name,
+                    style: ty.title.copyWith(
+                      fontSize: c.maxWidth > 700 ? 96 : 56,
+                      height: 1.05,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                if (purpose != null) ...[
+                  SizedBox(height: t.spacingLg),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 760),
+                    child: Text(
+                      purpose,
+                      style: ty.muted.copyWith(fontSize: 22, height: 1.4),
+                    ),
+                  ),
+                ],
+                SizedBox(height: t.spacingXl),
+                Wrap(
+                  spacing: t.spacingXs,
+                  runSpacing: t.spacingXs,
+                  children: [
+                    const _Pill('Component'),
+                    _Pill(
+                      spec.status == 'built' ? 'Built in Flutter' : 'Designed',
+                      dot: spec.status == 'built'
+                          ? t.colorSuccessInk
+                          : t.colorWarningInk,
+                    ),
+                    if (spec.widget != null) _Pill(spec.widget!),
+                    if (spec.figmaUrl != null)
+                      _Pill(
+                        'Open in Figma ↗',
+                        onTap: () => launchUrl(Uri.parse(spec.figmaUrl!)),
+                      ),
+                  ],
+                ),
+                SizedBox(height: t.spacingLg),
+                Wrap(
+                  spacing: t.spacingXl,
+                  runSpacing: t.spacing2xs,
+                  children: [
+                    Text('brew_ui $brewUiVersion', style: ty.caption),
+                    Text('Owner: Design system team', style: ty.caption),
+                    if (spec.notFor != null)
+                      Text('Not for: ${spec.notFor}', style: ty.caption),
+                  ],
+                ),
+                if (spec.useFor.isNotEmpty || spec.useElse.isNotEmpty) ...[
+                  SizedBox(height: t.spacing2xl),
+                  _Grid(
+                    maxColumns: 2,
+                    minWidth: 300,
+                    children: [
+                      _UseCard('Use it for', t.colorSuccessInk, spec.useFor),
+                      _UseCard(
+                        'Use something else for',
+                        t.colorDangerInk,
+                        spec.useElse,
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+          // "Copy me": the default, big and alone.
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              t.spacingXl,
+              0,
+              t.spacingXl,
+              t.spacingXl,
+            ),
+            child: Container(
+              padding: EdgeInsets.all(t.spacing3xl),
+              decoration: BoxDecoration(
+                color: t.colorSurface,
+                borderRadius: BorderRadius.circular(32),
+              ),
+              child: Column(
+                children: [
+                  _Centered(height: 240, child: hero),
+                  SizedBox(height: t.spacingSm),
+                  Text('The default to start from.', style: ty.caption),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Outlined capsule like the Figma chips row.
+class _Pill extends StatelessWidget {
+  const _Pill(this.label, {this.dot, this.onTap});
+  final String label;
+  final Color? dot;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final pill = Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: t.spacingMd,
+        vertical: t.spacingXs,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: t.colorLineControl, width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (dot != null) ...[
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+            ),
+            SizedBox(width: t.spacingXs),
+          ],
+          Text(label, style: _Ty.of(context).label),
+        ],
+      ),
+    );
+    if (onTap == null) return pill;
+    return Semantics(
+      link: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: pill,
+      ),
+    );
+  }
+}
+
+class _UseCard extends StatelessWidget {
+  const _UseCard(this.title, this.dot, this.items);
+  final String title;
+  final Color dot;
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    return Container(
       padding: EdgeInsets.all(t.spacingXl),
       decoration: BoxDecoration(
         color: t.colorSurface,
-        borderRadius: BorderRadius.circular(t.radiusXl),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -405,85 +712,208 @@ class _UseCards extends StatelessWidget {
                 decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
               ),
               SizedBox(width: t.spacingXs),
-              Text(title, style: text.titleSmall),
+              Text(title, style: ty.row),
             ],
           ),
           SizedBox(height: t.spacingSm),
           for (final i in items)
             Padding(
-              padding: EdgeInsets.only(bottom: t.spacing2xs),
-              child: Text(
-                i,
-                style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
-              ),
+              padding: EdgeInsets.only(bottom: t.spacingXs),
+              child: Text(i, style: ty.muted),
             ),
         ],
       ),
     );
-    return LayoutBuilder(
-      builder: (context, c) {
-        final two = c.maxWidth >= 560;
-        final w = two ? (c.maxWidth - t.spacingSm) / 2 : c.maxWidth;
-        return Wrap(
-          spacing: t.spacingSm,
-          runSpacing: t.spacingSm,
-          children: [
-            SizedBox(
-              width: w,
-              child: card('Use it for', t.colorSuccessInk, useFor),
-            ),
-            SizedBox(
-              width: w,
-              child: card('Use something else for', t.colorDangerInk, useElse),
-            ),
-          ],
-        );
-      },
-    );
   }
 }
 
-/// Title + text cards, two per row (edge cases, in code, accessibility).
-class _CardGrid extends StatelessWidget {
-  const _CardGrid(this.items);
-  final List<(String, String)> items;
+// ── 1 · What it is ────────────────────────────────────────────────────────────
+
+/// Examples as in Figma: the live widget, its name underneath. No card around it.
+class _Examples extends StatelessWidget {
+  const _Examples(this.examples);
+  final List<DocExample> examples;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
+    final ty = _Ty.of(context);
+    return Wrap(
+      spacing: t.spacing2xl,
+      runSpacing: t.spacingXl,
+      crossAxisAlignment: WrapCrossAlignment.end,
+      children: [
+        for (final e in examples)
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(fit: BoxFit.scaleDown, child: e.child),
+                SizedBox(height: t.spacingSm),
+                Text(e.name, style: ty.caption.copyWith(color: t.colorInk)),
+                if (e.caption != null)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 200),
+                    child: Text(
+                      e.caption!,
+                      style: ty.caption,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The same widget in the four brand × theme combinations, live.
+class _Brands extends StatelessWidget {
+  const _Brands(this.child);
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    return _Grid(
+      maxColumns: 2,
+      minWidth: 260,
+      children: [
+        for (final brand in BrewBrand.values)
+          for (final mode in BrewThemeMode.values)
+            Theme(
+              data: brewTheme(brand: brand, mode: mode),
+              child: Builder(
+                builder: (context) {
+                  final b = context.brew;
+                  final name =
+                      '${brand.name[0].toUpperCase()}${brand.name.substring(1)} · '
+                      '${mode.name[0].toUpperCase()}${mode.name.substring(1)}';
+                  return Container(
+                    padding: EdgeInsets.all(t.spacingLg),
+                    decoration: BoxDecoration(
+                      color: b.colorCanvas,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          name,
+                          style: Theme.of(context).textTheme.bodySmall!
+                              .copyWith(color: b.colorInk),
+                        ),
+                        SizedBox(height: t.spacingSm),
+                        _Centered(height: 140, child: child),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+class _Philosophy extends StatelessWidget {
+  const _Philosophy(this.beliefs);
+  final List<String> beliefs;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    return Container(
+      padding: EdgeInsets.all(t.spacing2xl),
+      decoration: BoxDecoration(
+        color: t.colorObsidian,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            beliefs.first,
+            style: ty.section.copyWith(color: t.colorOnObsidian),
+          ),
+          for (final b in beliefs.skip(1)) ...[
+            SizedBox(height: t.spacingXs),
+            Text(
+              b,
+              style: ty.body.copyWith(
+                color: t.colorOnObsidian.withValues(alpha: .8),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Anatomy extends StatelessWidget {
+  const _Anatomy(this.example, this.parts);
+  final Widget example;
+  final List<(String, String)> parts;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
     return LayoutBuilder(
       builder: (context, c) {
-        final cols = c.maxWidth >= 520 ? 2 : 1;
-        final w = (c.maxWidth - t.spacingSm * (cols - 1)) / cols;
-        return Wrap(
-          spacing: t.spacingSm,
-          runSpacing: t.spacingSm,
-          children: [
-            for (final (title, body) in items)
-              Container(
-                width: w,
-                padding: EdgeInsets.all(t.spacingLg),
-                decoration: BoxDecoration(
-                  color: t.colorSurface,
-                  borderRadius: BorderRadius.circular(t.radiusXl),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: text.titleSmall),
-                    if (body.isNotEmpty) ...[
-                      SizedBox(height: t.spacing2xs),
-                      Text(
-                        body,
-                        style: text.bodyMedium!.copyWith(
-                          color: t.colorInkMuted,
+        final legend = _Card(
+          padding: EdgeInsets.all(t.spacingXl),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < parts.length; i++)
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: i == parts.length - 1 ? 0 : t.spacingMd,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _Marker(i + 1),
+                      SizedBox(width: t.spacingSm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(parts[i].$1, style: ty.label),
+                            Text(parts[i].$2, style: ty.caption),
+                          ],
                         ),
                       ),
                     ],
-                  ],
+                  ),
                 ),
-              ),
+            ],
+          ),
+        );
+        final specimen = _Centered(
+          height: 220,
+          child: Transform.scale(scale: 1.4, child: example),
+        );
+        if (c.maxWidth < 640) {
+          return Column(
+            children: [
+              specimen,
+              SizedBox(height: t.spacingLg),
+              legend,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(child: specimen),
+            SizedBox(width: t.spacingXl),
+            SizedBox(width: 340, child: legend),
           ],
         );
       },
@@ -491,112 +921,232 @@ class _CardGrid extends StatelessWidget {
   }
 }
 
-/// A plain two-column table with hairlines (platforms).
-class _Table extends StatelessWidget {
-  const _Table(this.rows);
-  final List<(String, String)> rows;
+class _Marker extends StatelessWidget {
+  const _Marker(this.n);
+  final int n;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: t.spacingLg,
-        vertical: t.spacingXs,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: t.colorSurface,
-        borderRadius: BorderRadius.circular(t.radiusXl),
+        color: t.colorSignal,
+        borderRadius: BorderRadius.circular(999),
       ),
-      child: Column(
-        children: [
-          for (final (k, v) in rows)
-            Container(
-              padding: EdgeInsets.symmetric(vertical: t.spacingSm),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: t.colorHairline, width: t.borderSm),
+      child: Text(
+        '$n',
+        style: _Ty.of(context).caption
+            .copyWith(color: t.colorOnObsidian, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+/// The same widget at 100% and 200% system text, live.
+class _TextScaling extends StatelessWidget {
+  const _TextScaling(this.child);
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    Widget at(double scale, String label) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
+          child: _Centered(height: scale > 1 ? 180 : 120, child: child),
+        ),
+        SizedBox(height: t.spacingXs),
+        Text(label, style: ty.caption),
+      ],
+    );
+    return _Grid(
+      maxColumns: 2,
+      minWidth: 260,
+      children: [at(1, '100%'), at(2, '200% · it grows, nothing clips')],
+    );
+  }
+}
+
+// ── 2 · How to use it ─────────────────────────────────────────────────────────
+
+class _Pairs extends StatelessWidget {
+  const _Pairs(this.pairs, {this.notFor});
+  final List<DocPair> pairs;
+  final String? notFor;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final p in pairs) ...[
+          _Grid(
+            maxColumns: 2,
+            minWidth: 260,
+            children: [
+              _Verdict(good: true, text: p.doText, example: p.doExample),
+              _Verdict(good: false, text: p.dontText, example: p.dontExample),
+            ],
+          ),
+          SizedBox(height: t.spacingSm),
+        ],
+        if (notFor != null)
+          _Card(
+            child: Row(
+              children: [
+                Icon(Icons.block, size: t.iconMd, color: t.colorInkMuted),
+                SizedBox(width: t.spacingSm),
+                Expanded(
+                  child: Text('Not for: $notFor', style: _Ty.of(context).muted),
                 ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(width: 140, child: Text(k, style: text.titleSmall)),
-                  Expanded(
-                    child: Text(
-                      v,
-                      style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
-                    ),
-                  ),
-                ],
-              ),
+              ],
             ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Verdict extends StatelessWidget {
+  const _Verdict({
+    required this.good,
+    required this.text,
+    required this.example,
+  });
+  final bool good;
+  final String text;
+  final Widget example;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    return _Card(
+      padding: EdgeInsets.all(t.spacingSm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: t.colorSurface,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: _Centered(height: 140, child: example),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              t.spacingXs,
+              t.spacingSm,
+              t.spacingXs,
+              t.spacingXs,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: good ? t.colorSuccessInk : t.colorDangerInk,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    SizedBox(width: t.spacingXs),
+                    Text(good ? 'Do' : 'Don’t', style: ty.label),
+                  ],
+                ),
+                SizedBox(height: t.spacing2xs),
+                Text(text, style: ty.muted),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-/// Figma property → Flutter parameter.
-class _MapList extends StatelessWidget {
-  const _MapList(this.rows);
-  final List<(String, String?, String)> rows;
+/// Accessibility as tiles with a picture, like Figma.
+class _A11yTiles extends StatelessWidget {
+  const _A11yTiles(this.items);
+  final List<String> items;
+
+  static IconData _icon(String s) {
+    final l = s.toLowerCase();
+    if (l.contains('screen reader') || l.contains('announc')) {
+      return Icons.record_voice_over_outlined;
+    }
+    if (l.contains('keyboard') || l.contains('tab ')) {
+      return Icons.keyboard_outlined;
+    }
+    if (l.contains('target') || l.contains('48')) {
+      return Icons.touch_app_outlined;
+    }
+    if (l.contains('contrast') || l.contains('aa')) {
+      return Icons.contrast;
+    }
+    if (l.contains('colour') || l.contains('color')) {
+      return Icons.palette_outlined;
+    }
+    if (l.contains('motion')) {
+      return Icons.motion_photos_off_outlined;
+    }
+    return Icons.accessibility_new;
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
-    return Column(
+    final ty = _Ty.of(context);
+    return _Grid(
+      maxColumns: 2,
+      minWidth: 260,
       children: [
-        for (final (prop, opts, code) in rows)
-          Container(
-            margin: EdgeInsets.only(bottom: t.spacingXs),
-            padding: EdgeInsets.symmetric(
-              horizontal: t.spacingLg,
-              vertical: t.spacingSm,
-            ),
-            decoration: BoxDecoration(
-              color: t.colorSurface,
-              borderRadius: BorderRadius.circular(t.radiusLg),
-            ),
-            child: Row(
+        for (final a in items)
+          _Card(
+            padding: EdgeInsets.all(t.spacingSm),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  flex: 4,
+                Container(
+                  height: 96,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: t.colorSurface,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(_icon(a), size: 36, color: t.colorInk),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    t.spacingXs,
+                    t.spacingSm,
+                    t.spacingXs,
+                    t.spacingXs,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(prop, style: text.titleSmall),
-                      if (opts != null)
-                        Text(
-                          opts,
-                          style: text.bodySmall!.copyWith(
-                            color: t.colorInkMuted,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: t.spacingSm),
-                  child: Icon(
-                    Icons.arrow_forward,
-                    size: t.iconSm,
-                    color: t.colorSignal,
-                  ),
-                ),
-                Expanded(
-                  flex: 5,
-                  child: Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Text(
-                      code,
-                      style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 13,
+                      Text(
+                        a.contains(':') ? a.split(':').first : a,
+                        style: ty.label,
                       ),
-                    ),
+                      if (a.contains(':')) ...[
+                        SizedBox(height: t.spacing2xs),
+                        Text(
+                          _capitalise(a.split(':').skip(1).join(':').trim()),
+                          style: ty.muted,
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ],
@@ -606,6 +1156,140 @@ class _MapList extends StatelessWidget {
     );
   }
 }
+
+String _capitalise(String s) =>
+    s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+/// The same widget left-to-right and right-to-left, live.
+class _Rtl extends StatelessWidget {
+  const _Rtl(this.child);
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    Widget side(TextDirection dir, String label) => _Card(
+      child: Column(
+        children: [
+          Directionality(
+            textDirection: dir,
+            child: _Centered(height: 120, child: child),
+          ),
+          SizedBox(height: t.spacingXs),
+          Text(label, style: ty.caption),
+        ],
+      ),
+    );
+    return _Grid(
+      maxColumns: 2,
+      minWidth: 260,
+      children: [
+        side(TextDirection.ltr, 'Left to right · start is on the left'),
+        side(TextDirection.rtl, 'Right to left · start is on the right'),
+      ],
+    );
+  }
+}
+
+/// A two-column table with hairlines, on a halo card.
+class _Table extends StatelessWidget {
+  const _Table(this.rows);
+  final List<(String, String)> rows;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    return _Card(
+      padding: EdgeInsets.symmetric(
+        horizontal: t.spacingLg,
+        vertical: t.spacingXs,
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++)
+            Container(
+              padding: EdgeInsets.symmetric(vertical: t.spacingSm),
+              decoration: BoxDecoration(
+                border: i == rows.length - 1
+                    ? null
+                    : Border(bottom: BorderSide(color: t.colorHairline)),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 140,
+                    child: Text(rows[i].$1, style: ty.label),
+                  ),
+                  Expanded(child: Text(rows[i].$2, style: ty.muted)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Tips extends StatelessWidget {
+  const _Tips(this.designers, this.devs);
+  final List<String> designers, devs;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.brew;
+    final ty = _Ty.of(context);
+    Widget column(IconData icon, String title, List<String> tips) => _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: t.iconMd, color: t.colorInk),
+              SizedBox(width: t.spacingXs),
+              Text(title, style: ty.label),
+            ],
+          ),
+          SizedBox(height: t.spacingSm),
+          for (final tip in tips)
+            Padding(
+              padding: EdgeInsets.only(bottom: t.spacingXs),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 7, end: 8),
+                    child: Container(
+                      width: 6,
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: t.colorSignal,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  Expanded(child: Text(tip, style: ty.muted)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    return _Grid(
+      maxColumns: 2,
+      minWidth: 260,
+      children: [
+        if (designers.isNotEmpty)
+          column(Icons.brush_outlined, 'For designers', designers),
+        if (devs.isNotEmpty) column(Icons.code, 'For developers', devs),
+      ],
+    );
+  }
+}
+
+// ── 3 · How to build it ───────────────────────────────────────────────────────
 
 /// Tokens as a table, with Figma-like chips and the Light and Dark values of the current brand.
 class _TokenTable extends StatelessWidget {
@@ -636,30 +1320,31 @@ class _TokenTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
+    final ty = _Ty.of(context);
     final rooibos =
         t.colorObsidian == BrewTokens.rooibosLight.colorObsidian ||
         t.colorObsidian == BrewTokens.rooibosDark.colorObsidian;
     final light = rooibos ? BrewTokens.rooibosLight : BrewTokens.cremaLight;
     final dark = rooibos ? BrewTokens.rooibosDark : BrewTokens.cremaDark;
-    Widget cell(Object? v) => switch (v) {
-      Color c => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(
-            color: c,
-            borderRadius: BorderRadius.circular(7),
-            border: Border.all(color: t.colorHairline),
-          ),
+    Widget swatch(Color c) => Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: c,
+          borderRadius: BorderRadius.circular(7),
+          border: Border.all(color: t.colorHairline),
         ),
       ),
+    );
+    Widget value(Object? v) => switch (v) {
+      Color c => swatch(c),
       double d => Text(
         d == d.roundToDouble() ? d.toInt().toString() : '$d',
-        style: text.titleSmall,
+        style: ty.label,
       ),
-      _ => Text('—', style: text.bodyMedium!.copyWith(color: t.colorInkMuted)),
+      _ => Text('—', style: ty.muted),
     };
     Widget chip(String name) {
       final v = _value(light, name);
@@ -686,21 +1371,21 @@ class _TokenTable extends StatelessWidget {
             else
               Text(
                 name.startsWith('Type') ? 'Aa' : '#',
-                style: text.labelSmall!.copyWith(color: t.colorInkMuted),
+                style: ty.caption.copyWith(fontWeight: FontWeight.w600),
               ),
             const SizedBox(width: 6),
-            Text(name, style: text.labelMedium),
+            Text(name, style: ty.caption.copyWith(color: t.colorInk)),
           ],
         ),
       );
     }
 
     final names = [for (final e in spec.tokens.entries) ...e.value];
-    TableRow row(List<Widget> cells, {bool header = false}) => TableRow(
+    TableRow row(List<Widget> cells, {bool last = false}) => TableRow(
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: t.colorHairline, width: t.borderSm),
-        ),
+        border: last
+            ? null
+            : Border(bottom: BorderSide(color: t.colorHairline)),
       ),
       children: [
         for (final c in cells)
@@ -710,380 +1395,122 @@ class _TokenTable extends StatelessWidget {
           ),
       ],
     );
-    final head = text.labelMedium!.copyWith(color: t.colorInkMuted);
-    return Container(
+    return _Card(
       padding: EdgeInsets.symmetric(
         horizontal: t.spacingLg,
         vertical: t.spacingXs,
       ),
-      decoration: BoxDecoration(
-        color: t.colorSurface,
-        borderRadius: BorderRadius.circular(t.radiusXl),
-      ),
       child: Table(
         columnWidths: const {
           0: FlexColumnWidth(3),
-          1: FlexColumnWidth(1.4),
-          2: FlexColumnWidth(1.4),
+          1: FlexColumnWidth(1.3),
+          2: FlexColumnWidth(1.3),
         },
         defaultVerticalAlignment: TableCellVerticalAlignment.middle,
         children: [
           row([
-            Text('Token', style: head),
-            Text('Light', style: head),
-            Text('Dark', style: head),
-          ], header: true),
-          for (final n in names)
+            Text('Token', style: ty.caption),
+            Text('Light', style: ty.caption),
+            Text('Dark', style: ty.caption),
+          ]),
+          for (var i = 0; i < names.length; i++)
             row([
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: chip(n),
+                child: chip(names[i]),
               ),
-              cell(_value(light, n)),
-              _value(light, n) is Color
-                  ? cell(_value(dark, n))
-                  : Text(
-                      'same',
-                      style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
-                    ),
-            ]),
+              value(_value(light, names[i])),
+              _value(light, names[i]) is Color
+                  ? value(_value(dark, names[i]))
+                  : Text('same', style: ty.muted),
+            ], last: i == names.length - 1),
         ],
       ),
     );
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header({required this.spec});
-  final DocSpec spec;
+/// Figma property → Flutter parameter, one halo row each.
+class _MapList extends StatelessWidget {
+  const _MapList(this.rows);
+  final List<(String, String?, String)> rows;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    final text = Theme.of(context).textTheme;
-    final purpose = spec.purpose?.split(RegExp(r'(?<=\.)\s')).first;
+    final ty = _Ty.of(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: t.spacingXs,
-          runSpacing: t.spacingXs,
-          children: [
-            if (spec.level != null)
-              BrewChip(
-                label: spec.level![0].toUpperCase() + spec.level!.substring(1),
+        for (final (prop, opts, code) in rows)
+          Padding(
+            padding: EdgeInsets.only(bottom: t.spacingXs),
+            child: _Card(
+              padding: EdgeInsets.symmetric(
+                horizontal: t.spacingLg,
+                vertical: t.spacingSm,
               ),
-            BrewChip(
-              label: spec.status == 'built' ? 'Built in Flutter' : 'Designed',
-              tone: spec.status == 'built'
-                  ? BrewChipTone.success
-                  : BrewChipTone.warning,
-              dot: true,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(prop, style: ty.label),
+                        if (opts != null) Text(opts, style: ty.caption),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: t.spacingSm),
+                    child: Text(
+                      '→',
+                      style: ty.row.copyWith(color: t.colorSignal),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 5,
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Text(code, style: ty.mono),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            if (spec.widget != null)
-              BrewChip(label: spec.widget!, tone: BrewChipTone.info),
-          ],
-        ),
-        SizedBox(height: t.spacingSm),
-        Text(spec.name, style: text.displayLarge),
-        if (purpose != null) ...[
-          SizedBox(height: t.spacingXs),
-          Text(
-            purpose,
-            style: text.bodyLarge!.copyWith(color: t.colorInkMuted),
           ),
-        ],
-        if (spec.figmaUrl != null) ...[
-          SizedBox(height: t.spacingLg),
-          BrewTextButton(
-            label: 'Open in Figma',
-            icon: Icons.open_in_new,
-            onPressed: () => launchUrl(Uri.parse(spec.figmaUrl!)),
-          ),
-        ],
       ],
     );
   }
 }
 
-class _Stage extends StatelessWidget {
-  const _Stage({required this.child, this.height});
-  final Widget child;
-  final double? height;
+/// Title + text halo cards, two per row (edge cases, in code).
+class _Cards extends StatelessWidget {
+  const _Cards(this.items);
+  final List<(String, String)> items;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    return Container(
-      constraints: BoxConstraints(minHeight: height ?? 160),
-      decoration: BoxDecoration(
-        color: t.colorSurface,
-        borderRadius: BorderRadius.circular(t.radiusXl),
-      ),
-      padding: EdgeInsets.all(t.spacingXl),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            height: height == null ? 112 : height! - 48,
-            child: Center(child: child),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Philosophy extends StatelessWidget {
-  const _Philosophy(this.beliefs);
-  final List<String> beliefs;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.brew;
-    final text = Theme.of(context).textTheme;
-    return Container(
-      padding: EdgeInsets.all(t.spacing2xl),
-      decoration: BoxDecoration(
-        color: t.colorObsidian,
-        borderRadius: BorderRadius.circular(t.radiusXl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            beliefs.first,
-            style: text.titleLarge!.copyWith(color: t.colorOnObsidian),
-          ),
-          SizedBox(height: t.spacingSm),
-          for (final b in beliefs.skip(1))
-            Padding(
-              padding: EdgeInsets.only(top: t.spacing2xs),
-              child: Text(
-                b,
-                style: text.bodyMedium!.copyWith(
-                  color: t.colorOnObsidian.withValues(alpha: .8),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Anatomy extends StatelessWidget {
-  const _Anatomy(this.example, this.parts);
-  final Widget example;
-  final List<(String, String)> parts;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.brew;
-    final text = Theme.of(context).textTheme;
-    Widget marker(int n) => Container(
-      width: 24,
-      height: 24,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: t.colorSignal, shape: BoxShape.circle),
-      child: Text(
-        '$n',
-        style: text.bodySmall!.copyWith(
-          color: t.colorOnObsidian,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-    return Container(
-      padding: EdgeInsets.all(t.spacingXl),
-      decoration: BoxDecoration(
-        color: t.colorSurface,
-        borderRadius: BorderRadius.circular(t.radiusXl),
-      ),
-      child: Wrap(
-        spacing: t.spacing3xl,
-        runSpacing: t.spacingXl,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          SizedBox(width: 320, height: 200, child: Center(child: example)),
-          SizedBox(
-            width: 420,
+    final ty = _Ty.of(context);
+    return _Grid(
+      maxColumns: 2,
+      minWidth: 260,
+      children: [
+        for (final (title, body) in items)
+          _Card(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (var i = 0; i < parts.length; i++)
-                  Padding(
-                    padding: EdgeInsets.only(bottom: t.spacingSm),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        marker(i + 1),
-                        SizedBox(width: t.spacingSm),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(parts[i].$1, style: text.labelLarge),
-                              Text(
-                                parts[i].$2,
-                                style: text.bodyMedium!.copyWith(
-                                  color: t.colorInkMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                Text(title, style: ty.label),
+                if (body.isNotEmpty) ...[
+                  SizedBox(height: t.spacing2xs),
+                  Text(body, style: ty.muted),
+                ],
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Examples extends StatelessWidget {
-  const _Examples(this.examples, {this.columns = 2});
-  final List<DocExample> examples;
-  final int columns;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.brew;
-    return LayoutBuilder(
-      builder: (context, c) {
-        final cols = c.maxWidth < 560 ? 1 : columns;
-        final w = (c.maxWidth - t.spacingSm * (cols - 1)) / cols;
-        return Wrap(
-          spacing: t.spacingSm,
-          runSpacing: t.spacingSm,
-          children: [
-            for (final e in examples)
-              SizedBox(
-                width: w,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: t.colorSurface,
-                    borderRadius: BorderRadius.circular(t.radiusXl),
-                  ),
-                  padding: EdgeInsets.all(t.spacingXl),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 120, child: Center(child: e.child)),
-                      SizedBox(height: t.spacingSm),
-                      Text(
-                        e.name,
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      if (e.caption != null)
-                        Text(
-                          e.caption!,
-                          style: Theme.of(context).textTheme.bodyMedium!
-                              .copyWith(color: t.colorInkMuted),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _Pair extends StatelessWidget {
-  const _Pair(this.pair);
-  final DocPair pair;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.brew;
-    Widget side(bool good, String label, Widget example) => Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 140,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: t.colorSurface,
-              borderRadius: BorderRadius.circular(t.radiusXl),
-            ),
-            child: example,
-          ),
-          SizedBox(height: t.spacingXs),
-          Row(
-            children: [
-              Icon(
-                good ? Icons.check_circle_outline : Icons.cancel_outlined,
-                size: t.iconSm,
-                color: good ? t.colorSuccessInk : t.colorDangerInk,
-              ),
-              SizedBox(width: t.spacing2xs),
-              Text(
-                good ? 'Do' : "Don't",
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-            ],
-          ),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodyMedium!
-                .copyWith(color: t.colorInkMuted),
-          ),
-        ],
-      ),
-    );
-    return Padding(
-      padding: EdgeInsets.only(bottom: t.spacingXl),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          side(true, pair.doText, pair.doExample),
-          SizedBox(width: t.spacingSm),
-          side(false, pair.dontText, pair.dontExample),
-        ],
-      ),
-    );
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note({required this.icon, required this.title, required this.text});
-  final IconData icon;
-  final String title, text;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.brew;
-    final s = Theme.of(context).textTheme;
-    return Padding(
-      padding: EdgeInsets.only(bottom: t.spacingSm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: t.iconMd, color: t.colorInkMuted),
-          SizedBox(width: t.spacingSm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: s.labelLarge),
-                Text(
-                  text,
-                  style: s.bodyMedium!.copyWith(color: t.colorInkMuted),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -1095,6 +1522,7 @@ class _Code extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
+    final full = "import 'package:brew_ui/brew_ui.dart';\n\n$code";
     // Code reads left to right in every language.
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -1102,17 +1530,15 @@ class _Code extends StatelessWidget {
         padding: EdgeInsets.all(t.spacingXl),
         decoration: BoxDecoration(
           color: t.colorObsidian,
-          borderRadius: BorderRadius.circular(t.radiusXl),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Stack(
           children: [
-            SelectableText(
-              code,
-              style: TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 13,
-                height: 1.5,
-                color: t.colorOnObsidian,
+            SizedBox(
+              width: double.infinity,
+              child: SelectableText(
+                full,
+                style: _Ty.of(context).mono.copyWith(color: t.colorOnObsidian),
               ),
             ),
             PositionedDirectional(
@@ -1122,7 +1548,7 @@ class _Code extends StatelessWidget {
                 icon: Icons.copy,
                 label: 'Copy code',
                 size: BrewIconButtonSize.small,
-                onPressed: () => Clipboard.setData(ClipboardData(text: code)),
+                onPressed: () => Clipboard.setData(ClipboardData(text: full)),
               ),
             ),
           ],
@@ -1132,106 +1558,44 @@ class _Code extends StatelessWidget {
   }
 }
 
-class _Related extends StatelessWidget {
-  const _Related(this.names);
-  final List<String> names;
+/// Related components and where to find the source, as outlined pills.
+class _Links extends StatelessWidget {
+  const _Links({required this.spec, required this.related});
+  final DocSpec spec;
+  final List<String> related;
 
   @override
   Widget build(BuildContext context) {
     final t = context.brew;
-    return Wrap(
-      spacing: t.spacingSm,
-      runSpacing: t.spacingSm,
+    final ty = _Ty.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final n in names)
-          SizedBox(
-            width: 260,
-            child: BrewListGroup(
-              children: [
-                BrewListItem(
-                  title: n,
-                  supporting: brewCatalog[n]?.purpose
-                      ?.split(RegExp(r'(?<=\.)\s'))
-                      .first,
-                  showChevron: false,
-                ),
-              ],
-            ),
+        if (related.isNotEmpty) ...[
+          Text('Related', style: ty.caption),
+          SizedBox(height: t.spacingXs),
+          Wrap(
+            spacing: t.spacingXs,
+            runSpacing: t.spacingXs,
+            children: [for (final r in related) _Pill(r)],
           ),
-      ],
-    );
-  }
-}
-
-class _Tips extends StatelessWidget {
-  const _Tips(this.designers, this.devs);
-  final List<String> designers, devs;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.brew;
-    final text = Theme.of(context).textTheme;
-    Widget column(IconData icon, String title, List<String> tips) => Container(
-      padding: EdgeInsets.all(t.spacingXl),
-      decoration: BoxDecoration(
-        color: t.colorSurface,
-        borderRadius: BorderRadius.circular(t.radiusXl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: t.iconMd, color: t.colorInk),
-              SizedBox(width: t.spacingXs),
-              Text(title, style: text.labelLarge),
-            ],
-          ),
-          SizedBox(height: t.spacingSm),
-          for (final tip in tips)
-            Padding(
-              padding: EdgeInsets.only(bottom: t.spacingXs),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(top: 7, right: t.spacingXs),
-                    child: Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: t.colorSignal,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      tip,
-                      style: text.bodyMedium!.copyWith(color: t.colorInkMuted),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          SizedBox(height: t.spacingLg),
         ],
-      ),
-    );
-    final cols = [
-      if (designers.isNotEmpty)
-        column(Icons.brush_outlined, 'For designers', designers),
-      if (devs.isNotEmpty) column(Icons.code, 'For developers', devs),
-    ];
-    return LayoutBuilder(
-      builder: (context, c) {
-        final two = c.maxWidth >= 560 && cols.length == 2;
-        final w = two ? (c.maxWidth - t.spacingSm) / 2 : c.maxWidth;
-        return Wrap(
-          spacing: t.spacingSm,
-          runSpacing: t.spacingSm,
-          children: [for (final col in cols) SizedBox(width: w, child: col)],
-        );
-      },
+        Text('Source', style: ty.caption),
+        SizedBox(height: t.spacingXs),
+        Wrap(
+          spacing: t.spacingXs,
+          runSpacing: t.spacingXs,
+          children: [
+            if (spec.widget != null) _Pill('packages/brew_ui · ${spec.widget}'),
+            if (spec.figmaUrl != null)
+              _Pill(
+                'Figma ↗',
+                onTap: () => launchUrl(Uri.parse(spec.figmaUrl!)),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

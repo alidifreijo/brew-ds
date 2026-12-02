@@ -2,6 +2,9 @@
 
 import 'doc_spec.dart';
 
+/// brew_ui version, read from packages/brew_ui/pubspec.yaml.
+const brewUiVersion = '0.7.0';
+
 const brewCatalog = <String, DocSpec>{
   'Button': DocSpec(
     name: 'Button',
