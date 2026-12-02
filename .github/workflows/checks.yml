@@ -84,3 +84,9 @@ jobs:
         run: |
           flutter pub get
           flutter analyze
+
+      - name: Widgetbook — docs data up to date, analyze
+        run: |
+          python3 tools/widgetbook/build_docs_data.py
+          git diff --exit-code apps/widgetbook/lib/docs/catalog.g.dart || (echo "Widgetbook docs data is out of date: run python3 tools/widgetbook/build_docs_data.py and commit it" && exit 1)
+          cd apps/widgetbook && flutter pub get && flutter analyze

@@ -12,7 +12,8 @@ double contrast(Color a, Color b) {
 void main() {
   final combos = {
     for (final b in BrewBrand.values)
-      for (final m in BrewThemeMode.values) '${b.name} · ${m.name}': BrewTokens.resolve(b, m),
+      for (final m in BrewThemeMode.values)
+        '${b.name} · ${m.name}': BrewTokens.resolve(b, m),
   };
 
   group('Brand differences are token differences', () {
@@ -22,7 +23,10 @@ void main() {
     });
     test('Light and Dark share shapes, change colours', () {
       expect(BrewTokens.cremaDark.radius2xl, BrewTokens.cremaLight.radius2xl);
-      expect(BrewTokens.cremaDark.colorInk, isNot(BrewTokens.cremaLight.colorInk));
+      expect(
+        BrewTokens.cremaDark.colorInk,
+        isNot(BrewTokens.cremaLight.colorInk),
+      );
     });
   });
 
@@ -31,12 +35,27 @@ void main() {
       test(name, () {
         expect(contrast(t.colorInk, t.colorSurface), greaterThanOrEqualTo(4.5));
         expect(contrast(t.colorInk, t.colorCanvas), greaterThanOrEqualTo(4.5));
-        expect(contrast(t.colorInkMuted, t.colorSurface), greaterThanOrEqualTo(4.5));
-        expect(contrast(t.colorInkSubtle, t.colorSurface), greaterThanOrEqualTo(4.5));
-        expect(contrast(t.colorOnObsidian, t.colorObsidian), greaterThanOrEqualTo(4.5));
-        expect(contrast(t.colorDangerInk, t.colorDangerSoft), greaterThanOrEqualTo(4.5));
+        expect(
+          contrast(t.colorInkMuted, t.colorSurface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(t.colorInkSubtle, t.colorSurface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(t.colorOnObsidian, t.colorObsidian),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(t.colorDangerInk, t.colorDangerSoft),
+          greaterThanOrEqualTo(4.5),
+        );
         // Non-text contrast (WCAG 1.4.11): control borders.
-        expect(contrast(t.colorLineControl, t.colorSurface), greaterThanOrEqualTo(3));
+        expect(
+          contrast(t.colorLineControl, t.colorSurface),
+          greaterThanOrEqualTo(3),
+        );
         expect(t.sizeTapTarget, greaterThanOrEqualTo(48));
       });
     }
@@ -58,13 +77,17 @@ void main() {
 
   testWidgets('brewTheme puts BrewTokens in the widget tree', (tester) async {
     late BrewTokens found;
-    await tester.pumpWidget(MaterialApp(
-      theme: brewTheme(brand: BrewBrand.rooibos, mode: BrewThemeMode.dark),
-      home: Builder(builder: (context) {
-        found = context.brew;
-        return const SizedBox();
-      }),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: brewTheme(brand: BrewBrand.rooibos, mode: BrewThemeMode.dark),
+        home: Builder(
+          builder: (context) {
+            found = context.brew;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
     expect(found, BrewTokens.rooibosDark);
   });
 }

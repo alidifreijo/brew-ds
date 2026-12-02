@@ -1,0 +1,41 @@
+name: widgetbook
+
+# Builds the Widgetbook on every merge to main and keeps it as a downloadable
+# artifact (Actions → widgetbook → brew-widgetbook). To publish it as a website,
+# enable GitHub Pages (needs a public repo or a paid plan) and uncomment the deploy job.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Build Widgetbook for the web
+        working-directory: apps/widgetbook
+        run: |
+          flutter pub get
+          flutter build web --base-href /brew-ds/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/widgetbook/build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brew-widgetbook
+          path: apps/widgetbook/build/web
+
+  # deploy:
+  #   needs: build
+  #   runs-on: ubuntu-latest
+  #   permissions: { pages: write, id-token: write }
+  #   environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+  #   steps:
+  #     - id: deployment
+  #       uses: actions/deploy-pages@v4
