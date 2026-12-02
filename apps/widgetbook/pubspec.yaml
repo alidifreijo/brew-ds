@@ -1,0 +1,22 @@
+name: brew_widgetbook
+description: "Brew's living documentation: every component, in every brand, theme, viewport and language."
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  widgetbook: ^3.25.0
+  url_launcher: ^6.3.0
+  brew_ui:
+    path: ../../packages/brew_ui
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

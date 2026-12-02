@@ -4,3 +4,4 @@ build/
 **/build/
 .flutter-plugins*
 **/*.iml
+*.tar.gz

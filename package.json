@@ -8,6 +8,7 @@
     "tokens:check": "python3 tools/tokens/check_resolver.py",
     "ask": "node tools/mcp/ask.mjs",
     "mcp": "node tools/mcp/server.mjs",
+    "widgetbook:docs": "python3 tools/widgetbook/build_docs_data.py",
     "changelog": "node tools/release/changelog.mjs",
     "tokens:flutter": "node tools/tokens/build_flutter.mjs"
   },

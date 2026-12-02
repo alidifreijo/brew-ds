@@ -3,7 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-Widget host(Widget child, {BrewBrand brand = BrewBrand.crema, BrewThemeMode mode = BrewThemeMode.light, double textScale = 1, TextDirection dir = TextDirection.ltr}) {
+Widget host(
+  Widget child, {
+  BrewBrand brand = BrewBrand.crema,
+  BrewThemeMode mode = BrewThemeMode.light,
+  double textScale = 1,
+  TextDirection dir = TextDirection.ltr,
+}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
     theme: brewTheme(brand: brand, mode: mode),
@@ -18,28 +24,38 @@ Widget host(Widget child, {BrewBrand brand = BrewBrand.crema, BrewThemeMode mode
 }
 
 /// Every variant × tone, enabled and disabled: the matrix from the Figma component set.
-Widget matrix() => Builder(builder: (context) {
-      final t = context.brew;
-      return Padding(
-        padding: EdgeInsets.all(t.spacingXl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final danger in [false, true])
-              Padding(
-                padding: EdgeInsets.only(bottom: t.spacingMd),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
+Widget matrix() => Builder(
+  builder: (context) {
+    final t = context.brew;
+    return Padding(
+      padding: EdgeInsets.all(t.spacingXl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final danger in [false, true])
+            Padding(
+              padding: EdgeInsets.only(bottom: t.spacingMd),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   for (final v in BrewButtonVariant.values) ...[
-                    BrewButton(label: danger ? 'Delete' : 'Add to cart', variant: v, danger: danger, onPressed: () {}),
+                    BrewButton(
+                      label: danger ? 'Delete' : 'Add to cart',
+                      variant: v,
+                      danger: danger,
+                      onPressed: () {},
+                    ),
                     SizedBox(width: t.spacingMd),
                   ],
                   BrewButton(label: 'Disabled', onPressed: null),
-                ]),
+                ],
               ),
-          ],
-        ),
-      );
-    });
+            ),
+        ],
+      ),
+    );
+  },
+);
 
 void main() {
   group('Looks right in every brand × theme (golden images)', () {
@@ -49,8 +65,17 @@ void main() {
           tester.view.physicalSize = const Size(900, 300);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.reset);
-          await tester.pumpWidget(host(RepaintBoundary(child: matrix()), brand: b, mode: m));
-          await expectLater(find.byType(RepaintBoundary).first, matchesGoldenFile('goldens/button_${b.name}_${m.name}.png'));
+          await tester.pumpWidget(
+            host(
+              RepaintBoundary(child: matrix()),
+              brand: b,
+              mode: m,
+            ),
+          );
+          await expectLater(
+            find.byType(RepaintBoundary).first,
+            matchesGoldenFile('goldens/button_${b.name}_${m.name}.png'),
+          );
         });
       }
     }
@@ -73,18 +98,29 @@ void main() {
 
   testWidgets('tap calls onPressed; disabled does nothing', (tester) async {
     var taps = 0;
-    await tester.pumpWidget(host(Column(mainAxisSize: MainAxisSize.min, children: [
-      BrewButton(label: 'Go', onPressed: () => taps++),
-      const BrewButton(label: 'Off', onPressed: null),
-    ])));
+    await tester.pumpWidget(
+      host(
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BrewButton(label: 'Go', onPressed: () => taps++),
+            const BrewButton(label: 'Off', onPressed: null),
+          ],
+        ),
+      ),
+    );
     await tester.tap(find.text('Go'));
     await tester.tap(find.text('Off'), warnIfMissed: false);
     expect(taps, 1);
   });
 
-  testWidgets('keyboard: Tab focuses, Enter and Space activate', (tester) async {
+  testWidgets('keyboard: Tab focuses, Enter and Space activate', (
+    tester,
+  ) async {
     var taps = 0;
-    await tester.pumpWidget(host(BrewButton(label: 'Go', onPressed: () => taps++)));
+    await tester.pumpWidget(
+      host(BrewButton(label: 'Go', onPressed: () => taps++)),
+    );
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -92,30 +128,59 @@ void main() {
     expect(taps, 2);
   });
 
-  testWidgets('screen readers hear a button with its label and state', (tester) async {
+  testWidgets('screen readers hear a button with its label and state', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
-    await tester.pumpWidget(host(const BrewButton(label: 'Add to cart', onPressed: null)));
+    await tester.pumpWidget(
+      host(const BrewButton(label: 'Add to cart', onPressed: null)),
+    );
     expect(
       tester.getSemantics(find.byType(BrewButton)),
-      matchesSemantics(label: 'Add to cart', isButton: true, hasEnabledState: true, isEnabled: false, isFocusable: false),
+      matchesSemantics(
+        label: 'Add to cart',
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+        isFocusable: false,
+      ),
     );
     handle.dispose();
   });
 
-  testWidgets('at 200% text the button grows instead of clipping', (tester) async {
-    await tester.pumpWidget(host(BrewButton(label: 'Add to cart', onPressed: () {})));
+  testWidgets('at 200% text the button grows instead of clipping', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(BrewButton(label: 'Add to cart', onPressed: () {})),
+    );
     final normal = tester.getSize(find.byType(BrewButton)).height;
-    await tester.pumpWidget(host(BrewButton(label: 'Add to cart', onPressed: () {}), textScale: 2));
+    await tester.pumpWidget(
+      host(BrewButton(label: 'Add to cart', onPressed: () {}), textScale: 2),
+    );
     final large = tester.getSize(find.byType(BrewButton)).height;
     expect(normal, greaterThanOrEqualTo(48));
     expect(large, greaterThan(normal));
   });
 
-  testWidgets('right-to-left: the icon moves to the other side', (tester) async {
+  testWidgets('right-to-left: the icon moves to the other side', (
+    tester,
+  ) async {
     Future<bool> iconIsRightOfLabel(TextDirection dir) async {
-      await tester.pumpWidget(host(BrewButton(label: 'Next', icon: Icons.arrow_forward, onPressed: () {}), dir: dir));
-      return tester.getCenter(find.byType(Icon)).dx > tester.getCenter(find.text('Next')).dx;
+      await tester.pumpWidget(
+        host(
+          BrewButton(
+            label: 'Next',
+            icon: Icons.arrow_forward,
+            onPressed: () {},
+          ),
+          dir: dir,
+        ),
+      );
+      return tester.getCenter(find.byType(Icon)).dx >
+          tester.getCenter(find.text('Next')).dx;
     }
+
     expect(await iconIsRightOfLabel(TextDirection.ltr), isTrue);
     expect(await iconIsRightOfLabel(TextDirection.rtl), isFalse);
   });

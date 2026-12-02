@@ -26,7 +26,7 @@ flowchart TD
 | 9 | First real export, Halo → Crema | done | no |
 | 10 | Repo on GitHub: PRs, CI, issues, changelog | done | no |
 | 11 | Ways of working: 1 designer + 4 devs, 2 products live | discussed | no |
-| 12 | Flutter from scratch | in progress (12.1–12.5 done) | no |
+| 12 | Flutter from scratch | in progress (phases 1–2 built) | yes (story page) |
 
 ---
 
@@ -104,7 +104,32 @@ flowchart TD
   - The tests caught a real bug: the button stretched to fill its parent. Fixed before anyone saw it.
   - `merge_figma_export.py --refresh` flips Button to `built` in the catalog, so agents know it exists.
   - **Say it:** "A Figma variant becomes a parameter; a Figma state becomes behaviour. Golden tests in every brand and theme catch visual regressions; Flutter's accessibility guidelines run as tests."
-- **Next:** the rest of phase 1 (Icon Button, Text Button, Field, Toggle), each one the same recipe.
+- **12.6 The designer loop, then two more components:**
+  - The spinner bug fixed the right way: a new Brand token `icon/stroke` created in Figma, exported with the plugin, merged, regenerated, its own PR (type Tokens). Then the widget uses it.
+  - BrewToggle (instant on/off, whole row tappable, switch keeps its size at 200%, moves left in RTL) and BrewIconButton (required label = screen-reader name + tooltip on Android/web, 48 or 40).
+  - BrewFocusRing extracted: one focus ring for every interactive component.
+  - **Say it:** "The fix started in Figma, not in code. A token for its meaning, decided by design, shipped through the same pipeline."
+- **12.7 Phases 1 and 2 in one batch:** Text Button, Chip, Badge, Checkbox (+ Group), Radio (+ Group), Field. 91 tests.
+  - Shared test helpers: every component gets the same goldens and accessibility guidelines in the 4 combos, so a new component costs one line per check.
+  - Lesson: Flutter's contrast guideline samples pixels. On 12px chip text and on a node that spans several backgrounds it reports false failures. The fix is not to lower the bar: chip contrast is tested from the tokens, and the field's accessible node is narrowed to the input itself.
+  - Delivered as one batch + one command (apply.sh): the developer part of the loop is automated; the lead part (review the PR and the gallery) stays human.
+- **12.8 Phases 3 and 4: the complex ones.** Card, List Item + Group, Quantity Stepper, Menu, Tab Bar, Nav Link, Top Bar, Bottom Sheet, Dialog. 148 tests. All 24 catalog components are now `built`.
+  - What changes with complex components:
+    - **Slots** (Card, List Item, Top Bar): the component owns the layout and the tokens; the consumer passes widgets in. Fewer variants, more composition.
+    - **State with announcements** (Quantity Stepper): one adjustable control for screen readers ("Bags, 2", swipe to change), arrow keys, − disabled at the minimum.
+    - **"Current" item** (Tab Bar, Nav Link): selected semantics, the signal line, order reversed in RTL, safe area.
+    - **Overlays** (Menu, Sheet, Dialog): focus trap, Esc / back / tap outside, focus returns to the trigger. We don't rebuild that: MenuAnchor, showModalBottomSheet and showDialog already do it; Brew gives them the skin (scrim at `opacity/scrim`, halo, radius).
+    - **Adaptive by breakpoint:** `BrewSheet.show()` opens a sheet on mobile and tablet and a dialog on desktop. One call for the product team.
+  - The designer changed the Card in Figma (media rounded on all four corners, lede with a hairline): code and Figma description updated in the same PR, with a test that checks the media radius.
+  - Test helper fix: `host()` now keeps the real screen size, so breakpoint logic can be tested (mobile gets a sheet, desktop a dialog).
+  - Every component has a dartdoc with anatomy, the spec it comes from and a usage example; the Figma description ends with the same Flutter API.
+  - **Say it:** "For complex components the design system's job is the skin and the rules, not re-implementing focus management. Use the platform's accessible primitives, then test the behaviour, not just the pixels."
+- **Next:** screens (patterns) built only from the library, and Code Connect so Figma Dev Mode shows the real widget.
+
+## 13. Living documentation: Widgetbook
+
+- **13.0 Structure first.** Two references analysed: Vibe (monday.com, a Storybook for developers) and Sigma (an editorial, Figma-first showcase). Brew takes Vibe's tooling and Sigma's page. Target structure and Flutter constraints: [`docs/widgetbook-structure.md`](widgetbook-structure.md).
+  - **Say it:** "Storybook answers 'how do I use it'; a showcase answers 'why does it exist'. A good DS doc does both on one page, and in Flutter the doc page is itself a widget, so it renders in the real brand."
 
 ---
 
@@ -118,3 +143,13 @@ In the **Pull requests** tab search box:
 - `is:pr is:open review-requested:@me`: what's waiting for your review (with CODEOWNERS, in a team).
 - `is:pr label:tokens`: only token changes, if PRs are labelled.
 - **Insights → Pulse**: the week at a glance (PRs opened and merged, issues, contributors). Good for a weekly team sync.
+
+- **13.1 First Widgetbook (`apps/widgetbook`).** Shell themed in Crema; sidebar Welcome · Getting started · Catalog · Foundations · Components grouped by purpose; every component has Docs + Playground.
+  - **One Brew addon** with brand, theme and language (12 combos) instead of a dropdown of 12 theme names; inside the viewport addon so the type scale follows the screen.
+  - **The doc page fills itself:** purpose, not for, platform and brand notes, text size, props, tokens and Figma link come from `catalog.json`; the snippet comes from the dartdoc. Hand-written parts (philosophy, anatomy, variants, do/don't, in context) are optional, so a new component starts with a useful page.
+  - **How much of Widgetbook's look do we control?** Our pages: all of it (they are Brew widgets). The shell (sidebar, toolbar, knobs panel): its theme, fonts and colours (`lightTheme` / `darkTheme`), the header and the home page; not its layout. Two Material libraries meet here: the shell uses `flutter/material`, Brew uses `material_ui`.
+  - **Publishing:** a workflow builds it on every merge and keeps it as an artifact; GitHub Pages needs a public repo or a paid plan.
+  - **Say it:** "The docs are generated from the same sources as the product: Figma for intent, the code for usage. Nobody writes the same sentence twice, so docs don't drift."
+- **13.2 Making it a real handbook.** All 24 components, each with philosophy, anatomy, variants, states, do/don't pairs, accessibility, and **tips split for designers and for developers**. New pages: Principles, Elevation, Motion (play it in both brands), Accessibility (what CI checks vs what design checks), Contributing (the loop and the definition of done), Working together (habits that save a review round), and Patterns (Shop and Cart built only from Brew, responsive across viewports).
+  - **Say it:** "A good DS doc answers three people at once: the designer (when and why), the developer (how, with code that cannot go stale) and the reviewer (what done looks like)."
+

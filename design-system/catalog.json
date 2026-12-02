@@ -219,8 +219,8 @@
       "textScaling": "Height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewTextButton(label: 'View all', trailingIcon: LucideIcons.arrowRight, danger: false, onPressed: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewTextButton"
       },
       "figma": {
         "node": "28:48",
@@ -302,8 +302,8 @@
       "textScaling": "Fixed 48 hit area. The icon uses icon/md and does not grow with text, so the label lives in the tooltip and the screen reader.",
       "flutter": {
         "proposal": "BrewIconButton(icon: LucideIcons.heart, label: 'Save to favourites', variant: soft, size: large, onPressed: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewIconButton"
       },
       "figma": {
         "node": "26:99",
@@ -358,8 +358,8 @@
       "textScaling": "The count grows with text; the badge widens from its minimum width instead of clipping.",
       "flutter": {
         "proposal": "Badge(label: Text('2')) styled by BrewTokens, or BrewBadge.count(2) / BrewBadge.dot().",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewBadge"
       },
       "figma": {
         "node": "28:6",
@@ -424,8 +424,8 @@
       "textScaling": "Height hugs the text, so the chip grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewChip(label: 'New roast', tone: BrewChipTone.success, dot: true)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewChip"
       },
       "figma": {
         "node": "7:90",
@@ -506,8 +506,8 @@
       "textScaling": "The label and helper text grow and wrap; the switch itself keeps its size. Checked at 200%.",
       "flutter": {
         "proposal": "BrewToggle(value: true, label: 'Roast-day reminders', description: …, onChanged: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewToggle"
       },
       "figma": {
         "node": "7:71",
@@ -593,8 +593,8 @@
       "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewCheckbox(value: true | false | null, label: 'Chocolatey', description: …, onChanged: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewCheckbox"
       },
       "figma": {
         "node": "29:80",
@@ -664,8 +664,8 @@
       "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewCheckboxGroup(legend: 'Flavour notes', helper: …, error: …, children: [BrewCheckbox(…), …])",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewCheckboxGroup"
       },
       "figma": {
         "node": "29:81",
@@ -750,8 +750,8 @@
       "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewRadio<T>(value: Grind.espresso, groupValue: grind, label: 'Espresso', onChanged: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewRadio"
       },
       "figma": {
         "node": "30:47",
@@ -821,8 +821,8 @@
       "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewRadioGroup<Grind>(legend: 'Grind', value: grind, onChanged: …, children: [BrewRadio(…), …])",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewRadioGroup"
       },
       "figma": {
         "node": "30:48",
@@ -904,8 +904,8 @@
       "textScaling": "The input grows with the text (min height size/tap-target) and wraps instead of clipping. Checked at 200%.",
       "flutter": {
         "proposal": "BrewTextField(label: 'Delivery note', hint: 'e.g. Leave it with the concierge', helper: …, errorText: null, enabled: true, controller: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewTextField"
       },
       "figma": {
         "node": "7:40",
@@ -977,8 +977,8 @@
       "textScaling": "Height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewQuantityStepper(value: 1, min: 1, max: 20, onChanged: …, size: large)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewQuantityStepper"
       },
       "figma": {
         "node": "28:122",
@@ -1078,8 +1078,8 @@
       "textScaling": "Height hugs the content; title and lede grow with iOS Dynamic Type, Android font scale and browser zoom. The lede keeps its 3-line limit and the rest goes to the product page.",
       "flutter": {
         "proposal": "BrewCard(media: Image.network(url), title: 'Ethiopia Guji', lede: …, action: BrewButton(…), width: 360)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewCard"
       },
       "figma": {
         "node": "6:2",
@@ -1155,8 +1155,8 @@
       "textScaling": "Row height hugs the text with a minimum height, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewListItem(leading: …, title: 'Orders', supporting: …, trailing: …, onTap: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewListItem"
       },
       "figma": {
         "node": "31:63",
@@ -1213,8 +1213,8 @@
       "textScaling": "Row height hugs the text with a minimum height, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
         "proposal": "BrewListGroup(header: 'Account', children: [BrewListItem(…), …])",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewListGroup"
       },
       "figma": {
         "node": "31:64",
@@ -1302,8 +1302,8 @@
       "textScaling": "Items hug their text with a minimum height, so the panel grows with text and scrolls when it runs out of space. Checked at 200%.",
       "flutter": {
         "proposal": "BrewMenuItem(label, value, hint, danger, enabled)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewMenuItem"
       },
       "figma": {
         "node": "8:68",
@@ -1339,8 +1339,8 @@
       "textScaling": "Items hug their text with a minimum height, so the panel grows with text and scrolls when it runs out of space. Checked at 200%.",
       "flutter": {
         "proposal": "BrewMenuItem.separator()",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewMenuItem"
       },
       "figma": {
         "node": "8:69",
@@ -1400,8 +1400,8 @@
       "textScaling": "Items hug their text with a minimum height, so the panel grows with text and scrolls when it runs out of space. Checked at 200%.",
       "flutter": {
         "proposal": "BrewMenu(label: 'Delivery', items: [BrewMenuItem(…), BrewMenuItem.separator(), …])",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewMenu"
       },
       "figma": {
         "node": "8:71",
@@ -1473,8 +1473,8 @@
       "textScaling": "Exception: tab labels stop growing at about 1.3×. A long-press shows a large preview of the tab (the iOS Large Content Viewer pattern).",
       "flutter": {
         "proposal": "NavigationDestination styled by BrewTokens, or BrewTabItem(icon: LucideIcons.coffee, label: 'Shop', badge: 2)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewTabItem"
       },
       "figma": {
         "node": "33:36",
@@ -1522,8 +1522,8 @@
       "textScaling": "Exception: tab labels stop growing at about 1.3×. A long-press shows a large preview of the tab (the iOS Large Content Viewer pattern).",
       "flutter": {
         "proposal": "BrewTabBar(currentIndex: 0, items: [...], onTap: …) inside Scaffold.bottomNavigationBar, with extendBody: true.",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewTabBar"
       },
       "figma": {
         "node": "33:37",
@@ -1582,8 +1582,8 @@
       "textScaling": "Exception: tab labels stop growing at about 1.3×. A long-press shows a large preview of the tab (the iOS Large Content Viewer pattern).",
       "flutter": {
         "proposal": "BrewNavLink(label: 'Shop', active: true, onTap: …)",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewNavLink"
       },
       "figma": {
         "node": "33:124",
@@ -1651,8 +1651,8 @@
       "textScaling": "Exception: tab labels stop growing at about 1.3×. A long-press shows a large preview of the tab (the iOS Large Content Viewer pattern).",
       "flutter": {
         "proposal": "BrewTopBar(links: [...], actions: [...]) as a PreferredSizeWidget in Scaffold.appBar.",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewTopBar"
       },
       "figma": {
         "node": "33:125",
@@ -1748,8 +1748,8 @@
       "textScaling": "Content scrolls inside the sheet when text grows; the sheet never exceeds 90% of the screen height. Checked at 200%.",
       "flutter": {
         "proposal": "showHaloSheet(context, title: …, content: …, footer: BrewButton(…)) built on showModalBottomSheet(useSafeArea: true, showDragHandle: false).",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewSheet"
       },
       "figma": {
         "node": "34:3",
@@ -1841,8 +1841,8 @@
       "textScaling": "Content scrolls inside the sheet when text grows; the sheet never exceeds 90% of the screen height. Checked at 200%.",
       "flutter": {
         "proposal": "showHaloDialog(context, …) on Desktop, showHaloSheet on Mobile and Tablet: one call, BrewSheet.show(context, …), picks by breakpoint.",
-        "status": "designed",
-        "widget": null
+        "status": "built",
+        "widget": "BrewDialog"
       },
       "figma": {
         "node": "34:82",

@@ -69,8 +69,17 @@ comps = []
 for c in exp['components']:
     c = unescape(c)
     f = c.setdefault('flutter', {})
-    m = re.match(r'\s*(?:show)?(Brew\w*?)(?:[.<(]|$)', f.get('proposal') or '')
-    widget = m.group(1) if m else None
+    # The widget the proposal is about: the one it starts with ("BrewButton(…)", "showBrewSheet(…)"),
+    # else the first Brew widget it names ("Badge(…) or BrewBadge.count(2)" → BrewBadge).
+    # BrewTokens and BrewTheme are the theme, never the component.
+    proposal = f.get('proposal') or ''
+    # (A leading legacy "Halo" prefix, e.g. showHaloSheet, still names the Brew widget.)
+    head = re.match(r'\s*(?:show)?(?:Brew|Halo)([A-Z][A-Za-z0-9]*)', proposal)
+    if head:
+        widget = 'Brew' + head.group(1)
+    else:
+        m = next((x for x in re.finditer(r'\b(Brew[A-Z][A-Za-z0-9]*)', proposal) if x.group(1) not in ('BrewTokens', 'BrewTheme')), None)
+        widget = m.group(1) if m else None
     built = bool(widget) and widget in classes
     f['status'] = 'built' if built else 'designed'
     f['widget'] = widget if built else None
