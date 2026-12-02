@@ -155,6 +155,7 @@ class BrewMenu<T> extends StatelessWidget {
       builder: (context, controller, _) => BrewButton(
         label: current == null ? label : '$label: $current',
         icon: Icons.expand_more,
+        iconAlignment: IconAlignment.end,
         onPressed: () =>
             controller.isOpen ? controller.close() : controller.open(),
       ),

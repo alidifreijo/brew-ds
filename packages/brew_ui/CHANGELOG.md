@@ -1,3 +1,10 @@
+## 0.7.0
+
+- **Breaking:** `BrewTextButton.trailingIcon` is now `icon` + `iconAlignment` (default `IconAlignment.end`).
+- `BrewButton` gets `iconAlignment` (default `IconAlignment.start`). One Figma property, one parameter: Icon position = None · Start · End.
+- Start and end are logical sides: the icon flips with the text in Arabic. Arrows and chevrons go at the end (Menu trigger included).
+- Figma: Button and Text Button use the `Icon position` variant instead of the Icon / Trailing icon booleans. Every icon follows its label colour in every variant.
+
 ## 0.6.1
 
 - Danger is now a true alert red, separate from the brand terracotta. New primitive ramp `color/red/50–900`.

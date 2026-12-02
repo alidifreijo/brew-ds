@@ -7,6 +7,7 @@
 import 'package:brew_ui/brew_ui.dart'
     show BrewTokens, BrewBrand, BrewThemeMode, brewTheme;
 import 'package:flutter/material.dart' as shell;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -15,7 +16,15 @@ import 'pages/pages.dart';
 import 'pages/patterns.dart';
 import 'stories/components.dart';
 
-void main() => runApp(const BrewWidgetbook());
+void main() {
+  runApp(const BrewWidgetbook());
+  // The Widgetbook shell names the tab "Widgetbook"; the browser tab should say Brew.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => SystemChrome.setApplicationSwitcherDescription(
+      const ApplicationSwitcherDescription(label: 'Brew'),
+    ),
+  );
+}
 
 WidgetbookLeafComponent _page(String name, Widget page) =>
     WidgetbookLeafComponent(
@@ -71,6 +80,7 @@ class BrewWidgetbook extends StatelessWidget {
         ),
       ),
       appBuilder: (context, child) => MaterialApp(
+        title: 'Brew',
         debugShowCheckedModeBanner: false,
         home: Material(type: MaterialType.transparency, child: child),
       ),

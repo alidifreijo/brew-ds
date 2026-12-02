@@ -67,11 +67,6 @@
           "default": "Add to cart"
         },
         {
-          "name": "Icon",
-          "type": "boolean",
-          "default": false
-        },
-        {
           "name": "Icon glyph",
           "type": "instance_swap"
         },
@@ -104,6 +99,16 @@
             "Disabled"
           ],
           "default": "Default"
+        },
+        {
+          "name": "Icon position",
+          "type": "variant",
+          "options": [
+            "None",
+            "Start",
+            "End"
+          ],
+          "default": "None"
         }
       ],
       "slots": [],
@@ -137,31 +142,26 @@
       "brand": "Crema: soft pill, Ink variant is espresso. Rooibos: same pill (radius/full), Ink variant is garnet, motion is snappier.",
       "textScaling": "Height hugs the text with a minimum of size/tap-target, so the component grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
-        "proposal": "BrewButton(label: 'Add to cart', variant: BrewButtonVariant.soft | ink | ghost, danger: false, loading: false, icon: LucideIcons.arrowRight, onPressed: …)",
+        "proposal": "BrewButton(label: 'Add to cart', variant: BrewButtonVariant.soft | ink | ghost, danger: false, loading: false, icon: LucideIcons.arrowRight, iconAlignment: IconAlignment.start | end, onPressed: …)",
         "status": "built",
         "widget": "BrewButton"
       },
       "figma": {
         "node": "5:102",
-        "page": "🔘 Button",
+        "page": "Button",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=5-102"
       },
       "level": "atom"
     },
     {
       "name": "Text Button",
-      "purpose": "The quietest action: no container, label in ink, an optional trailing arrow. For \"View all\", \"Edit\", \"Remove\" inside lists and cards, where a capsule would be too loud. Underline on hover; the focus ring hugs the 48-high hit area. Danger tone for destructive inline actions (\"Remove\"). Never the main action of a view. The arrow mirrors in RTL.",
+      "purpose": "The quietest action: no container, label in ink, an optional icon, usually an arrow at the end. For \"View all\", \"Edit\", \"Remove\" inside lists and cards, where a capsule would be too loud. Underline on hover; the focus ring hugs the 48-high hit area. Danger tone for destructive inline actions (\"Remove\"). Never the main action of a view. The arrow mirrors in RTL.",
       "notFor": "The main action of a screen: use Button.",
       "props": [
         {
           "name": "Label",
           "type": "text",
           "default": "View all"
-        },
-        {
-          "name": "Trailing icon",
-          "type": "boolean",
-          "default": true
         },
         {
           "name": "Icon glyph",
@@ -186,6 +186,16 @@
             "Disabled"
           ],
           "default": "Default"
+        },
+        {
+          "name": "Icon position",
+          "type": "variant",
+          "options": [
+            "None",
+            "Start",
+            "End"
+          ],
+          "default": "End"
         }
       ],
       "slots": [],
@@ -218,16 +228,89 @@
       "brand": "No shape, so the brands differ only in ink colour and motion.",
       "textScaling": "Height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
       "flutter": {
-        "proposal": "BrewTextButton(label: 'View all', trailingIcon: LucideIcons.arrowRight, danger: false, onPressed: …)",
+        "proposal": "BrewTextButton(label: 'View all', icon: LucideIcons.arrowRight, iconAlignment: IconAlignment.end, danger: false, onPressed: …)",
         "status": "built",
         "widget": "BrewTextButton"
       },
       "figma": {
         "node": "28:48",
-        "page": "🔗 Text Button",
+        "page": "Text Button",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=28-48"
       },
       "level": "atom"
+    },
+    {
+      "name": "Quantity Stepper",
+      "purpose": "Chooses how many bags go in the cart. A capsule with − and + segments, each a full 48 square, the value in the middle in label weight. Minimum: the − segment is disabled at 1 (to take an item out, use the Remove text button, never 0). Small (40) only on desktop. One focus ring on the whole capsule; arrow keys change the value. In RTL the segments swap sides.",
+      "notFor": "Quantities above 99 or free numbers: use Field.",
+      "props": [
+        {
+          "name": "Value",
+          "type": "text",
+          "default": "1"
+        },
+        {
+          "name": "Size",
+          "type": "variant",
+          "options": [
+            "Large",
+            "Small"
+          ],
+          "default": "Large"
+        },
+        {
+          "name": "State",
+          "type": "variant",
+          "options": [
+            "Default",
+            "Minimum",
+            "Focus",
+            "Disabled"
+          ],
+          "default": "Default"
+        }
+      ],
+      "slots": [],
+      "tokens": {
+        "border": [
+          "border/sm"
+        ],
+        "color": [
+          "color/halo",
+          "color/ink",
+          "color/line-control"
+        ],
+        "icon": [
+          "icon/md"
+        ],
+        "radius": [
+          "radius/full"
+        ],
+        "size": [
+          "size/tap-target"
+        ],
+        "textStyles": [
+          "Type/label"
+        ]
+      },
+      "platforms": {
+        "ios": "Light haptic tick on each change.",
+        "android": "Long-press repeats the change.",
+        "web": "Also accept typing and the ↑/↓ keys; announce the new value."
+      },
+      "brand": "Crema: a soft pill. Rooibos: same shape with crisper inner buttons (radius follows Brand).",
+      "textScaling": "Height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewQuantityStepper(value: 1, min: 1, max: 20, onChanged: …, size: large)",
+        "status": "built",
+        "widget": "BrewQuantityStepper"
+      },
+      "figma": {
+        "node": "28:122",
+        "page": "Quantity Stepper",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=28-122"
+      },
+      "level": "molecule"
     },
     {
       "name": "Icon Button",
@@ -307,7 +390,7 @@
       },
       "figma": {
         "node": "26:99",
-        "page": "⭕ Icon Button",
+        "page": "Icon Button",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=26-99"
       },
       "level": "atom"
@@ -363,629 +446,10 @@
       },
       "figma": {
         "node": "28:6",
-        "page": "🏷️ Badge",
+        "page": "Badge",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=28-6"
       },
       "level": "atom"
-    },
-    {
-      "name": "Chip",
-      "purpose": "A 24 capsule label for status or category, never for actions. Six tones that are always a pair: *-soft fill and *-ink text (AA ≥ 5:1). Soft (surface / ink-muted) is the neutral one; Ink (obsidian) for a single highlighted chip. The signal dot is optional and never alone. Text in caption 12/500: contrast is verified from the tokens, not by sampling pixels. If people tap it, it is not a Chip: it is a filter or a small button, a different component.",
-      "notFor": "Actions: use Button.",
-      "props": [
-        {
-          "name": "Label",
-          "type": "text",
-          "default": "New"
-        },
-        {
-          "name": "Dot",
-          "type": "boolean",
-          "default": false
-        },
-        {
-          "name": "Tone",
-          "type": "variant",
-          "options": [
-            "Soft",
-            "Ink",
-            "Danger",
-            "Warning",
-            "Success",
-            "Info"
-          ],
-          "default": "Soft"
-        }
-      ],
-      "slots": [],
-      "tokens": {
-        "color": [
-          "color/halo",
-          "color/ink-muted",
-          "color/signal"
-        ],
-        "radius": [
-          "radius/full"
-        ],
-        "spacing": [
-          "spacing/md",
-          "spacing/xs"
-        ],
-        "textStyles": [
-          "Type/caption"
-        ]
-      },
-      "platforms": {
-        "ios": "The chip is 28 tall: if it is tappable, give it a 48 hit area around it.",
-        "android": "Same 48 hit-area rule.",
-        "web": "Status-only chips are not focusable; filter chips use aria-pressed."
-      },
-      "brand": "Status colours are shared across brands on purpose; only radius and motion change.",
-      "textScaling": "Height hugs the text, so the chip grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewChip(label: 'New roast', tone: BrewChipTone.success, dot: true)",
-        "status": "built",
-        "widget": "BrewChip"
-      },
-      "figma": {
-        "node": "7:90",
-        "page": "💊 Chip",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=7-90"
-      },
-      "level": "atom"
-    },
-    {
-      "name": "Toggle",
-      "purpose": "A 48 × 28 switch with a capsule track and a knob that travels 20. Off: line-control track; On: obsidian track, halo knob. Always has a label (label style, ink) and an optional description in lede ink-muted. The whole row is the hit area, at least 48 high. Disabled: solid surface-disabled and ink-disabled. It applies instantly; if the change needs confirming, use a Checkbox and a button instead. In RTL the switch sits on the left and On slides left.",
-      "notFor": "Choices that need a Save button: use Checkbox.",
-      "props": [
-        {
-          "name": "Label",
-          "type": "text",
-          "default": "Roast-day reminders"
-        },
-        {
-          "name": "Description",
-          "type": "boolean",
-          "default": true
-        },
-        {
-          "name": "Description text",
-          "type": "text",
-          "default": "A message the day we roast your coffee"
-        },
-        {
-          "name": "State",
-          "type": "variant",
-          "options": [
-            "On",
-            "Off",
-            "Disabled"
-          ],
-          "default": "On"
-        },
-        {
-          "name": "Focus",
-          "type": "variant",
-          "options": [
-            "No",
-            "Yes"
-          ],
-          "default": "No"
-        }
-      ],
-      "slots": [],
-      "tokens": {
-        "color": [
-          "color/halo",
-          "color/ink",
-          "color/ink-subtle",
-          "color/obsidian"
-        ],
-        "radius": [
-          "radius/full"
-        ],
-        "spacing": [
-          "spacing/3xs",
-          "spacing/md"
-        ],
-        "shadows": [
-          "shadow/lift"
-        ],
-        "textStyles": [
-          "Type/body",
-          "Type/lede"
-        ]
-      },
-      "platforms": {
-        "ios": "Feels like a system switch: the change applies instantly.",
-        "android": "Material Switch behaviour.",
-        "web": "role=\"switch\" with aria-checked."
-      },
-      "brand": "The track is always a pill; the On fill is obsidian (espresso or garnet).",
-      "textScaling": "The label and helper text grow and wrap; the switch itself keeps its size. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewToggle(value: true, label: 'Roast-day reminders', description: …, onChanged: …)",
-        "status": "built",
-        "widget": "BrewToggle"
-      },
-      "figma": {
-        "node": "7:71",
-        "page": "🔛 Toggle",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=7-71"
-      },
-      "level": "atom"
-    },
-    {
-      "name": "Checkbox",
-      "purpose": "Lets people pick any number of options from a list: flavour notes, newsletter topics, terms. A 20 squircle box (radius/xs) with the label on the end side. Off: halo box with a line-control border (3:1). On: obsidian box with a check in on-obsidian. Mixed: obsidian with a dash, for a parent that controls a partial list. The whole row is the hit area, at least 48 high. Focus ring around the box. In RTL the box moves to the right.",
-      "notFor": "Settings that apply instantly: use Toggle.",
-      "props": [
-        {
-          "name": "Label",
-          "type": "text",
-          "default": "Chocolatey"
-        },
-        {
-          "name": "Description",
-          "type": "boolean",
-          "default": false
-        },
-        {
-          "name": "Description text",
-          "type": "text",
-          "default": "Cocoa, caramel, nuts"
-        },
-        {
-          "name": "Checked",
-          "type": "variant",
-          "options": [
-            "Off",
-            "On",
-            "Mixed"
-          ],
-          "default": "Off"
-        },
-        {
-          "name": "State",
-          "type": "variant",
-          "options": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Disabled"
-          ],
-          "default": "Default"
-        }
-      ],
-      "slots": [],
-      "tokens": {
-        "border": [
-          "border/sm"
-        ],
-        "color": [
-          "color/halo",
-          "color/ink",
-          "color/ink-muted",
-          "color/line-control"
-        ],
-        "radius": [
-          "radius/xs"
-        ],
-        "size": [
-          "size/tap-target"
-        ],
-        "spacing": [
-          "spacing/3xs",
-          "spacing/sm"
-        ],
-        "textStyles": [
-          "Type/label",
-          "Type/lede"
-        ]
-      },
-      "platforms": {
-        "ios": "iOS has no native checkbox: use ours for multi-select, and a Toggle for settings.",
-        "android": "Material checkbox behaviour; the whole row is the hit area.",
-        "web": "Native checkbox semantics; Space toggles."
-      },
-      "brand": "Box radius/xs is 6 in Crema and 2 in Rooibos. The checked fill is obsidian (espresso or garnet).",
-      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewCheckbox(value: true | false | null, label: 'Chocolatey', description: …, onChanged: …)",
-        "status": "built",
-        "widget": "BrewCheckbox"
-      },
-      "figma": {
-        "node": "29:80",
-        "page": "☑️ Checkbox",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=29-80"
-      },
-      "level": "atom"
-    },
-    {
-      "name": "Checkbox Group",
-      "purpose": "A labelled set of checkboxes. The legend names the question, the helper explains the rule, and the Options slot takes as many Checkbox instances as you need: drop more in, reorder, remove. The error sits under the list. One question per group.",
-      "notFor": "Settings that apply instantly: use Toggle.",
-      "props": [
-        {
-          "name": "Legend",
-          "type": "text",
-          "default": "Flavour notes"
-        },
-        {
-          "name": "Helper",
-          "type": "boolean",
-          "default": true
-        },
-        {
-          "name": "Helper text",
-          "type": "text",
-          "default": "Pick as many as you like."
-        },
-        {
-          "name": "Error",
-          "type": "boolean",
-          "default": false
-        },
-        {
-          "name": "Error text",
-          "type": "text",
-          "default": "Choose at least one note."
-        }
-      ],
-      "slots": [
-        "Options"
-      ],
-      "tokens": {
-        "color": [
-          "color/danger-ink",
-          "color/ink",
-          "color/ink-muted"
-        ],
-        "size": [
-          "size/tap-target"
-        ],
-        "spacing": [
-          "spacing/2xs",
-          "spacing/sm"
-        ],
-        "textStyles": [
-          "Type/label",
-          "Type/lede"
-        ]
-      },
-      "platforms": {
-        "ios": "iOS has no native checkbox: use ours for multi-select, and a Toggle for settings.",
-        "android": "Material checkbox behaviour; the whole row is the hit area.",
-        "web": "Native checkbox semantics; Space toggles."
-      },
-      "brand": "Box radius/xs is 6 in Crema and 2 in Rooibos. The checked fill is obsidian (espresso or garnet).",
-      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewCheckboxGroup(legend: 'Flavour notes', helper: …, error: …, children: [BrewCheckbox(…), …])",
-        "status": "built",
-        "widget": "BrewCheckboxGroup"
-      },
-      "figma": {
-        "node": "29:81",
-        "page": "☑️ Checkbox",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=29-81"
-      },
-      "level": "molecule"
-    },
-    {
-      "name": "Radio",
-      "purpose": "Lets people pick exactly one option from a short list: grind, roast, delivery speed. A 20 circle with the label on the end side. Off: halo circle with a line-control border. On: obsidian circle with an 8px on-obsidian dot. The whole row is the hit area, at least 48 high. Arrow keys move the choice inside the group. In RTL the circle moves to the right. More than six options: use a Menu instead.",
-      "notFor": "More than 5–6 options: use Menu.",
-      "props": [
-        {
-          "name": "Label",
-          "type": "text",
-          "default": "Espresso"
-        },
-        {
-          "name": "Description",
-          "type": "boolean",
-          "default": false
-        },
-        {
-          "name": "Description text",
-          "type": "text",
-          "default": "Fine, for espresso machines"
-        },
-        {
-          "name": "Checked",
-          "type": "variant",
-          "options": [
-            "Off",
-            "On"
-          ],
-          "default": "Off"
-        },
-        {
-          "name": "State",
-          "type": "variant",
-          "options": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Disabled"
-          ],
-          "default": "Default"
-        }
-      ],
-      "slots": [],
-      "tokens": {
-        "border": [
-          "border/sm"
-        ],
-        "color": [
-          "color/halo",
-          "color/ink",
-          "color/ink-muted",
-          "color/line-control"
-        ],
-        "radius": [
-          "radius/full"
-        ],
-        "size": [
-          "size/tap-target"
-        ],
-        "spacing": [
-          "spacing/3xs",
-          "spacing/sm"
-        ],
-        "textStyles": [
-          "Type/label",
-          "Type/lede"
-        ]
-      },
-      "platforms": {
-        "ios": "No native radio: a list with a checkmark is also fine on iOS.",
-        "android": "Material radio; the whole row is the hit area.",
-        "web": "Arrow keys move inside the group; Tab enters and leaves it."
-      },
-      "brand": "Always a circle; the selected dot is obsidian (espresso or garnet).",
-      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewRadio<T>(value: Grind.espresso, groupValue: grind, label: 'Espresso', onChanged: …)",
-        "status": "built",
-        "widget": "BrewRadio"
-      },
-      "figma": {
-        "node": "30:47",
-        "page": "◉ Radio",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=30-47"
-      },
-      "level": "atom"
-    },
-    {
-      "name": "Radio Group",
-      "purpose": "A labelled set of radios: one question, one answer. The Options slot takes as many Radio instances as you need (two to six). Select a safe default when there is one; otherwise show the error after the first submit.",
-      "notFor": "More than 5–6 options: use Menu.",
-      "props": [
-        {
-          "name": "Legend",
-          "type": "text",
-          "default": "Grind"
-        },
-        {
-          "name": "Helper",
-          "type": "boolean",
-          "default": true
-        },
-        {
-          "name": "Helper text",
-          "type": "text",
-          "default": "We grind on the day we ship."
-        },
-        {
-          "name": "Error",
-          "type": "boolean",
-          "default": false
-        },
-        {
-          "name": "Error text",
-          "type": "text",
-          "default": "Choose a grind to continue."
-        }
-      ],
-      "slots": [
-        "Options"
-      ],
-      "tokens": {
-        "color": [
-          "color/danger-ink",
-          "color/ink",
-          "color/ink-muted"
-        ],
-        "size": [
-          "size/tap-target"
-        ],
-        "spacing": [
-          "spacing/2xs",
-          "spacing/sm"
-        ],
-        "textStyles": [
-          "Type/label",
-          "Type/lede"
-        ]
-      },
-      "platforms": {
-        "ios": "No native radio: a list with a checkmark is also fine on iOS.",
-        "android": "Material radio; the whole row is the hit area.",
-        "web": "Arrow keys move inside the group; Tab enters and leaves it."
-      },
-      "brand": "Always a circle; the selected dot is obsidian (espresso or garnet).",
-      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewRadioGroup<Grind>(legend: 'Grind', value: grind, onChanged: …, children: [BrewRadio(…), …])",
-        "status": "built",
-        "widget": "BrewRadioGroup"
-      },
-      "figma": {
-        "node": "30:48",
-        "page": "◉ Radio",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=30-48"
-      },
-      "level": "molecule"
-    },
-    {
-      "name": "Field",
-      "purpose": "A 48 text field with the button’s shape: halo fill, capsule, 1px line-control border (3:1). Hover: the border goes ink-muted. Focus: ink border and the focus ring (2px gap, then 2px ring) and does not depend on the background. Error: 2px danger-ink border and a message with a dot, linked to the field; colour is never alone. Disabled: surface-disabled and ink-disabled, solid. Label and message align with the input text (spacing/xl). The consumer provides label, hint or error, and the input attributes. Text aligns to the start side, so it right-aligns in Arabic.",
-      "notFor": "Picking from a fixed set: use Menu or Radio.",
-      "props": [
-        {
-          "name": "Label",
-          "type": "text",
-          "default": "Delivery note"
-        },
-        {
-          "name": "Value",
-          "type": "text",
-          "default": "e.g. Leave it with the concierge"
-        },
-        {
-          "name": "Message",
-          "type": "boolean",
-          "default": true
-        },
-        {
-          "name": "Message text",
-          "type": "text",
-          "default": "The courier sees this note."
-        },
-        {
-          "name": "State",
-          "type": "variant",
-          "options": [
-            "Default",
-            "Hover",
-            "Focus",
-            "Error",
-            "Disabled"
-          ],
-          "default": "Default"
-        }
-      ],
-      "slots": [],
-      "tokens": {
-        "border": [
-          "border/sm"
-        ],
-        "color": [
-          "color/halo",
-          "color/ink-muted",
-          "color/line-control"
-        ],
-        "radius": [
-          "radius/full"
-        ],
-        "size": [
-          "size/tap-target"
-        ],
-        "spacing": [
-          "spacing/xl",
-          "spacing/xs"
-        ],
-        "textStyles": [
-          "Type/body",
-          "Type/label",
-          "Type/lede"
-        ]
-      },
-      "platforms": {
-        "ios": "Set the keyboard type and the return key (Done, Next).",
-        "android": "Set the IME action; the label stays visible above the field.",
-        "web": "Use autocomplete attributes and a real <label> linked to the input."
-      },
-      "brand": "Field radius follows Brand; error colours are shared by both brands.",
-      "textScaling": "The input grows with the text (min height size/tap-target) and wraps instead of clipping. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewTextField(label: 'Delivery note', hint: 'e.g. Leave it with the concierge', helper: …, errorText: null, enabled: true, controller: …)",
-        "status": "built",
-        "widget": "BrewTextField"
-      },
-      "figma": {
-        "node": "7:40",
-        "page": "✏️ Field",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=7-40"
-      },
-      "level": "atom"
-    },
-    {
-      "name": "Quantity Stepper",
-      "purpose": "Chooses how many bags go in the cart. A capsule with − and + segments, each a full 48 square, the value in the middle in label weight. Minimum: the − segment is disabled at 1 (to take an item out, use the Remove text button, never 0). Small (40) only on desktop. One focus ring on the whole capsule; arrow keys change the value. In RTL the segments swap sides.",
-      "notFor": "Quantities above 99 or free numbers: use Field.",
-      "props": [
-        {
-          "name": "Value",
-          "type": "text",
-          "default": "1"
-        },
-        {
-          "name": "Size",
-          "type": "variant",
-          "options": [
-            "Large",
-            "Small"
-          ],
-          "default": "Large"
-        },
-        {
-          "name": "State",
-          "type": "variant",
-          "options": [
-            "Default",
-            "Minimum",
-            "Focus",
-            "Disabled"
-          ],
-          "default": "Default"
-        }
-      ],
-      "slots": [],
-      "tokens": {
-        "border": [
-          "border/sm"
-        ],
-        "color": [
-          "color/halo",
-          "color/ink",
-          "color/line-control"
-        ],
-        "icon": [
-          "icon/md"
-        ],
-        "radius": [
-          "radius/full"
-        ],
-        "size": [
-          "size/tap-target"
-        ],
-        "textStyles": [
-          "Type/label"
-        ]
-      },
-      "platforms": {
-        "ios": "Light haptic tick on each change.",
-        "android": "Long-press repeats the change.",
-        "web": "Also accept typing and the ↑/↓ keys; announce the new value."
-      },
-      "brand": "Crema: a soft pill. Rooibos: same shape with crisper inner buttons (radius follows Brand).",
-      "textScaling": "Height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
-      "flutter": {
-        "proposal": "BrewQuantityStepper(value: 1, min: 1, max: 20, onChanged: …, size: large)",
-        "status": "built",
-        "widget": "BrewQuantityStepper"
-      },
-      "figma": {
-        "node": "28:122",
-        "page": "➕ Quantity Stepper",
-        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=28-122"
-      },
-      "level": "molecule"
     },
     {
       "name": "Card",
@@ -1083,8 +547,488 @@
       },
       "figma": {
         "node": "6:2",
-        "page": "🃏 Card",
+        "page": "Card",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=6-2"
+      },
+      "level": "molecule"
+    },
+    {
+      "name": "Field",
+      "purpose": "A 48 text field with the button’s shape: halo fill, capsule, 1px line-control border (3:1). Hover: the border goes ink-muted. Focus: ink border and the focus ring (2px gap, then 2px ring) and does not depend on the background. Error: 2px danger-ink border and a message with a dot, linked to the field; colour is never alone. Disabled: surface-disabled and ink-disabled, solid. Label and message align with the input text (spacing/xl). The consumer provides label, hint or error, and the input attributes. Text aligns to the start side, so it right-aligns in Arabic.",
+      "notFor": "Picking from a fixed set: use Menu or Radio.",
+      "props": [
+        {
+          "name": "Label",
+          "type": "text",
+          "default": "Delivery note"
+        },
+        {
+          "name": "Value",
+          "type": "text",
+          "default": "e.g. Leave it with the concierge"
+        },
+        {
+          "name": "Message",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "Message text",
+          "type": "text",
+          "default": "The courier sees this note."
+        },
+        {
+          "name": "State",
+          "type": "variant",
+          "options": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Error",
+            "Disabled"
+          ],
+          "default": "Default"
+        }
+      ],
+      "slots": [],
+      "tokens": {
+        "border": [
+          "border/sm"
+        ],
+        "color": [
+          "color/halo",
+          "color/ink-muted",
+          "color/line-control"
+        ],
+        "radius": [
+          "radius/full"
+        ],
+        "size": [
+          "size/tap-target"
+        ],
+        "spacing": [
+          "spacing/xl",
+          "spacing/xs"
+        ],
+        "textStyles": [
+          "Type/body",
+          "Type/label",
+          "Type/lede"
+        ]
+      },
+      "platforms": {
+        "ios": "Set the keyboard type and the return key (Done, Next).",
+        "android": "Set the IME action; the label stays visible above the field.",
+        "web": "Use autocomplete attributes and a real <label> linked to the input."
+      },
+      "brand": "Field radius follows Brand; error colours are shared by both brands.",
+      "textScaling": "The input grows with the text (min height size/tap-target) and wraps instead of clipping. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewTextField(label: 'Delivery note', hint: 'e.g. Leave it with the concierge', helper: …, errorText: null, enabled: true, controller: …)",
+        "status": "built",
+        "widget": "BrewTextField"
+      },
+      "figma": {
+        "node": "7:40",
+        "page": "Field",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=7-40"
+      },
+      "level": "atom"
+    },
+    {
+      "name": "Toggle",
+      "purpose": "A 48 × 28 switch with a capsule track and a knob that travels 20. Off: line-control track; On: obsidian track, halo knob. Always has a label (label style, ink) and an optional description in lede ink-muted. The whole row is the hit area, at least 48 high. Disabled: solid surface-disabled and ink-disabled. It applies instantly; if the change needs confirming, use a Checkbox and a button instead. In RTL the switch sits on the left and On slides left.",
+      "notFor": "Choices that need a Save button: use Checkbox.",
+      "props": [
+        {
+          "name": "Label",
+          "type": "text",
+          "default": "Roast-day reminders"
+        },
+        {
+          "name": "Description",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "Description text",
+          "type": "text",
+          "default": "A message the day we roast your coffee"
+        },
+        {
+          "name": "State",
+          "type": "variant",
+          "options": [
+            "On",
+            "Off",
+            "Disabled"
+          ],
+          "default": "On"
+        },
+        {
+          "name": "Focus",
+          "type": "variant",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "default": "No"
+        }
+      ],
+      "slots": [],
+      "tokens": {
+        "color": [
+          "color/halo",
+          "color/ink",
+          "color/ink-subtle",
+          "color/obsidian"
+        ],
+        "radius": [
+          "radius/full"
+        ],
+        "spacing": [
+          "spacing/3xs",
+          "spacing/md"
+        ],
+        "shadows": [
+          "shadow/lift"
+        ],
+        "textStyles": [
+          "Type/body",
+          "Type/lede"
+        ]
+      },
+      "platforms": {
+        "ios": "Feels like a system switch: the change applies instantly.",
+        "android": "Material Switch behaviour.",
+        "web": "role=\"switch\" with aria-checked."
+      },
+      "brand": "The track is always a pill; the On fill is obsidian (espresso or garnet).",
+      "textScaling": "The label and helper text grow and wrap; the switch itself keeps its size. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewToggle(value: true, label: 'Roast-day reminders', description: …, onChanged: …)",
+        "status": "built",
+        "widget": "BrewToggle"
+      },
+      "figma": {
+        "node": "7:71",
+        "page": "Toggle",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=7-71"
+      },
+      "level": "atom"
+    },
+    {
+      "name": "Checkbox",
+      "purpose": "Lets people pick any number of options from a list: flavour notes, newsletter topics, terms. A 20 squircle box (radius/xs) with the label on the end side. Off: halo box with a line-control border (3:1). On: obsidian box with a check in on-obsidian. Mixed: obsidian with a dash, for a parent that controls a partial list. The whole row is the hit area, at least 48 high. Focus ring around the box. In RTL the box moves to the right.",
+      "notFor": "Settings that apply instantly: use Toggle.",
+      "props": [
+        {
+          "name": "Label",
+          "type": "text",
+          "default": "Chocolatey"
+        },
+        {
+          "name": "Description",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "Description text",
+          "type": "text",
+          "default": "Cocoa, caramel, nuts"
+        },
+        {
+          "name": "Checked",
+          "type": "variant",
+          "options": [
+            "Off",
+            "On",
+            "Mixed"
+          ],
+          "default": "Off"
+        },
+        {
+          "name": "State",
+          "type": "variant",
+          "options": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Disabled"
+          ],
+          "default": "Default"
+        }
+      ],
+      "slots": [],
+      "tokens": {
+        "border": [
+          "border/sm"
+        ],
+        "color": [
+          "color/halo",
+          "color/ink",
+          "color/ink-muted",
+          "color/line-control"
+        ],
+        "radius": [
+          "radius/xs"
+        ],
+        "size": [
+          "size/tap-target"
+        ],
+        "spacing": [
+          "spacing/3xs",
+          "spacing/sm"
+        ],
+        "textStyles": [
+          "Type/label",
+          "Type/lede"
+        ]
+      },
+      "platforms": {
+        "ios": "iOS has no native checkbox: use ours for multi-select, and a Toggle for settings.",
+        "android": "Material checkbox behaviour; the whole row is the hit area.",
+        "web": "Native checkbox semantics; Space toggles."
+      },
+      "brand": "Box radius/xs is 6 in Crema and 2 in Rooibos. The checked fill is obsidian (espresso or garnet).",
+      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewCheckbox(value: true | false | null, label: 'Chocolatey', description: …, onChanged: …)",
+        "status": "built",
+        "widget": "BrewCheckbox"
+      },
+      "figma": {
+        "node": "29:80",
+        "page": "Checkbox",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=29-80"
+      },
+      "level": "atom"
+    },
+    {
+      "name": "Checkbox Group",
+      "purpose": "A labelled set of checkboxes. The legend names the question, the helper explains the rule, and the Options slot takes as many Checkbox instances as you need: drop more in, reorder, remove. The error sits under the list. One question per group.",
+      "notFor": "Settings that apply instantly: use Toggle.",
+      "props": [
+        {
+          "name": "Legend",
+          "type": "text",
+          "default": "Flavour notes"
+        },
+        {
+          "name": "Helper",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "Helper text",
+          "type": "text",
+          "default": "Pick as many as you like."
+        },
+        {
+          "name": "Error",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "Error text",
+          "type": "text",
+          "default": "Choose at least one note."
+        }
+      ],
+      "slots": [
+        "Options"
+      ],
+      "tokens": {
+        "color": [
+          "color/danger-ink",
+          "color/ink",
+          "color/ink-muted"
+        ],
+        "size": [
+          "size/tap-target"
+        ],
+        "spacing": [
+          "spacing/2xs",
+          "spacing/sm"
+        ],
+        "textStyles": [
+          "Type/label",
+          "Type/lede"
+        ]
+      },
+      "platforms": {
+        "ios": "iOS has no native checkbox: use ours for multi-select, and a Toggle for settings.",
+        "android": "Material checkbox behaviour; the whole row is the hit area.",
+        "web": "Native checkbox semantics; Space toggles."
+      },
+      "brand": "Box radius/xs is 6 in Crema and 2 in Rooibos. The checked fill is obsidian (espresso or garnet).",
+      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewCheckboxGroup(legend: 'Flavour notes', helper: …, error: …, children: [BrewCheckbox(…), …])",
+        "status": "built",
+        "widget": "BrewCheckboxGroup"
+      },
+      "figma": {
+        "node": "29:81",
+        "page": "Checkbox",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=29-81"
+      },
+      "level": "molecule"
+    },
+    {
+      "name": "Radio",
+      "purpose": "Lets people pick exactly one option from a short list: grind, roast, delivery speed. A 20 circle with the label on the end side. Off: halo circle with a line-control border. On: obsidian circle with an 8px on-obsidian dot. The whole row is the hit area, at least 48 high. Arrow keys move the choice inside the group. In RTL the circle moves to the right. More than six options: use a Menu instead.",
+      "notFor": "More than 5–6 options: use Menu.",
+      "props": [
+        {
+          "name": "Label",
+          "type": "text",
+          "default": "Espresso"
+        },
+        {
+          "name": "Description",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "Description text",
+          "type": "text",
+          "default": "Fine, for espresso machines"
+        },
+        {
+          "name": "Checked",
+          "type": "variant",
+          "options": [
+            "Off",
+            "On"
+          ],
+          "default": "Off"
+        },
+        {
+          "name": "State",
+          "type": "variant",
+          "options": [
+            "Default",
+            "Hover",
+            "Focus",
+            "Disabled"
+          ],
+          "default": "Default"
+        }
+      ],
+      "slots": [],
+      "tokens": {
+        "border": [
+          "border/sm"
+        ],
+        "color": [
+          "color/halo",
+          "color/ink",
+          "color/ink-muted",
+          "color/line-control"
+        ],
+        "radius": [
+          "radius/full"
+        ],
+        "size": [
+          "size/tap-target"
+        ],
+        "spacing": [
+          "spacing/3xs",
+          "spacing/sm"
+        ],
+        "textStyles": [
+          "Type/label",
+          "Type/lede"
+        ]
+      },
+      "platforms": {
+        "ios": "No native radio: a list with a checkmark is also fine on iOS.",
+        "android": "Material radio; the whole row is the hit area.",
+        "web": "Arrow keys move inside the group; Tab enters and leaves it."
+      },
+      "brand": "Always a circle; the selected dot is obsidian (espresso or garnet).",
+      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewRadio<T>(value: Grind.espresso, groupValue: grind, label: 'Espresso', onChanged: …)",
+        "status": "built",
+        "widget": "BrewRadio"
+      },
+      "figma": {
+        "node": "30:47",
+        "page": "Radio",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=30-47"
+      },
+      "level": "atom"
+    },
+    {
+      "name": "Radio Group",
+      "purpose": "A labelled set of radios: one question, one answer. The Options slot takes as many Radio instances as you need (two to six). Select a safe default when there is one; otherwise show the error after the first submit.",
+      "notFor": "More than 5–6 options: use Menu.",
+      "props": [
+        {
+          "name": "Legend",
+          "type": "text",
+          "default": "Grind"
+        },
+        {
+          "name": "Helper",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "Helper text",
+          "type": "text",
+          "default": "We grind on the day we ship."
+        },
+        {
+          "name": "Error",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "Error text",
+          "type": "text",
+          "default": "Choose a grind to continue."
+        }
+      ],
+      "slots": [
+        "Options"
+      ],
+      "tokens": {
+        "color": [
+          "color/danger-ink",
+          "color/ink",
+          "color/ink-muted"
+        ],
+        "size": [
+          "size/tap-target"
+        ],
+        "spacing": [
+          "spacing/2xs",
+          "spacing/sm"
+        ],
+        "textStyles": [
+          "Type/label",
+          "Type/lede"
+        ]
+      },
+      "platforms": {
+        "ios": "No native radio: a list with a checkmark is also fine on iOS.",
+        "android": "Material radio; the whole row is the hit area.",
+        "web": "Arrow keys move inside the group; Tab enters and leaves it."
+      },
+      "brand": "Always a circle; the selected dot is obsidian (espresso or garnet).",
+      "textScaling": "Row height hugs the text with a minimum of size/tap-target, so it grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewRadioGroup<Grind>(legend: 'Grind', value: grind, onChanged: …, children: [BrewRadio(…), …])",
+        "status": "built",
+        "widget": "BrewRadioGroup"
+      },
+      "figma": {
+        "node": "30:48",
+        "page": "Radio",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=30-48"
       },
       "level": "molecule"
     },
@@ -1160,7 +1104,7 @@
       },
       "figma": {
         "node": "31:63",
-        "page": "📋 List",
+        "page": "List",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=31-63"
       },
       "level": "molecule"
@@ -1218,10 +1162,76 @@
       },
       "figma": {
         "node": "31:64",
-        "page": "📋 List",
+        "page": "List",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=31-64"
       },
       "level": "organism"
+    },
+    {
+      "name": "Chip",
+      "purpose": "A 24 capsule label for status or category, never for actions. Six tones that are always a pair: *-soft fill and *-ink text (AA ≥ 5:1). Soft (surface / ink-muted) is the neutral one; Ink (obsidian) for a single highlighted chip. The signal dot is optional and never alone. Text in caption 12/500: contrast is verified from the tokens, not by sampling pixels. If people tap it, it is not a Chip: it is a filter or a small button, a different component.",
+      "notFor": "Actions: use Button.",
+      "props": [
+        {
+          "name": "Label",
+          "type": "text",
+          "default": "New"
+        },
+        {
+          "name": "Dot",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "Tone",
+          "type": "variant",
+          "options": [
+            "Soft",
+            "Ink",
+            "Danger",
+            "Warning",
+            "Success",
+            "Info"
+          ],
+          "default": "Soft"
+        }
+      ],
+      "slots": [],
+      "tokens": {
+        "color": [
+          "color/halo",
+          "color/ink-muted",
+          "color/signal"
+        ],
+        "radius": [
+          "radius/full"
+        ],
+        "spacing": [
+          "spacing/md",
+          "spacing/xs"
+        ],
+        "textStyles": [
+          "Type/caption"
+        ]
+      },
+      "platforms": {
+        "ios": "The chip is 28 tall: if it is tappable, give it a 48 hit area around it.",
+        "android": "Same 48 hit-area rule.",
+        "web": "Status-only chips are not focusable; filter chips use aria-pressed."
+      },
+      "brand": "Status colours are shared across brands on purpose; only radius and motion change.",
+      "textScaling": "Height hugs the text, so the chip grows with iOS Dynamic Type, Android font scale and browser zoom. Checked at 200%.",
+      "flutter": {
+        "proposal": "BrewChip(label: 'New roast', tone: BrewChipTone.success, dot: true)",
+        "status": "built",
+        "widget": "BrewChip"
+      },
+      "figma": {
+        "node": "7:90",
+        "page": "Chip",
+        "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=7-90"
+      },
+      "level": "atom"
     },
     {
       "name": "Menu Item",
@@ -1307,7 +1317,7 @@
       },
       "figma": {
         "node": "8:68",
-        "page": "☰ Menu",
+        "page": "Menu",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=8-68"
       },
       "level": "molecule"
@@ -1344,7 +1354,7 @@
       },
       "figma": {
         "node": "8:69",
-        "page": "☰ Menu",
+        "page": "Menu",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=8-69"
       },
       "level": "atom"
@@ -1405,7 +1415,7 @@
       },
       "figma": {
         "node": "8:71",
-        "page": "☰ Menu",
+        "page": "Menu",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=8-71"
       },
       "level": "organism"
@@ -1478,7 +1488,7 @@
       },
       "figma": {
         "node": "33:36",
-        "page": "🧭 Navigation",
+        "page": "Navigation",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=33-36"
       },
       "level": "molecule"
@@ -1527,7 +1537,7 @@
       },
       "figma": {
         "node": "33:37",
-        "page": "🧭 Navigation",
+        "page": "Navigation",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=33-37"
       },
       "level": "organism"
@@ -1587,7 +1597,7 @@
       },
       "figma": {
         "node": "33:124",
-        "page": "🧭 Navigation",
+        "page": "Navigation",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=33-124"
       },
       "level": "molecule"
@@ -1656,7 +1666,7 @@
       },
       "figma": {
         "node": "33:125",
-        "page": "🧭 Navigation",
+        "page": "Navigation",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=33-125"
       },
       "level": "organism"
@@ -1742,18 +1752,18 @@
       "platforms": {
         "ios": "Grabber and detents; swipe down to dismiss.",
         "android": "Modal bottom sheet; the system back gesture dismisses it.",
-        "web": "From 600 wide use Dialog instead. Esc closes and focus returns to the trigger."
+        "web": "From 1024 wide (desktop) it opens as a Dialog. Esc closes and focus returns to the trigger."
       },
       "brand": "Sheet: top corners radius/lg (Crema 32, Rooibos 12). Dialog: radius/2xl with the border/lg ring (Crema 48 and 6px, Rooibos 16 and 2px). Scrim: opacity/scrim (Crema 40%, Rooibos 64%).",
       "textScaling": "Content scrolls inside the sheet when text grows; the sheet never exceeds 90% of the screen height. Checked at 200%.",
       "flutter": {
-        "proposal": "showHaloSheet(context, title: …, content: …, footer: BrewButton(…)) built on showModalBottomSheet(useSafeArea: true, showDragHandle: false).",
+        "proposal": "showBrewSheet(context, title: …, content: …, footer: BrewButton(…)) built on showModalBottomSheet(useSafeArea: true, showDragHandle: false).",
         "status": "built",
         "widget": "BrewSheet"
       },
       "figma": {
         "node": "34:3",
-        "page": "🪟 Sheet",
+        "page": "Sheet",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=34-3"
       },
       "level": "organism"
@@ -1835,18 +1845,18 @@
       "platforms": {
         "ios": "Grabber and detents; swipe down to dismiss.",
         "android": "Modal bottom sheet; the system back gesture dismisses it.",
-        "web": "From 600 wide use Dialog instead. Esc closes and focus returns to the trigger."
+        "web": "From 1024 wide (desktop) it opens as a Dialog. Esc closes and focus returns to the trigger."
       },
       "brand": "Sheet: top corners radius/lg (Crema 32, Rooibos 12). Dialog: radius/2xl with the border/lg ring (Crema 48 and 6px, Rooibos 16 and 2px). Scrim: opacity/scrim (Crema 40%, Rooibos 64%).",
       "textScaling": "Content scrolls inside the sheet when text grows; the sheet never exceeds 90% of the screen height. Checked at 200%.",
       "flutter": {
-        "proposal": "showHaloDialog(context, …) on Desktop, showHaloSheet on Mobile and Tablet: one call, BrewSheet.show(context, …), picks by breakpoint.",
+        "proposal": "showBrewDialog(context, …) on Desktop, showBrewSheet on Mobile and Tablet: one call, BrewSheet.show(context, …), picks by breakpoint.",
         "status": "built",
         "widget": "BrewDialog"
       },
       "figma": {
         "node": "34:82",
-        "page": "🪟 Sheet",
+        "page": "Sheet",
         "url": "https://www.figma.com/design/yaqY7HO9KfYVS1HhA5ZsOV/?node-id=34-82"
       },
       "level": "organism"

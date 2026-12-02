@@ -1,6 +1,6 @@
 name: brew_ui
 description: "Brew design system for Flutter: tokens and components for the Crema and Rooibos brands."
-version: 0.6.1
+version: 0.7.0
 publish_to: none
 
 environment:
