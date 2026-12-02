@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 void noop() {}
 
-/// A coffee picture stand-in: a gradient from tokens, so it changes with the brand.
+/// A picture stand-in, flat like the Figma placeholder: ghost fill and a muted icon.
+/// It comes from tokens, so it follows the brand and the theme.
 class CoffeeMedia extends StatelessWidget {
   const CoffeeMedia({super.key, this.width = 360, this.height = 200});
   final double width, height;
@@ -14,18 +15,8 @@ class CoffeeMedia extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [t.colorSignal.withValues(alpha: .55), t.colorObsidian],
-        ),
-      ),
-      child: Icon(
-        Icons.local_cafe_outlined,
-        size: 48,
-        color: t.colorOnObsidian,
-      ),
+      color: t.colorGhost,
+      child: Icon(Icons.local_cafe_outlined, size: 48, color: t.colorInk),
     );
   }
 }
