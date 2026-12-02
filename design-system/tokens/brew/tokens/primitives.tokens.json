@@ -1564,6 +1564,178 @@
           "figma.hidden": true
         }
       }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9608,
+            0.9569
+          ],
+          "alpha": 1,
+          "hex": "#FFF5F4"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.9059,
+            0.8941
+          ],
+          "alpha": 1,
+          "hex": "#FFE7E4"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.8118,
+            0.7882
+          ],
+          "alpha": 1,
+          "hex": "#FFCFC9"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.5608,
+            0.5098
+          ],
+          "alpha": 1,
+          "hex": "#FF8F82"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.3765,
+            0.3098
+          ],
+          "alpha": 1,
+          "hex": "#F2604F"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8471,
+            0.2235,
+            0.1647
+          ],
+          "alpha": 1,
+          "hex": "#D8392A"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7373,
+            0.1647,
+            0.1098
+          ],
+          "alpha": 1,
+          "hex": "#BC2A1C"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392,
+            0.102,
+            0.0706
+          ],
+          "alpha": 1,
+          "hex": "#A31A12"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.0784,
+            0.0549
+          ],
+          "alpha": 1,
+          "hex": "#7A140E"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3059,
+            0.0549,
+            0.0392
+          ],
+          "alpha": 1,
+          "hex": "#4E0E0A"
+        },
+        "$description": "Alert red. Only for danger roles; never as a brand accent.",
+        "$extensions": {
+          "figma.hidden": true
+        }
+      }
     }
   },
   "dimension": {

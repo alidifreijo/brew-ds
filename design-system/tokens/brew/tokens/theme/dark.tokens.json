@@ -77,7 +77,7 @@
     },
     "danger-ink": {
       "$type": "color",
-      "$value": "{color.danger.200}",
+      "$value": "{color.danger.300}",
       "$description": "Errors and destructive actions: text and icons. AA ≥ 5:1 on canvas, surface, halo and danger-soft in both themes."
     },
     "danger-soft": {

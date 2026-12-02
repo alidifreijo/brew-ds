@@ -323,28 +323,28 @@
     "danger": {
       "100": {
         "$type": "color",
-        "$value": "{color.terracotta.100}",
+        "$value": "{color.red.100}",
         "$extensions": {
           "figma.hidden": true
         }
       },
-      "200": {
+      "300": {
         "$type": "color",
-        "$value": "{color.terracotta.200}",
+        "$value": "{color.red.300}",
         "$extensions": {
           "figma.hidden": true
         }
       },
       "700": {
         "$type": "color",
-        "$value": "{color.terracotta.700}",
+        "$value": "{color.red.700}",
         "$extensions": {
           "figma.hidden": true
         }
       },
       "900": {
         "$type": "color",
-        "$value": "{color.terracotta.900}",
+        "$value": "{color.red.900}",
         "$extensions": {
           "figma.hidden": true
         }
